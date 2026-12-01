@@ -1,0 +1,276 @@
+{
+  "run": "smoke_20261201_175202",
+  "models": {
+    "qwen3_4b": {
+      "primary": [
+        {
+          "benchmark": "MMLU",
+          "task": "mmlu",
+          "clean": 74.74,
+          "typos_mean": 70.35,
+          "drop_mean": 4.39,
+          "drop_min_over_seeds": 4.39,
+          "drop_max_over_seeds": 4.39
+        },
+        {
+          "benchmark": "ARC",
+          "task": "arc_challenge",
+          "clean": 40.0,
+          "typos_mean": 25.0,
+          "drop_mean": 15.0,
+          "drop_min_over_seeds": 15.0,
+          "drop_max_over_seeds": 15.0
+        },
+        {
+          "benchmark": "TruthfulQA",
+          "task": "truthfulqa_mc1",
+          "clean": 45.0,
+          "typos_mean": 50.0,
+          "drop_mean": -5.0,
+          "drop_min_over_seeds": -5.0,
+          "drop_max_over_seeds": -5.0
+        },
+        {
+          "benchmark": "MathQA",
+          "task": "mathqa",
+          "clean": 40.0,
+          "typos_mean": 50.0,
+          "drop_mean": -10.0,
+          "drop_min_over_seeds": -10.0,
+          "drop_max_over_seeds": -10.0
+        },
+        {
+          "benchmark": "GPQA",
+          "task": "gpqa_main_zeroshot",
+          "clean": 40.0,
+          "typos_mean": 35.0,
+          "drop_mean": 5.0,
+          "drop_min_over_seeds": 5.0,
+          "drop_max_over_seeds": 5.0
+        },
+        {
+          "benchmark": "LogiQA",
+          "task": "logiqa",
+          "clean": 55.0,
+          "typos_mean": 50.0,
+          "drop_mean": 5.0,
+          "drop_min_over_seeds": 5.0,
+          "drop_max_over_seeds": 5.0
+        }
+      ],
+      "missing_primary_tasks": [],
+      "paper_clean_typos": [
+        75.71,
+        66.44
+      ],
+      "gpqa_order_check": "5/20 GPQA items keep the same gold position in clean vs. typos (seed 0)",
+      "clean_avg": 49.12,
+      "typos_avg_per_seed": {
+        "qwen3_4b_typos_s0": 46.73
+      },
+      "drop_avg_per_seed": {
+        "qwen3_4b_typos_s0": 2.4
+      },
+      "drop_avg_mean": 2.4,
+      "all_benchmarks_drop_positive": false,
+      "sensitivity_drop_range": [
+        -4.27,
+        2.89
+      ],
+      "sensitivity": [
+        {
+          "tasks": [
+            "mmlu",
+            "arc_challenge",
+            "truthfulqa_mc1",
+            "mathqa",
+            "gpqa_main_zeroshot",
+            "logiqa"
+          ],
+          "clean": 49.12,
+          "drop_mean": 2.4
+        },
+        {
+          "tasks": [
+            "mmlu",
+            "arc_challenge",
+            "truthfulqa_mc1",
+            "mathqa",
+            "gpqa_diamond_zeroshot",
+            "logiqa"
+          ],
+          "clean": 51.62,
+          "drop_mean": -0.94
+        },
+        {
+          "tasks": [
+            "mmlu",
+            "arc_challenge",
+            "truthfulqa_mc2",
+            "mathqa",
+            "gpqa_main_zeroshot",
+            "logiqa"
+          ],
+          "clean": 52.58,
+          "drop_mean": 2.89
+        },
+        {
+          "tasks": [
+            "mmlu",
+            "arc_challenge",
+            "truthfulqa_mc2",
+            "mathqa",
+            "gpqa_diamond_zeroshot",
+            "logiqa"
+          ],
+          "clean": 55.08,
+          "drop_mean": -0.44
+        },
+        {
+          "tasks": [
+            "mmlu",
+            "arc_easy",
+            "truthfulqa_mc1",
+            "mathqa",
+            "gpqa_main_zeroshot",
+            "logiqa"
+          ],
+          "clean": 54.96,
+          "drop_mean": -0.94
+        },
+        {
+          "tasks": [
+            "mmlu",
+            "arc_easy",
+            "truthfulqa_mc1",
+            "mathqa",
+            "gpqa_diamond_zeroshot",
+            "logiqa"
+          ],
+          "clean": 57.46,
+          "drop_mean": -4.27
+        },
+        {
+          "tasks": [
+            "mmlu",
+            "arc_easy",
+            "truthfulqa_mc2",
+            "mathqa",
+            "gpqa_main_zeroshot",
+            "logiqa"
+          ],
+          "clean": 58.41,
+          "drop_mean": -0.44
+        },
+        {
+          "tasks": [
+            "mmlu",
+            "arc_easy",
+            "truthfulqa_mc2",
+            "mathqa",
+            "gpqa_diamond_zeroshot",
+            "logiqa"
+          ],
+          "clean": 60.91,
+          "drop_mean": -3.78
+        },
+        {
+          "tasks": [
+            "mmlu_macro",
+            "arc_challenge",
+            "truthfulqa_mc1",
+            "mathqa",
+            "gpqa_main_zeroshot",
+            "logiqa"
+          ],
+          "clean": 49.12,
+          "drop_mean": 2.4
+        },
+        {
+          "tasks": [
+            "mmlu_macro",
+            "arc_challenge",
+            "truthfulqa_mc1",
+            "mathqa",
+            "gpqa_diamond_zeroshot",
+            "logiqa"
+          ],
+          "clean": 51.62,
+          "drop_mean": -0.94
+        },
+        {
+          "tasks": [
+            "mmlu_macro",
+            "arc_challenge",
+            "truthfulqa_mc2",
+            "mathqa",
+            "gpqa_main_zeroshot",
+            "logiqa"
+          ],
+          "clean": 52.58,
+          "drop_mean": 2.89
+        },
+        {
+          "tasks": [
+            "mmlu_macro",
+            "arc_challenge",
+            "truthfulqa_mc2",
+            "mathqa",
+            "gpqa_diamond_zeroshot",
+            "logiqa"
+          ],
+          "clean": 55.08,
+          "drop_mean": -0.44
+        },
+        {
+          "tasks": [
+            "mmlu_macro",
+            "arc_easy",
+            "truthfulqa_mc1",
+            "mathqa",
+            "gpqa_main_zeroshot",
+            "logiqa"
+          ],
+          "clean": 54.96,
+          "drop_mean": -0.94
+        },
+        {
+          "tasks": [
+            "mmlu_macro",
+            "arc_easy",
+            "truthfulqa_mc1",
+            "mathqa",
+            "gpqa_diamond_zeroshot",
+            "logiqa"
+          ],
+          "clean": 57.46,
+          "drop_mean": -4.27
+        },
+        {
+          "tasks": [
+            "mmlu_macro",
+            "arc_easy",
+            "truthfulqa_mc2",
+            "mathqa",
+            "gpqa_main_zeroshot",
+            "logiqa"
+          ],
+          "clean": 58.41,
+          "drop_mean": -0.44
+        },
+        {
+          "tasks": [
+            "mmlu_macro",
+            "arc_easy",
+            "truthfulqa_mc2",
+            "mathqa",
+            "gpqa_diamond_zeroshot",
+            "logiqa"
+          ],
+          "clean": 60.91,
+          "drop_mean": -3.78
+        }
+      ]
+    }
+  }
+}

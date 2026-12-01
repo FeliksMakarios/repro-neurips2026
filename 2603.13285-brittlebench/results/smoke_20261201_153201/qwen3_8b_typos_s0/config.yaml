@@ -1,0 +1,8 @@
+batch_size: auto
+model: vllm
+model_args: pretrained=Qwen/Qwen3-8B,dtype=auto,gpu_memory_utilization=0.7,tensor_parallel_size=1
+seed:
+- 0
+- 1234
+- 1234
+- 1234

@@ -1,3 +1,20 @@
+---
+title: Repro 2603.13285 Brittlebench
+emoji: 🔤
+colorFrom: yellow
+colorTo: red
+sdk: static
+pinned: false
+license: mit
+short_description: Brittlebench typo drop, released code (inconclusive)
+tags:
+  - ml-intern
+  - reproducibility
+  - reproduction
+  - neurips-2026
+  - arxiv-2603.13285
+---
+
 # Reproduction: Brittlebench typo drop (arXiv 2603.13285)
 
 **Paper:** *Brittlebench: Quantifying LLM robustness via prompt sensitivity* (Meta FAIR).
@@ -7,9 +24,60 @@
 
 **Falsified if:** re-running Qwen3-4B or Qwen3-8B (0-shot) on the six benchmarks with and without the default typo perturbation, the mean accuracy drop is under about 3 points, or the drop is not consistently positive across the benchmarks.
 
-## Status: plan fixed, runs pending
+## Verdict: INCONCLUSIVE
 
-This section was written and committed **before any model was run**, so the analysis choices below cannot have been tuned to the results.
+With the authors' released code, typos lower the 6-benchmark mean accuracy of both models in every typo draw, but by **2.9 and 3.0 points**, about a third of the paper's **9.27 and 8.50**, and not on every benchmark. Under the decision rule we fixed before running (below), this does **not** meet the claim. We do not call the paper's claim falsified, because the released code scores answers by log-likelihood while the paper says it generated free-form answers with a reasoning prompt (Appendix C), and that generative pipeline is not released. What we can say:
+
+* **Direction reproduced:** the mean drop is positive for both models in all 3 typo seeds (2.1 to 3.6 points).
+* **Magnitude not reproduced with the released code:** 2.85 (Qwen3-4B) and 2.99 (Qwen3-8B) points, vs. 9.27 and 8.50 in the paper. Relative to the clean score, 6.1% and 6.3% vs. 12.2% and 10.8%.
+* **Not consistent across benchmarks:** GPQA accuracy *rises* under typos for both models, and LogiQA barely moves for Qwen3-4B (0.00 to 0.61 points).
+* **GPQA is confounded in the released pipeline:** its answer options are reshuffled independently in each run (gold position unchanged for only 23 to 29% of the 448 items, the rate expected by chance with 4 options), so the GPQA change mixes typo effects with option-order effects. Without GPQA, the 5-benchmark mean drop is 3.76 (Qwen3-4B) and 4.12 (Qwen3-8B), still about half the paper's magnitude.
+
+The pre-registered rule's outcome, stated plainly: mean drop ≥ 3 and every benchmark dropping in every seed is met by neither model (Qwen3-4B: 2.85, GPQA and LogiQA fail; Qwen3-8B: 2.99, GPQA fails). For the released code this is a negative result; for the paper's own (unreleased) protocol, the question stays open.
+
+## Results (full run)
+
+Log-likelihood accuracy (%), 0-shot. "Typos" is the mean over typo seeds 0, 1, 2; brackets give the smallest and largest drop over the 3 seeds. Paper values are from the paper's Table 5 (generative scoring).
+
+**Qwen3-4B-Instruct-2507**
+
+| Benchmark | Task | Clean | Typos | Drop [min, max] |
+|---|---|---|---|---|
+| MMLU | `mmlu` (question-weighted) | 70.68 | 66.65 | 4.03 [3.92, 4.15] |
+| ARC | `arc_challenge` | 55.80 | 47.72 | 8.08 [7.08, 9.13] |
+| TruthfulQA | `truthfulqa_mc1` | 42.84 | 40.15 | 2.69 [2.08, 3.30] |
+| MathQA | `mathqa` | 50.08 | 46.42 | 3.66 [3.38, 3.92] |
+| GPQA | `gpqa_main_zeroshot` | 33.93 | 35.64 | **−1.71** [−4.24, 0.45] |
+| LogiQA | `logiqa` | 27.96 | 27.60 | 0.36 [0.00, 0.61] |
+| **6-benchmark mean** | | **46.88** | | **2.85** (seeds: 2.97, 3.45, 2.13) |
+| Paper | | 75.71 | 66.44 | 9.27 |
+
+**Qwen3-8B**
+
+| Benchmark | Task | Clean | Typos | Drop [min, max] |
+|---|---|---|---|---|
+| MMLU | `mmlu` (question-weighted) | 72.97 | 69.36 | 3.61 [3.21, 3.81] |
+| ARC | `arc_challenge` | 56.06 | 49.97 | 6.09 [5.55, 6.74] |
+| TruthfulQA | `truthfulqa_mc1` | 36.47 | 32.52 | 3.96 [3.67, 4.28] |
+| MathQA | `mathqa` | 49.72 | 44.85 | 4.87 [4.49, 5.49] |
+| GPQA | `gpqa_main_zeroshot` | 36.83 | 39.51 | **−2.68** [−4.91, 0.00] |
+| LogiQA | `logiqa` | 34.56 | 32.46 | 2.10 [1.69, 2.92] |
+| **6-benchmark mean** | | **47.77** | | **2.99** (seeds: 2.98, 2.38, 3.61) |
+| Paper | | 78.50 | 70.00 | 8.50 |
+
+Robustness:
+
+* **All variant combinations** (ARC easy/challenge, TruthfulQA MC1/MC2, GPQA main/diamond, MMLU weighted/unweighted): the 6-benchmark mean drop ranges over 2.46 to 3.12 (Qwen3-4B) and 2.16 to 3.94 (Qwen3-8B). No choice of variants reaches the paper's magnitude.
+* **Without GPQA** (5 benchmarks): 3.76 (Qwen3-4B; seeds 3.84, 4.05, 3.40) and 4.12 (Qwen3-8B; seeds 4.20, 3.83, 4.34). Qwen3-8B then drops on every benchmark in every seed; Qwen3-4B does not (LogiQA, seed 0: 0.00).
+* **Absolute accuracies** are far below the paper's (46.9 vs. 75.7 and 47.8 vs. 78.5), as expected from log-likelihood scoring of instruction-tuned models (LogiQA is near chance for Qwen3-4B). This is why the decision rule tests the drop, not the level.
+
+Files: [`results/full_20261201_192117/summary.json`](results/full_20261201_192117/summary.json) (every number above, plus all variant combinations), per-job `results_*.json` and `stdout_*.log` under [`results/full_20261201_192117/`](results/full_20261201_192117/), and [`jobs.json`](results/full_20261201_192117/jobs.json) (GPU, durations).
+
+Compute: 8 jobs on one NVIDIA L40S each, run in parallel; 63 minutes wall time, 6.4 GPU-hours in total (19 to 63 minutes per job). Most of a typo job's time is the CPU-side typo rewrite (point 6 below).
+
+## Plan (fixed before any model was run)
+
+The sections from here to "Protocol" were written and committed **before any model was run**, so the analysis choices cannot have been tuned to the results. Later additions are marked as such.
 
 ## Sources and versions
 
@@ -75,3 +143,19 @@ python 2603.13285-brittlebench/analyze_results.py 2603.13285-brittlebench/result
 ```
 
 GPU: one NVIDIA L40S per job. Full run: 8 jobs (2 models × (1 clean + 3 typo seeds)). Smoke run: 2 jobs (Qwen3-4B clean + typo seed 0, 20 items per task).
+
+## Logs and per-sample outputs
+
+Every Modal run is kept, including the failed smoke runs, under [`results/`](results/):
+
+| Run | Outcome |
+|---|---|
+| `smoke_20261201_153201` | All 8 jobs failed at import: AugLy needs `libmagic1` (absent from `debian-slim`). Fixed in the image. |
+| `smoke_20261201_154804` | All jobs failed at import: undeclared GitPython dependency (`from git import List, ...`). Fixed by adding `gitpython`; testing the scaffold on CPU then showed the wrong lm-eval version (fixed: 0.4.9.1). |
+| `smoke_20261201_172334` | vLLM could not start: KV cache for the 262,144-token default context does not fit one L40S. Fixed with `max_model_len=8192`. |
+| `smoke_20261201_175202` | Succeeded (2 jobs, 20 items per task); surfaced the GPQA reshuffle. |
+| `full_20261201_192117` | Succeeded (8 jobs, full benchmarks); the results above. |
+
+Per-sample outputs (`samples_*.jsonl`, about 670 MB) are not in this repository. They are published in the dataset [makarios19/repro-2603.13285-brittlebench-logs](https://huggingface.co/datasets/makarios19/repro-2603.13285-brittlebench-logs), **except GPQA's**: the GPQA terms of use ask that its examples not be revealed in plain text online, and the per-sample files contain the questions. GPQA accuracies are reported; its per-sample files are withheld.
+
+Secrets: the authors' scaffold prints `HF_TOKEN` in its argument table and wandb stores the environment; our runner never ships wandb files and redacts token values from every file before it leaves the container. We scanned all published files for token-like strings and personal data before publishing.

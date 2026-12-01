@@ -1,0 +1,77 @@
+{
+  "jobs": [
+    {
+      "model": "qwen3_4b",
+      "condition": "baseline",
+      "seed": 0,
+      "limit": 20,
+      "returncode": 0,
+      "returncodes": {
+        "core": 0,
+        "gpqa": 0,
+        "mathqa": 0
+      },
+      "seconds": 384.2,
+      "gpu": "NVIDIA L40S, 46068 MiB, 620.70.06",
+      "n_result_files": {
+        "core": 0,
+        "gpqa": 0,
+        "mathqa": 0
+      }
+    },
+    {
+      "model": "qwen3_4b",
+      "condition": "typos",
+      "seed": 0,
+      "limit": 20,
+      "returncode": 0,
+      "returncodes": {
+        "core": 0,
+        "gpqa": 0,
+        "mathqa": 0
+      },
+      "seconds": 230.7,
+      "gpu": "NVIDIA L40S, 46068 MiB, 620.70.06",
+      "n_result_files": {
+        "core": 0,
+        "gpqa": 0,
+        "mathqa": 0
+      }
+    }
+  ],
+  "wall_seconds": 1049.4,
+  "gpu_type": "L40S",
+  "tasks": [
+    "mmlu",
+    "arc_challenge",
+    "arc_easy",
+    "truthfulqa_mc1",
+    "truthfulqa_mc2",
+    "mathqa",
+    "gpqa_main_zeroshot",
+    "gpqa_diamond_zeroshot",
+    "logiqa"
+  ],
+  "task_groups": {
+    "core": [
+      "mmlu",
+      "arc_challenge",
+      "arc_easy",
+      "truthfulqa_mc1",
+      "truthfulqa_mc2",
+      "logiqa"
+    ],
+    "gpqa": [
+      "gpqa_main_zeroshot",
+      "gpqa_diamond_zeroshot"
+    ],
+    "mathqa": [
+      "mathqa"
+    ]
+  },
+  "models": {
+    "qwen3_4b": "pretrained=Qwen/Qwen3-4B-Instruct-2507,load_format=safetensors,dtype=auto,gpu_memory_utilization=0.7,tensor_parallel_size=1",
+    "qwen3_8b": "pretrained=Qwen/Qwen3-8B,dtype=auto,gpu_memory_utilization=0.7,tensor_parallel_size=1"
+  },
+  "brittlebench_commit": "fc86103c275e3b6aab767003f7c46b98a815dcd7"
+}

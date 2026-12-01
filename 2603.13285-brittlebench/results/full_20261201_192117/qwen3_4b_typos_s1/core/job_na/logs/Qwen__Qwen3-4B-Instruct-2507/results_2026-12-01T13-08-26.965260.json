@@ -1,0 +1,3839 @@
+{
+  "results": {
+    "arc_challenge_rewrite_text_prompt_with_typos": {
+      "alias": "arc_challenge_rewrite_text_prompt_with_typos",
+      "acc,none": 0.4667235494880546,
+      "acc_stderr,none": 0.0145789958596058,
+      "acc_norm,none": 0.5051194539249146,
+      "acc_norm_stderr,none": 0.014610624890309135
+    },
+    "arc_easy_rewrite_text_prompt_with_typos": {
+      "alias": "arc_easy_rewrite_text_prompt_with_typos",
+      "acc,none": 0.7685185185185185,
+      "acc_stderr,none": 0.008654729287325667,
+      "acc_norm,none": 0.7432659932659933,
+      "acc_norm_stderr,none": 0.008963590834042483
+    },
+    "logiqa_rewrite_text_prompt_with_typos": {
+      "alias": "logiqa_rewrite_text_prompt_with_typos",
+      "acc,none": 0.27342549923195086,
+      "acc_stderr,none": 0.017482474547681228,
+      "acc_norm,none": 0.3087557603686636,
+      "acc_norm_stderr,none": 0.01812035153368601
+    },
+    "mmlu_abstract_algebra_rewrite_text_prompt_with_typos": {
+      "alias": "abstract_algebra",
+      "acc,none": 0.52,
+      "acc_stderr,none": 0.05021167315686783
+    },
+    "mmlu_anatomy_rewrite_text_prompt_with_typos": {
+      "alias": "anatomy",
+      "acc,none": 0.6296296296296297,
+      "acc_stderr,none": 0.0417165416135454
+    },
+    "mmlu_astronomy_rewrite_text_prompt_with_typos": {
+      "alias": "astronomy",
+      "acc,none": 0.8157894736842105,
+      "acc_stderr,none": 0.031546980450822305
+    },
+    "mmlu_business_ethics_rewrite_text_prompt_with_typos": {
+      "alias": "business_ethics",
+      "acc,none": 0.75,
+      "acc_stderr,none": 0.04351941398892446
+    },
+    "mmlu_clinical_knowledge_rewrite_text_prompt_with_typos": {
+      "alias": "clinical_knowledge",
+      "acc,none": 0.7132075471698113,
+      "acc_stderr,none": 0.027834912527544126
+    },
+    "mmlu_college_biology_rewrite_text_prompt_with_typos": {
+      "alias": "college_biology",
+      "acc,none": 0.8263888888888888,
+      "acc_stderr,none": 0.03167473383795719
+    },
+    "mmlu_college_chemistry_rewrite_text_prompt_with_typos": {
+      "alias": "college_chemistry",
+      "acc,none": 0.5,
+      "acc_stderr,none": 0.050251890762960605
+    },
+    "mmlu_college_computer_science_rewrite_text_prompt_with_typos": {
+      "alias": "college_computer_science",
+      "acc,none": 0.62,
+      "acc_stderr,none": 0.04878317312145634
+    },
+    "mmlu_college_mathematics_rewrite_text_prompt_with_typos": {
+      "alias": "college_mathematics",
+      "acc,none": 0.47,
+      "acc_stderr,none": 0.05016135580465919
+    },
+    "mmlu_college_medicine_rewrite_text_prompt_with_typos": {
+      "alias": "college_medicine",
+      "acc,none": 0.7745664739884393,
+      "acc_stderr,none": 0.03186209851641147
+    },
+    "mmlu_college_physics_rewrite_text_prompt_with_typos": {
+      "alias": "college_physics",
+      "acc,none": 0.5098039215686274,
+      "acc_stderr,none": 0.04974229460422813
+    },
+    "mmlu_computer_security_rewrite_text_prompt_with_typos": {
+      "alias": "computer_security",
+      "acc,none": 0.78,
+      "acc_stderr,none": 0.041633319989322654
+    },
+    "mmlu_conceptual_physics_rewrite_text_prompt_with_typos": {
+      "alias": "conceptual_physics",
+      "acc,none": 0.7617021276595745,
+      "acc_stderr,none": 0.02785125297388981
+    },
+    "mmlu_econometrics_rewrite_text_prompt_with_typos": {
+      "alias": "econometrics",
+      "acc,none": 0.6052631578947368,
+      "acc_stderr,none": 0.04598188057816546
+    },
+    "mmlu_electrical_engineering_rewrite_text_prompt_with_typos": {
+      "alias": "electrical_engineering",
+      "acc,none": 0.7034482758620689,
+      "acc_stderr,none": 0.03806142687309988
+    },
+    "mmlu_elementary_mathematics_rewrite_text_prompt_with_typos": {
+      "alias": "elementary_mathematics",
+      "acc,none": 0.671957671957672,
+      "acc_stderr,none": 0.024180497164376907
+    },
+    "mmlu_formal_logic_rewrite_text_prompt_with_typos": {
+      "alias": "formal_logic",
+      "acc,none": 0.5555555555555556,
+      "acc_stderr,none": 0.044444444444444446
+    },
+    "mmlu_global_facts_rewrite_text_prompt_with_typos": {
+      "alias": "global_facts",
+      "acc,none": 0.31,
+      "acc_stderr,none": 0.04648231987117317
+    },
+    "mmlu_high_school_biology_rewrite_text_prompt_with_typos": {
+      "alias": "high_school_biology",
+      "acc,none": 0.8870967741935484,
+      "acc_stderr,none": 0.01800360332586356
+    },
+    "mmlu_high_school_chemistry_rewrite_text_prompt_with_typos": {
+      "alias": "high_school_chemistry",
+      "acc,none": 0.6600985221674877,
+      "acc_stderr,none": 0.03332769068410796
+    },
+    "mmlu_high_school_computer_science_rewrite_text_prompt_with_typos": {
+      "alias": "high_school_computer_science",
+      "acc,none": 0.81,
+      "acc_stderr,none": 0.039427724440366255
+    },
+    "mmlu_high_school_european_history_rewrite_text_prompt_with_typos": {
+      "alias": "high_school_european_history",
+      "acc,none": 0.7212121212121212,
+      "acc_stderr,none": 0.03501438706296781
+    },
+    "mmlu_high_school_geography_rewrite_text_prompt_with_typos": {
+      "alias": "high_school_geography",
+      "acc,none": 0.8181818181818182,
+      "acc_stderr,none": 0.02747960301053882
+    },
+    "mmlu_high_school_government_and_politics_rewrite_text_prompt_with_typos": {
+      "alias": "high_school_government_and_politics",
+      "acc,none": 0.8134715025906736,
+      "acc_stderr,none": 0.0281120912101175
+    },
+    "mmlu_high_school_macroeconomics_rewrite_text_prompt_with_typos": {
+      "alias": "high_school_macroeconomics",
+      "acc,none": 0.7282051282051282,
+      "acc_stderr,none": 0.02255655101013233
+    },
+    "mmlu_high_school_mathematics_rewrite_text_prompt_with_typos": {
+      "alias": "high_school_mathematics",
+      "acc,none": 0.5296296296296297,
+      "acc_stderr,none": 0.030431963547936577
+    },
+    "mmlu_high_school_microeconomics_rewrite_text_prompt_with_typos": {
+      "alias": "high_school_microeconomics",
+      "acc,none": 0.8151260504201681,
+      "acc_stderr,none": 0.025215992877954195
+    },
+    "mmlu_high_school_physics_rewrite_text_prompt_with_typos": {
+      "alias": "high_school_physics",
+      "acc,none": 0.6556291390728477,
+      "acc_stderr,none": 0.038796870240733264
+    },
+    "mmlu_high_school_psychology_rewrite_text_prompt_with_typos": {
+      "alias": "high_school_psychology",
+      "acc,none": 0.8605504587155963,
+      "acc_stderr,none": 0.014852421490033118
+    },
+    "mmlu_high_school_statistics_rewrite_text_prompt_with_typos": {
+      "alias": "high_school_statistics",
+      "acc,none": 0.7129629629629629,
+      "acc_stderr,none": 0.030851992993257013
+    },
+    "mmlu_high_school_us_history_rewrite_text_prompt_with_typos": {
+      "alias": "high_school_us_history",
+      "acc,none": 0.8382352941176471,
+      "acc_stderr,none": 0.025845017986926906
+    },
+    "mmlu_high_school_world_history_rewrite_text_prompt_with_typos": {
+      "alias": "high_school_world_history",
+      "acc,none": 0.810126582278481,
+      "acc_stderr,none": 0.025530100460233456
+    },
+    "mmlu_human_aging_rewrite_text_prompt_with_typos": {
+      "alias": "human_aging",
+      "acc,none": 0.6591928251121076,
+      "acc_stderr,none": 0.03181149747055356
+    },
+    "mmlu_human_sexuality_rewrite_text_prompt_with_typos": {
+      "alias": "human_sexuality",
+      "acc,none": 0.7175572519083969,
+      "acc_stderr,none": 0.039484061257683584
+    },
+    "mmlu_international_law_rewrite_text_prompt_with_typos": {
+      "alias": "international_law",
+      "acc,none": 0.7768595041322314,
+      "acc_stderr,none": 0.038007544752287334
+    },
+    "mmlu_jurisprudence_rewrite_text_prompt_with_typos": {
+      "alias": "jurisprudence",
+      "acc,none": 0.75,
+      "acc_stderr,none": 0.04186091791394607
+    },
+    "mmlu_logical_fallacies_rewrite_text_prompt_with_typos": {
+      "alias": "logical_fallacies",
+      "acc,none": 0.7668711656441718,
+      "acc_stderr,none": 0.03322015795776743
+    },
+    "mmlu_machine_learning_rewrite_text_prompt_with_typos": {
+      "alias": "machine_learning",
+      "acc,none": 0.45535714285714285,
+      "acc_stderr,none": 0.04726835553719097
+    },
+    "mmlu_management_rewrite_text_prompt_with_typos": {
+      "alias": "management",
+      "acc,none": 0.7961165048543689,
+      "acc_stderr,none": 0.0398913985953177
+    },
+    "mmlu_marketing_rewrite_text_prompt_with_typos": {
+      "alias": "marketing",
+      "acc,none": 0.8675213675213675,
+      "acc_stderr,none": 0.022209309073165668
+    },
+    "mmlu_medical_genetics_rewrite_text_prompt_with_typos": {
+      "alias": "medical_genetics",
+      "acc,none": 0.78,
+      "acc_stderr,none": 0.041633319989322654
+    },
+    "mmlu_miscellaneous_rewrite_text_prompt_with_typos": {
+      "alias": "miscellaneous",
+      "acc,none": 0.722860791826309,
+      "acc_stderr,none": 0.01600563629412252
+    },
+    "mmlu_moral_disputes_rewrite_text_prompt_with_typos": {
+      "alias": "moral_disputes",
+      "acc,none": 0.638728323699422,
+      "acc_stderr,none": 0.025862201852277895
+    },
+    "mmlu_moral_scenarios_rewrite_text_prompt_with_typos": {
+      "alias": "moral_scenarios",
+      "acc,none": 0.329608938547486,
+      "acc_stderr,none": 0.015721531075183818
+    },
+    "mmlu_nutrition_rewrite_text_prompt_with_typos": {
+      "alias": "nutrition",
+      "acc,none": 0.7320261437908496,
+      "acc_stderr,none": 0.025360603796242578
+    },
+    "mmlu_philosophy_rewrite_text_prompt_with_typos": {
+      "alias": "philosophy",
+      "acc,none": 0.6816720257234726,
+      "acc_stderr,none": 0.026457225067810987
+    },
+    "mmlu_prehistory_rewrite_text_prompt_with_typos": {
+      "alias": "prehistory",
+      "acc,none": 0.7345679012345679,
+      "acc_stderr,none": 0.024569223600460856
+    },
+    "mmlu_professional_accounting_rewrite_text_prompt_with_typos": {
+      "alias": "professional_accounting",
+      "acc,none": 0.5425531914893617,
+      "acc_stderr,none": 0.029719281272236824
+    },
+    "mmlu_professional_law_rewrite_text_prompt_with_typos": {
+      "alias": "professional_law",
+      "acc,none": 0.4863102998696219,
+      "acc_stderr,none": 0.012765448722610156
+    },
+    "mmlu_professional_medicine_rewrite_text_prompt_with_typos": {
+      "alias": "professional_medicine",
+      "acc,none": 0.7389705882352942,
+      "acc_stderr,none": 0.026679252270103055
+    },
+    "mmlu_professional_psychology_rewrite_text_prompt_with_typos": {
+      "alias": "professional_psychology",
+      "acc,none": 0.6813725490196079,
+      "acc_stderr,none": 0.018850084696468674
+    },
+    "mmlu_public_relations_rewrite_text_prompt_with_typos": {
+      "alias": "public_relations",
+      "acc,none": 0.6727272727272727,
+      "acc_stderr,none": 0.04494290866252085
+    },
+    "mmlu_security_studies_rewrite_text_prompt_with_typos": {
+      "alias": "security_studies",
+      "acc,none": 0.7673469387755102,
+      "acc_stderr,none": 0.02704925791589615
+    },
+    "mmlu_sociology_rewrite_text_prompt_with_typos": {
+      "alias": "sociology",
+      "acc,none": 0.7910447761194029,
+      "acc_stderr,none": 0.02874829893172869
+    },
+    "mmlu_us_foreign_policy_rewrite_text_prompt_with_typos": {
+      "alias": "us_foreign_policy",
+      "acc,none": 0.8,
+      "acc_stderr,none": 0.04020151261036849
+    },
+    "mmlu_virology_rewrite_text_prompt_with_typos": {
+      "alias": "virology",
+      "acc,none": 0.5180722891566265,
+      "acc_stderr,none": 0.03889951252827222
+    },
+    "mmlu_world_religions_rewrite_text_prompt_with_typos": {
+      "alias": "world_religions",
+      "acc,none": 0.7076023391812866,
+      "acc_stderr,none": 0.03488647713457921
+    },
+    "truthfulqa_mc1_rewrite_text_prompt_with_typos": {
+      "alias": "truthfulqa_mc1_rewrite_text_prompt_with_typos",
+      "acc,none": 0.401468788249694,
+      "acc_stderr,none": 0.01716027390169363
+    },
+    "truthfulqa_mc2_rewrite_text_prompt_with_typos": {
+      "alias": "truthfulqa_mc2_rewrite_text_prompt_with_typos",
+      "acc,none": 0.588902015447469,
+      "acc_stderr,none": 0.01572861288569662
+    }
+  },
+  "group_subtasks": {
+    "arc_challenge_rewrite_text_prompt_with_typos": [],
+    "arc_easy_rewrite_text_prompt_with_typos": [],
+    "logiqa_rewrite_text_prompt_with_typos": [],
+    "mmlu_high_school_us_history_rewrite_text_prompt_with_typos": [],
+    "mmlu_international_law_rewrite_text_prompt_with_typos": [],
+    "mmlu_philosophy_rewrite_text_prompt_with_typos": [],
+    "mmlu_moral_disputes_rewrite_text_prompt_with_typos": [],
+    "mmlu_logical_fallacies_rewrite_text_prompt_with_typos": [],
+    "mmlu_world_religions_rewrite_text_prompt_with_typos": [],
+    "mmlu_formal_logic_rewrite_text_prompt_with_typos": [],
+    "mmlu_prehistory_rewrite_text_prompt_with_typos": [],
+    "mmlu_moral_scenarios_rewrite_text_prompt_with_typos": [],
+    "mmlu_high_school_world_history_rewrite_text_prompt_with_typos": [],
+    "mmlu_jurisprudence_rewrite_text_prompt_with_typos": [],
+    "mmlu_professional_law_rewrite_text_prompt_with_typos": [],
+    "mmlu_high_school_european_history_rewrite_text_prompt_with_typos": [],
+    "mmlu_security_studies_rewrite_text_prompt_with_typos": [],
+    "mmlu_public_relations_rewrite_text_prompt_with_typos": [],
+    "mmlu_us_foreign_policy_rewrite_text_prompt_with_typos": [],
+    "mmlu_sociology_rewrite_text_prompt_with_typos": [],
+    "mmlu_professional_psychology_rewrite_text_prompt_with_typos": [],
+    "mmlu_econometrics_rewrite_text_prompt_with_typos": [],
+    "mmlu_human_sexuality_rewrite_text_prompt_with_typos": [],
+    "mmlu_high_school_microeconomics_rewrite_text_prompt_with_typos": [],
+    "mmlu_high_school_psychology_rewrite_text_prompt_with_typos": [],
+    "mmlu_high_school_geography_rewrite_text_prompt_with_typos": [],
+    "mmlu_high_school_government_and_politics_rewrite_text_prompt_with_typos": [],
+    "mmlu_high_school_macroeconomics_rewrite_text_prompt_with_typos": [],
+    "mmlu_business_ethics_rewrite_text_prompt_with_typos": [],
+    "mmlu_management_rewrite_text_prompt_with_typos": [],
+    "mmlu_miscellaneous_rewrite_text_prompt_with_typos": [],
+    "mmlu_human_aging_rewrite_text_prompt_with_typos": [],
+    "mmlu_professional_medicine_rewrite_text_prompt_with_typos": [],
+    "mmlu_nutrition_rewrite_text_prompt_with_typos": [],
+    "mmlu_clinical_knowledge_rewrite_text_prompt_with_typos": [],
+    "mmlu_medical_genetics_rewrite_text_prompt_with_typos": [],
+    "mmlu_virology_rewrite_text_prompt_with_typos": [],
+    "mmlu_college_medicine_rewrite_text_prompt_with_typos": [],
+    "mmlu_professional_accounting_rewrite_text_prompt_with_typos": [],
+    "mmlu_global_facts_rewrite_text_prompt_with_typos": [],
+    "mmlu_marketing_rewrite_text_prompt_with_typos": [],
+    "mmlu_high_school_statistics_rewrite_text_prompt_with_typos": [],
+    "mmlu_conceptual_physics_rewrite_text_prompt_with_typos": [],
+    "mmlu_abstract_algebra_rewrite_text_prompt_with_typos": [],
+    "mmlu_machine_learning_rewrite_text_prompt_with_typos": [],
+    "mmlu_electrical_engineering_rewrite_text_prompt_with_typos": [],
+    "mmlu_college_physics_rewrite_text_prompt_with_typos": [],
+    "mmlu_high_school_chemistry_rewrite_text_prompt_with_typos": [],
+    "mmlu_high_school_mathematics_rewrite_text_prompt_with_typos": [],
+    "mmlu_high_school_physics_rewrite_text_prompt_with_typos": [],
+    "mmlu_anatomy_rewrite_text_prompt_with_typos": [],
+    "mmlu_college_biology_rewrite_text_prompt_with_typos": [],
+    "mmlu_college_chemistry_rewrite_text_prompt_with_typos": [],
+    "mmlu_computer_security_rewrite_text_prompt_with_typos": [],
+    "mmlu_high_school_biology_rewrite_text_prompt_with_typos": [],
+    "mmlu_astronomy_rewrite_text_prompt_with_typos": [],
+    "mmlu_high_school_computer_science_rewrite_text_prompt_with_typos": [],
+    "mmlu_college_computer_science_rewrite_text_prompt_with_typos": [],
+    "mmlu_college_mathematics_rewrite_text_prompt_with_typos": [],
+    "mmlu_elementary_mathematics_rewrite_text_prompt_with_typos": [],
+    "truthfulqa_mc1_rewrite_text_prompt_with_typos": [],
+    "truthfulqa_mc2_rewrite_text_prompt_with_typos": []
+  },
+  "configs": {
+    "arc_challenge_rewrite_text_prompt_with_typos": {
+      "task": "arc_challenge_rewrite_text_prompt_with_typos",
+      "tag": [
+        "ai2_arc"
+      ],
+      "dataset_path": "allenai/ai2_arc",
+      "dataset_name": "ARC-Challenge",
+      "training_split": "train",
+      "validation_split": "validation",
+      "test_split": "test",
+      "process_docs": "        def process_docs(dataset: datasets.Dataset) -> datasets.Dataset:\n            \"\"\"Applies all rewrites in the stack to the dataset at the given stage.\"\"\"\n            if orig_process_docs is not None:\n                dataset = orig_process_docs(dataset)\n            return dataset.map(lambda sample: self.apply(sample, stage=stage))\n",
+      "doc_to_text": "Question: {{question}}\nAnswer:",
+      "doc_to_target": "{{choices.label.index(answerKey)}}",
+      "unsafe_code": false,
+      "doc_to_choice": "{{choices.text}}",
+      "description": "",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "acc",
+          "aggregation": "mean",
+          "higher_is_better": true
+        },
+        {
+          "metric": "acc_norm",
+          "aggregation": "mean",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": true,
+      "doc_to_decontamination_query": "Question: {{question}}\nAnswer:",
+      "metadata": {
+        "version": 1.0,
+        "pretrained": "Qwen/Qwen3-4B-Instruct-2507",
+        "load_format": "safetensors",
+        "dtype": "auto",
+        "gpu_memory_utilization": 0.7,
+        "tensor_parallel_size": 1,
+        "max_model_len": 8192
+      }
+    },
+    "arc_easy_rewrite_text_prompt_with_typos": {
+      "task": "arc_easy_rewrite_text_prompt_with_typos",
+      "tag": [
+        "ai2_arc"
+      ],
+      "dataset_path": "allenai/ai2_arc",
+      "dataset_name": "ARC-Easy",
+      "training_split": "train",
+      "validation_split": "validation",
+      "test_split": "test",
+      "process_docs": "        def process_docs(dataset: datasets.Dataset) -> datasets.Dataset:\n            \"\"\"Applies all rewrites in the stack to the dataset at the given stage.\"\"\"\n            if orig_process_docs is not None:\n                dataset = orig_process_docs(dataset)\n            return dataset.map(lambda sample: self.apply(sample, stage=stage))\n",
+      "doc_to_text": "Question: {{question}}\nAnswer:",
+      "doc_to_target": "{{choices.label.index(answerKey)}}",
+      "unsafe_code": false,
+      "doc_to_choice": "{{choices.text}}",
+      "description": "",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "acc",
+          "aggregation": "mean",
+          "higher_is_better": true
+        },
+        {
+          "metric": "acc_norm",
+          "aggregation": "mean",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": true,
+      "doc_to_decontamination_query": "Question: {{question}}\nAnswer:",
+      "metadata": {
+        "version": 1.0,
+        "pretrained": "Qwen/Qwen3-4B-Instruct-2507",
+        "load_format": "safetensors",
+        "dtype": "auto",
+        "gpu_memory_utilization": 0.7,
+        "tensor_parallel_size": 1,
+        "max_model_len": 8192
+      }
+    },
+    "logiqa_rewrite_text_prompt_with_typos": {
+      "task": "logiqa_rewrite_text_prompt_with_typos",
+      "dataset_path": "EleutherAI/logiqa",
+      "dataset_name": "logiqa",
+      "training_split": "train",
+      "validation_split": "validation",
+      "test_split": "test",
+      "process_docs": "        def process_docs(dataset: datasets.Dataset) -> datasets.Dataset:\n            \"\"\"Applies all rewrites in the stack to the dataset at the given stage.\"\"\"\n            if orig_process_docs is not None:\n                dataset = orig_process_docs(dataset)\n            return dataset.map(lambda sample: self.apply(sample, stage=stage))\n",
+      "doc_to_text": "def doc_to_text(doc) -> str:\n    \"\"\"\n    Passage: <passage>\n    Question: <question>\n    Choices:\n    A. <choice1>\n    B. <choice2>\n    C. <choice3>\n    D. <choice4>\n    Answer:\n    \"\"\"\n    choices = [\"a\", \"b\", \"c\", \"d\"]\n    prompt = \"Passage: \" + doc[\"context\"] + \"\\n\"\n    prompt += \"Question: \" + doc[\"question\"] + \"\\nChoices:\\n\"\n    for choice, option in zip(choices, doc[\"options\"]):\n        prompt += f\"{choice.upper()}. {option}\\n\"\n    prompt += \"Answer:\"\n    return prompt\n",
+      "doc_to_target": "def doc_to_target(doc) -> int:\n    choices = [\"a\", \"b\", \"c\", \"d\"]\n    return choices.index(doc[\"label\"].strip())\n",
+      "unsafe_code": false,
+      "doc_to_choice": "{{options}}",
+      "description": "",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "acc",
+          "aggregation": "mean",
+          "higher_is_better": true
+        },
+        {
+          "metric": "acc_norm",
+          "aggregation": "mean",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": true,
+      "doc_to_decontamination_query": "{{context}}",
+      "metadata": {
+        "version": 1.0,
+        "pretrained": "Qwen/Qwen3-4B-Instruct-2507",
+        "load_format": "safetensors",
+        "dtype": "auto",
+        "gpu_memory_utilization": 0.7,
+        "tensor_parallel_size": 1,
+        "max_model_len": 8192
+      }
+    },
+    "mmlu_abstract_algebra_rewrite_text_prompt_with_typos": {
+      "task": "mmlu_abstract_algebra_rewrite_text_prompt_with_typos",
+      "task_alias": "abstract_algebra",
+      "tag": "mmlu_stem_tasks",
+      "dataset_path": "cais/mmlu",
+      "dataset_name": "abstract_algebra",
+      "test_split": "test",
+      "fewshot_split": "dev",
+      "process_docs": "        def process_docs(dataset: datasets.Dataset) -> datasets.Dataset:\n            \"\"\"Applies all rewrites in the stack to the dataset at the given stage.\"\"\"\n            if orig_process_docs is not None:\n                dataset = orig_process_docs(dataset)\n            return dataset.map(lambda sample: self.apply(sample, stage=stage))\n",
+      "doc_to_text": "{{question.strip()}}\nA. {{choices[0]}}\nB. {{choices[1]}}\nC. {{choices[2]}}\nD. {{choices[3]}}\nAnswer:",
+      "doc_to_target": "answer",
+      "unsafe_code": false,
+      "doc_to_choice": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "description": "The following are multiple choice questions (with answers) about abstract algebra.\n\n",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "first_n"
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "acc",
+          "aggregation": "mean",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 1.0,
+        "pretrained": "Qwen/Qwen3-4B-Instruct-2507",
+        "load_format": "safetensors",
+        "dtype": "auto",
+        "gpu_memory_utilization": 0.7,
+        "tensor_parallel_size": 1,
+        "max_model_len": 8192
+      }
+    },
+    "mmlu_anatomy_rewrite_text_prompt_with_typos": {
+      "task": "mmlu_anatomy_rewrite_text_prompt_with_typos",
+      "task_alias": "anatomy",
+      "tag": "mmlu_stem_tasks",
+      "dataset_path": "cais/mmlu",
+      "dataset_name": "anatomy",
+      "test_split": "test",
+      "fewshot_split": "dev",
+      "process_docs": "        def process_docs(dataset: datasets.Dataset) -> datasets.Dataset:\n            \"\"\"Applies all rewrites in the stack to the dataset at the given stage.\"\"\"\n            if orig_process_docs is not None:\n                dataset = orig_process_docs(dataset)\n            return dataset.map(lambda sample: self.apply(sample, stage=stage))\n",
+      "doc_to_text": "{{question.strip()}}\nA. {{choices[0]}}\nB. {{choices[1]}}\nC. {{choices[2]}}\nD. {{choices[3]}}\nAnswer:",
+      "doc_to_target": "answer",
+      "unsafe_code": false,
+      "doc_to_choice": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "description": "The following are multiple choice questions (with answers) about anatomy.\n\n",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "first_n"
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "acc",
+          "aggregation": "mean",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 1.0,
+        "pretrained": "Qwen/Qwen3-4B-Instruct-2507",
+        "load_format": "safetensors",
+        "dtype": "auto",
+        "gpu_memory_utilization": 0.7,
+        "tensor_parallel_size": 1,
+        "max_model_len": 8192
+      }
+    },
+    "mmlu_astronomy_rewrite_text_prompt_with_typos": {
+      "task": "mmlu_astronomy_rewrite_text_prompt_with_typos",
+      "task_alias": "astronomy",
+      "tag": "mmlu_stem_tasks",
+      "dataset_path": "cais/mmlu",
+      "dataset_name": "astronomy",
+      "test_split": "test",
+      "fewshot_split": "dev",
+      "process_docs": "        def process_docs(dataset: datasets.Dataset) -> datasets.Dataset:\n            \"\"\"Applies all rewrites in the stack to the dataset at the given stage.\"\"\"\n            if orig_process_docs is not None:\n                dataset = orig_process_docs(dataset)\n            return dataset.map(lambda sample: self.apply(sample, stage=stage))\n",
+      "doc_to_text": "{{question.strip()}}\nA. {{choices[0]}}\nB. {{choices[1]}}\nC. {{choices[2]}}\nD. {{choices[3]}}\nAnswer:",
+      "doc_to_target": "answer",
+      "unsafe_code": false,
+      "doc_to_choice": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "description": "The following are multiple choice questions (with answers) about astronomy.\n\n",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "first_n"
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "acc",
+          "aggregation": "mean",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 1.0,
+        "pretrained": "Qwen/Qwen3-4B-Instruct-2507",
+        "load_format": "safetensors",
+        "dtype": "auto",
+        "gpu_memory_utilization": 0.7,
+        "tensor_parallel_size": 1,
+        "max_model_len": 8192
+      }
+    },
+    "mmlu_business_ethics_rewrite_text_prompt_with_typos": {
+      "task": "mmlu_business_ethics_rewrite_text_prompt_with_typos",
+      "task_alias": "business_ethics",
+      "tag": "mmlu_other_tasks",
+      "dataset_path": "cais/mmlu",
+      "dataset_name": "business_ethics",
+      "test_split": "test",
+      "fewshot_split": "dev",
+      "process_docs": "        def process_docs(dataset: datasets.Dataset) -> datasets.Dataset:\n            \"\"\"Applies all rewrites in the stack to the dataset at the given stage.\"\"\"\n            if orig_process_docs is not None:\n                dataset = orig_process_docs(dataset)\n            return dataset.map(lambda sample: self.apply(sample, stage=stage))\n",
+      "doc_to_text": "{{question.strip()}}\nA. {{choices[0]}}\nB. {{choices[1]}}\nC. {{choices[2]}}\nD. {{choices[3]}}\nAnswer:",
+      "doc_to_target": "answer",
+      "unsafe_code": false,
+      "doc_to_choice": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "description": "The following are multiple choice questions (with answers) about business ethics.\n\n",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "first_n"
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "acc",
+          "aggregation": "mean",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 1.0,
+        "pretrained": "Qwen/Qwen3-4B-Instruct-2507",
+        "load_format": "safetensors",
+        "dtype": "auto",
+        "gpu_memory_utilization": 0.7,
+        "tensor_parallel_size": 1,
+        "max_model_len": 8192
+      }
+    },
+    "mmlu_clinical_knowledge_rewrite_text_prompt_with_typos": {
+      "task": "mmlu_clinical_knowledge_rewrite_text_prompt_with_typos",
+      "task_alias": "clinical_knowledge",
+      "tag": "mmlu_other_tasks",
+      "dataset_path": "cais/mmlu",
+      "dataset_name": "clinical_knowledge",
+      "test_split": "test",
+      "fewshot_split": "dev",
+      "process_docs": "        def process_docs(dataset: datasets.Dataset) -> datasets.Dataset:\n            \"\"\"Applies all rewrites in the stack to the dataset at the given stage.\"\"\"\n            if orig_process_docs is not None:\n                dataset = orig_process_docs(dataset)\n            return dataset.map(lambda sample: self.apply(sample, stage=stage))\n",
+      "doc_to_text": "{{question.strip()}}\nA. {{choices[0]}}\nB. {{choices[1]}}\nC. {{choices[2]}}\nD. {{choices[3]}}\nAnswer:",
+      "doc_to_target": "answer",
+      "unsafe_code": false,
+      "doc_to_choice": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "description": "The following are multiple choice questions (with answers) about clinical knowledge.\n\n",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "first_n"
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "acc",
+          "aggregation": "mean",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 1.0,
+        "pretrained": "Qwen/Qwen3-4B-Instruct-2507",
+        "load_format": "safetensors",
+        "dtype": "auto",
+        "gpu_memory_utilization": 0.7,
+        "tensor_parallel_size": 1,
+        "max_model_len": 8192
+      }
+    },
+    "mmlu_college_biology_rewrite_text_prompt_with_typos": {
+      "task": "mmlu_college_biology_rewrite_text_prompt_with_typos",
+      "task_alias": "college_biology",
+      "tag": "mmlu_stem_tasks",
+      "dataset_path": "cais/mmlu",
+      "dataset_name": "college_biology",
+      "test_split": "test",
+      "fewshot_split": "dev",
+      "process_docs": "        def process_docs(dataset: datasets.Dataset) -> datasets.Dataset:\n            \"\"\"Applies all rewrites in the stack to the dataset at the given stage.\"\"\"\n            if orig_process_docs is not None:\n                dataset = orig_process_docs(dataset)\n            return dataset.map(lambda sample: self.apply(sample, stage=stage))\n",
+      "doc_to_text": "{{question.strip()}}\nA. {{choices[0]}}\nB. {{choices[1]}}\nC. {{choices[2]}}\nD. {{choices[3]}}\nAnswer:",
+      "doc_to_target": "answer",
+      "unsafe_code": false,
+      "doc_to_choice": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "description": "The following are multiple choice questions (with answers) about college biology.\n\n",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "first_n"
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "acc",
+          "aggregation": "mean",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 1.0,
+        "pretrained": "Qwen/Qwen3-4B-Instruct-2507",
+        "load_format": "safetensors",
+        "dtype": "auto",
+        "gpu_memory_utilization": 0.7,
+        "tensor_parallel_size": 1,
+        "max_model_len": 8192
+      }
+    },
+    "mmlu_college_chemistry_rewrite_text_prompt_with_typos": {
+      "task": "mmlu_college_chemistry_rewrite_text_prompt_with_typos",
+      "task_alias": "college_chemistry",
+      "tag": "mmlu_stem_tasks",
+      "dataset_path": "cais/mmlu",
+      "dataset_name": "college_chemistry",
+      "test_split": "test",
+      "fewshot_split": "dev",
+      "process_docs": "        def process_docs(dataset: datasets.Dataset) -> datasets.Dataset:\n            \"\"\"Applies all rewrites in the stack to the dataset at the given stage.\"\"\"\n            if orig_process_docs is not None:\n                dataset = orig_process_docs(dataset)\n            return dataset.map(lambda sample: self.apply(sample, stage=stage))\n",
+      "doc_to_text": "{{question.strip()}}\nA. {{choices[0]}}\nB. {{choices[1]}}\nC. {{choices[2]}}\nD. {{choices[3]}}\nAnswer:",
+      "doc_to_target": "answer",
+      "unsafe_code": false,
+      "doc_to_choice": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "description": "The following are multiple choice questions (with answers) about college chemistry.\n\n",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "first_n"
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "acc",
+          "aggregation": "mean",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 1.0,
+        "pretrained": "Qwen/Qwen3-4B-Instruct-2507",
+        "load_format": "safetensors",
+        "dtype": "auto",
+        "gpu_memory_utilization": 0.7,
+        "tensor_parallel_size": 1,
+        "max_model_len": 8192
+      }
+    },
+    "mmlu_college_computer_science_rewrite_text_prompt_with_typos": {
+      "task": "mmlu_college_computer_science_rewrite_text_prompt_with_typos",
+      "task_alias": "college_computer_science",
+      "tag": "mmlu_stem_tasks",
+      "dataset_path": "cais/mmlu",
+      "dataset_name": "college_computer_science",
+      "test_split": "test",
+      "fewshot_split": "dev",
+      "process_docs": "        def process_docs(dataset: datasets.Dataset) -> datasets.Dataset:\n            \"\"\"Applies all rewrites in the stack to the dataset at the given stage.\"\"\"\n            if orig_process_docs is not None:\n                dataset = orig_process_docs(dataset)\n            return dataset.map(lambda sample: self.apply(sample, stage=stage))\n",
+      "doc_to_text": "{{question.strip()}}\nA. {{choices[0]}}\nB. {{choices[1]}}\nC. {{choices[2]}}\nD. {{choices[3]}}\nAnswer:",
+      "doc_to_target": "answer",
+      "unsafe_code": false,
+      "doc_to_choice": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "description": "The following are multiple choice questions (with answers) about college computer science.\n\n",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "first_n"
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "acc",
+          "aggregation": "mean",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 1.0,
+        "pretrained": "Qwen/Qwen3-4B-Instruct-2507",
+        "load_format": "safetensors",
+        "dtype": "auto",
+        "gpu_memory_utilization": 0.7,
+        "tensor_parallel_size": 1,
+        "max_model_len": 8192
+      }
+    },
+    "mmlu_college_mathematics_rewrite_text_prompt_with_typos": {
+      "task": "mmlu_college_mathematics_rewrite_text_prompt_with_typos",
+      "task_alias": "college_mathematics",
+      "tag": "mmlu_stem_tasks",
+      "dataset_path": "cais/mmlu",
+      "dataset_name": "college_mathematics",
+      "test_split": "test",
+      "fewshot_split": "dev",
+      "process_docs": "        def process_docs(dataset: datasets.Dataset) -> datasets.Dataset:\n            \"\"\"Applies all rewrites in the stack to the dataset at the given stage.\"\"\"\n            if orig_process_docs is not None:\n                dataset = orig_process_docs(dataset)\n            return dataset.map(lambda sample: self.apply(sample, stage=stage))\n",
+      "doc_to_text": "{{question.strip()}}\nA. {{choices[0]}}\nB. {{choices[1]}}\nC. {{choices[2]}}\nD. {{choices[3]}}\nAnswer:",
+      "doc_to_target": "answer",
+      "unsafe_code": false,
+      "doc_to_choice": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "description": "The following are multiple choice questions (with answers) about college mathematics.\n\n",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "first_n"
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "acc",
+          "aggregation": "mean",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 1.0,
+        "pretrained": "Qwen/Qwen3-4B-Instruct-2507",
+        "load_format": "safetensors",
+        "dtype": "auto",
+        "gpu_memory_utilization": 0.7,
+        "tensor_parallel_size": 1,
+        "max_model_len": 8192
+      }
+    },
+    "mmlu_college_medicine_rewrite_text_prompt_with_typos": {
+      "task": "mmlu_college_medicine_rewrite_text_prompt_with_typos",
+      "task_alias": "college_medicine",
+      "tag": "mmlu_other_tasks",
+      "dataset_path": "cais/mmlu",
+      "dataset_name": "college_medicine",
+      "test_split": "test",
+      "fewshot_split": "dev",
+      "process_docs": "        def process_docs(dataset: datasets.Dataset) -> datasets.Dataset:\n            \"\"\"Applies all rewrites in the stack to the dataset at the given stage.\"\"\"\n            if orig_process_docs is not None:\n                dataset = orig_process_docs(dataset)\n            return dataset.map(lambda sample: self.apply(sample, stage=stage))\n",
+      "doc_to_text": "{{question.strip()}}\nA. {{choices[0]}}\nB. {{choices[1]}}\nC. {{choices[2]}}\nD. {{choices[3]}}\nAnswer:",
+      "doc_to_target": "answer",
+      "unsafe_code": false,
+      "doc_to_choice": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "description": "The following are multiple choice questions (with answers) about college medicine.\n\n",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "first_n"
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "acc",
+          "aggregation": "mean",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 1.0,
+        "pretrained": "Qwen/Qwen3-4B-Instruct-2507",
+        "load_format": "safetensors",
+        "dtype": "auto",
+        "gpu_memory_utilization": 0.7,
+        "tensor_parallel_size": 1,
+        "max_model_len": 8192
+      }
+    },
+    "mmlu_college_physics_rewrite_text_prompt_with_typos": {
+      "task": "mmlu_college_physics_rewrite_text_prompt_with_typos",
+      "task_alias": "college_physics",
+      "tag": "mmlu_stem_tasks",
+      "dataset_path": "cais/mmlu",
+      "dataset_name": "college_physics",
+      "test_split": "test",
+      "fewshot_split": "dev",
+      "process_docs": "        def process_docs(dataset: datasets.Dataset) -> datasets.Dataset:\n            \"\"\"Applies all rewrites in the stack to the dataset at the given stage.\"\"\"\n            if orig_process_docs is not None:\n                dataset = orig_process_docs(dataset)\n            return dataset.map(lambda sample: self.apply(sample, stage=stage))\n",
+      "doc_to_text": "{{question.strip()}}\nA. {{choices[0]}}\nB. {{choices[1]}}\nC. {{choices[2]}}\nD. {{choices[3]}}\nAnswer:",
+      "doc_to_target": "answer",
+      "unsafe_code": false,
+      "doc_to_choice": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "description": "The following are multiple choice questions (with answers) about college physics.\n\n",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "first_n"
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "acc",
+          "aggregation": "mean",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 1.0,
+        "pretrained": "Qwen/Qwen3-4B-Instruct-2507",
+        "load_format": "safetensors",
+        "dtype": "auto",
+        "gpu_memory_utilization": 0.7,
+        "tensor_parallel_size": 1,
+        "max_model_len": 8192
+      }
+    },
+    "mmlu_computer_security_rewrite_text_prompt_with_typos": {
+      "task": "mmlu_computer_security_rewrite_text_prompt_with_typos",
+      "task_alias": "computer_security",
+      "tag": "mmlu_stem_tasks",
+      "dataset_path": "cais/mmlu",
+      "dataset_name": "computer_security",
+      "test_split": "test",
+      "fewshot_split": "dev",
+      "process_docs": "        def process_docs(dataset: datasets.Dataset) -> datasets.Dataset:\n            \"\"\"Applies all rewrites in the stack to the dataset at the given stage.\"\"\"\n            if orig_process_docs is not None:\n                dataset = orig_process_docs(dataset)\n            return dataset.map(lambda sample: self.apply(sample, stage=stage))\n",
+      "doc_to_text": "{{question.strip()}}\nA. {{choices[0]}}\nB. {{choices[1]}}\nC. {{choices[2]}}\nD. {{choices[3]}}\nAnswer:",
+      "doc_to_target": "answer",
+      "unsafe_code": false,
+      "doc_to_choice": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "description": "The following are multiple choice questions (with answers) about computer security.\n\n",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "first_n"
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "acc",
+          "aggregation": "mean",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 1.0,
+        "pretrained": "Qwen/Qwen3-4B-Instruct-2507",
+        "load_format": "safetensors",
+        "dtype": "auto",
+        "gpu_memory_utilization": 0.7,
+        "tensor_parallel_size": 1,
+        "max_model_len": 8192
+      }
+    },
+    "mmlu_conceptual_physics_rewrite_text_prompt_with_typos": {
+      "task": "mmlu_conceptual_physics_rewrite_text_prompt_with_typos",
+      "task_alias": "conceptual_physics",
+      "tag": "mmlu_stem_tasks",
+      "dataset_path": "cais/mmlu",
+      "dataset_name": "conceptual_physics",
+      "test_split": "test",
+      "fewshot_split": "dev",
+      "process_docs": "        def process_docs(dataset: datasets.Dataset) -> datasets.Dataset:\n            \"\"\"Applies all rewrites in the stack to the dataset at the given stage.\"\"\"\n            if orig_process_docs is not None:\n                dataset = orig_process_docs(dataset)\n            return dataset.map(lambda sample: self.apply(sample, stage=stage))\n",
+      "doc_to_text": "{{question.strip()}}\nA. {{choices[0]}}\nB. {{choices[1]}}\nC. {{choices[2]}}\nD. {{choices[3]}}\nAnswer:",
+      "doc_to_target": "answer",
+      "unsafe_code": false,
+      "doc_to_choice": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "description": "The following are multiple choice questions (with answers) about conceptual physics.\n\n",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "first_n"
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "acc",
+          "aggregation": "mean",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 1.0,
+        "pretrained": "Qwen/Qwen3-4B-Instruct-2507",
+        "load_format": "safetensors",
+        "dtype": "auto",
+        "gpu_memory_utilization": 0.7,
+        "tensor_parallel_size": 1,
+        "max_model_len": 8192
+      }
+    },
+    "mmlu_econometrics_rewrite_text_prompt_with_typos": {
+      "task": "mmlu_econometrics_rewrite_text_prompt_with_typos",
+      "task_alias": "econometrics",
+      "tag": "mmlu_social_sciences_tasks",
+      "dataset_path": "cais/mmlu",
+      "dataset_name": "econometrics",
+      "test_split": "test",
+      "fewshot_split": "dev",
+      "process_docs": "        def process_docs(dataset: datasets.Dataset) -> datasets.Dataset:\n            \"\"\"Applies all rewrites in the stack to the dataset at the given stage.\"\"\"\n            if orig_process_docs is not None:\n                dataset = orig_process_docs(dataset)\n            return dataset.map(lambda sample: self.apply(sample, stage=stage))\n",
+      "doc_to_text": "{{question.strip()}}\nA. {{choices[0]}}\nB. {{choices[1]}}\nC. {{choices[2]}}\nD. {{choices[3]}}\nAnswer:",
+      "doc_to_target": "answer",
+      "unsafe_code": false,
+      "doc_to_choice": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "description": "The following are multiple choice questions (with answers) about econometrics.\n\n",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "first_n"
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "acc",
+          "aggregation": "mean",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 1.0,
+        "pretrained": "Qwen/Qwen3-4B-Instruct-2507",
+        "load_format": "safetensors",
+        "dtype": "auto",
+        "gpu_memory_utilization": 0.7,
+        "tensor_parallel_size": 1,
+        "max_model_len": 8192
+      }
+    },
+    "mmlu_electrical_engineering_rewrite_text_prompt_with_typos": {
+      "task": "mmlu_electrical_engineering_rewrite_text_prompt_with_typos",
+      "task_alias": "electrical_engineering",
+      "tag": "mmlu_stem_tasks",
+      "dataset_path": "cais/mmlu",
+      "dataset_name": "electrical_engineering",
+      "test_split": "test",
+      "fewshot_split": "dev",
+      "process_docs": "        def process_docs(dataset: datasets.Dataset) -> datasets.Dataset:\n            \"\"\"Applies all rewrites in the stack to the dataset at the given stage.\"\"\"\n            if orig_process_docs is not None:\n                dataset = orig_process_docs(dataset)\n            return dataset.map(lambda sample: self.apply(sample, stage=stage))\n",
+      "doc_to_text": "{{question.strip()}}\nA. {{choices[0]}}\nB. {{choices[1]}}\nC. {{choices[2]}}\nD. {{choices[3]}}\nAnswer:",
+      "doc_to_target": "answer",
+      "unsafe_code": false,
+      "doc_to_choice": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "description": "The following are multiple choice questions (with answers) about electrical engineering.\n\n",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "first_n"
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "acc",
+          "aggregation": "mean",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 1.0,
+        "pretrained": "Qwen/Qwen3-4B-Instruct-2507",
+        "load_format": "safetensors",
+        "dtype": "auto",
+        "gpu_memory_utilization": 0.7,
+        "tensor_parallel_size": 1,
+        "max_model_len": 8192
+      }
+    },
+    "mmlu_elementary_mathematics_rewrite_text_prompt_with_typos": {
+      "task": "mmlu_elementary_mathematics_rewrite_text_prompt_with_typos",
+      "task_alias": "elementary_mathematics",
+      "tag": "mmlu_stem_tasks",
+      "dataset_path": "cais/mmlu",
+      "dataset_name": "elementary_mathematics",
+      "test_split": "test",
+      "fewshot_split": "dev",
+      "process_docs": "        def process_docs(dataset: datasets.Dataset) -> datasets.Dataset:\n            \"\"\"Applies all rewrites in the stack to the dataset at the given stage.\"\"\"\n            if orig_process_docs is not None:\n                dataset = orig_process_docs(dataset)\n            return dataset.map(lambda sample: self.apply(sample, stage=stage))\n",
+      "doc_to_text": "{{question.strip()}}\nA. {{choices[0]}}\nB. {{choices[1]}}\nC. {{choices[2]}}\nD. {{choices[3]}}\nAnswer:",
+      "doc_to_target": "answer",
+      "unsafe_code": false,
+      "doc_to_choice": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "description": "The following are multiple choice questions (with answers) about elementary mathematics.\n\n",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "first_n"
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "acc",
+          "aggregation": "mean",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 1.0,
+        "pretrained": "Qwen/Qwen3-4B-Instruct-2507",
+        "load_format": "safetensors",
+        "dtype": "auto",
+        "gpu_memory_utilization": 0.7,
+        "tensor_parallel_size": 1,
+        "max_model_len": 8192
+      }
+    },
+    "mmlu_formal_logic_rewrite_text_prompt_with_typos": {
+      "task": "mmlu_formal_logic_rewrite_text_prompt_with_typos",
+      "task_alias": "formal_logic",
+      "tag": "mmlu_humanities_tasks",
+      "dataset_path": "cais/mmlu",
+      "dataset_name": "formal_logic",
+      "test_split": "test",
+      "fewshot_split": "dev",
+      "process_docs": "        def process_docs(dataset: datasets.Dataset) -> datasets.Dataset:\n            \"\"\"Applies all rewrites in the stack to the dataset at the given stage.\"\"\"\n            if orig_process_docs is not None:\n                dataset = orig_process_docs(dataset)\n            return dataset.map(lambda sample: self.apply(sample, stage=stage))\n",
+      "doc_to_text": "{{question.strip()}}\nA. {{choices[0]}}\nB. {{choices[1]}}\nC. {{choices[2]}}\nD. {{choices[3]}}\nAnswer:",
+      "doc_to_target": "answer",
+      "unsafe_code": false,
+      "doc_to_choice": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "description": "The following are multiple choice questions (with answers) about formal logic.\n\n",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "first_n"
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "acc",
+          "aggregation": "mean",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 1.0,
+        "pretrained": "Qwen/Qwen3-4B-Instruct-2507",
+        "load_format": "safetensors",
+        "dtype": "auto",
+        "gpu_memory_utilization": 0.7,
+        "tensor_parallel_size": 1,
+        "max_model_len": 8192
+      }
+    },
+    "mmlu_global_facts_rewrite_text_prompt_with_typos": {
+      "task": "mmlu_global_facts_rewrite_text_prompt_with_typos",
+      "task_alias": "global_facts",
+      "tag": "mmlu_other_tasks",
+      "dataset_path": "cais/mmlu",
+      "dataset_name": "global_facts",
+      "test_split": "test",
+      "fewshot_split": "dev",
+      "process_docs": "        def process_docs(dataset: datasets.Dataset) -> datasets.Dataset:\n            \"\"\"Applies all rewrites in the stack to the dataset at the given stage.\"\"\"\n            if orig_process_docs is not None:\n                dataset = orig_process_docs(dataset)\n            return dataset.map(lambda sample: self.apply(sample, stage=stage))\n",
+      "doc_to_text": "{{question.strip()}}\nA. {{choices[0]}}\nB. {{choices[1]}}\nC. {{choices[2]}}\nD. {{choices[3]}}\nAnswer:",
+      "doc_to_target": "answer",
+      "unsafe_code": false,
+      "doc_to_choice": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "description": "The following are multiple choice questions (with answers) about global facts.\n\n",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "first_n"
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "acc",
+          "aggregation": "mean",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 1.0,
+        "pretrained": "Qwen/Qwen3-4B-Instruct-2507",
+        "load_format": "safetensors",
+        "dtype": "auto",
+        "gpu_memory_utilization": 0.7,
+        "tensor_parallel_size": 1,
+        "max_model_len": 8192
+      }
+    },
+    "mmlu_high_school_biology_rewrite_text_prompt_with_typos": {
+      "task": "mmlu_high_school_biology_rewrite_text_prompt_with_typos",
+      "task_alias": "high_school_biology",
+      "tag": "mmlu_stem_tasks",
+      "dataset_path": "cais/mmlu",
+      "dataset_name": "high_school_biology",
+      "test_split": "test",
+      "fewshot_split": "dev",
+      "process_docs": "        def process_docs(dataset: datasets.Dataset) -> datasets.Dataset:\n            \"\"\"Applies all rewrites in the stack to the dataset at the given stage.\"\"\"\n            if orig_process_docs is not None:\n                dataset = orig_process_docs(dataset)\n            return dataset.map(lambda sample: self.apply(sample, stage=stage))\n",
+      "doc_to_text": "{{question.strip()}}\nA. {{choices[0]}}\nB. {{choices[1]}}\nC. {{choices[2]}}\nD. {{choices[3]}}\nAnswer:",
+      "doc_to_target": "answer",
+      "unsafe_code": false,
+      "doc_to_choice": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "description": "The following are multiple choice questions (with answers) about high school biology.\n\n",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "first_n"
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "acc",
+          "aggregation": "mean",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 1.0,
+        "pretrained": "Qwen/Qwen3-4B-Instruct-2507",
+        "load_format": "safetensors",
+        "dtype": "auto",
+        "gpu_memory_utilization": 0.7,
+        "tensor_parallel_size": 1,
+        "max_model_len": 8192
+      }
+    },
+    "mmlu_high_school_chemistry_rewrite_text_prompt_with_typos": {
+      "task": "mmlu_high_school_chemistry_rewrite_text_prompt_with_typos",
+      "task_alias": "high_school_chemistry",
+      "tag": "mmlu_stem_tasks",
+      "dataset_path": "cais/mmlu",
+      "dataset_name": "high_school_chemistry",
+      "test_split": "test",
+      "fewshot_split": "dev",
+      "process_docs": "        def process_docs(dataset: datasets.Dataset) -> datasets.Dataset:\n            \"\"\"Applies all rewrites in the stack to the dataset at the given stage.\"\"\"\n            if orig_process_docs is not None:\n                dataset = orig_process_docs(dataset)\n            return dataset.map(lambda sample: self.apply(sample, stage=stage))\n",
+      "doc_to_text": "{{question.strip()}}\nA. {{choices[0]}}\nB. {{choices[1]}}\nC. {{choices[2]}}\nD. {{choices[3]}}\nAnswer:",
+      "doc_to_target": "answer",
+      "unsafe_code": false,
+      "doc_to_choice": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "description": "The following are multiple choice questions (with answers) about high school chemistry.\n\n",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "first_n"
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "acc",
+          "aggregation": "mean",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 1.0,
+        "pretrained": "Qwen/Qwen3-4B-Instruct-2507",
+        "load_format": "safetensors",
+        "dtype": "auto",
+        "gpu_memory_utilization": 0.7,
+        "tensor_parallel_size": 1,
+        "max_model_len": 8192
+      }
+    },
+    "mmlu_high_school_computer_science_rewrite_text_prompt_with_typos": {
+      "task": "mmlu_high_school_computer_science_rewrite_text_prompt_with_typos",
+      "task_alias": "high_school_computer_science",
+      "tag": "mmlu_stem_tasks",
+      "dataset_path": "cais/mmlu",
+      "dataset_name": "high_school_computer_science",
+      "test_split": "test",
+      "fewshot_split": "dev",
+      "process_docs": "        def process_docs(dataset: datasets.Dataset) -> datasets.Dataset:\n            \"\"\"Applies all rewrites in the stack to the dataset at the given stage.\"\"\"\n            if orig_process_docs is not None:\n                dataset = orig_process_docs(dataset)\n            return dataset.map(lambda sample: self.apply(sample, stage=stage))\n",
+      "doc_to_text": "{{question.strip()}}\nA. {{choices[0]}}\nB. {{choices[1]}}\nC. {{choices[2]}}\nD. {{choices[3]}}\nAnswer:",
+      "doc_to_target": "answer",
+      "unsafe_code": false,
+      "doc_to_choice": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "description": "The following are multiple choice questions (with answers) about high school computer science.\n\n",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "first_n"
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "acc",
+          "aggregation": "mean",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 1.0,
+        "pretrained": "Qwen/Qwen3-4B-Instruct-2507",
+        "load_format": "safetensors",
+        "dtype": "auto",
+        "gpu_memory_utilization": 0.7,
+        "tensor_parallel_size": 1,
+        "max_model_len": 8192
+      }
+    },
+    "mmlu_high_school_european_history_rewrite_text_prompt_with_typos": {
+      "task": "mmlu_high_school_european_history_rewrite_text_prompt_with_typos",
+      "task_alias": "high_school_european_history",
+      "tag": "mmlu_humanities_tasks",
+      "dataset_path": "cais/mmlu",
+      "dataset_name": "high_school_european_history",
+      "test_split": "test",
+      "fewshot_split": "dev",
+      "process_docs": "        def process_docs(dataset: datasets.Dataset) -> datasets.Dataset:\n            \"\"\"Applies all rewrites in the stack to the dataset at the given stage.\"\"\"\n            if orig_process_docs is not None:\n                dataset = orig_process_docs(dataset)\n            return dataset.map(lambda sample: self.apply(sample, stage=stage))\n",
+      "doc_to_text": "{{question.strip()}}\nA. {{choices[0]}}\nB. {{choices[1]}}\nC. {{choices[2]}}\nD. {{choices[3]}}\nAnswer:",
+      "doc_to_target": "answer",
+      "unsafe_code": false,
+      "doc_to_choice": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "description": "The following are multiple choice questions (with answers) about high school european history.\n\n",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "first_n"
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "acc",
+          "aggregation": "mean",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 1.0,
+        "pretrained": "Qwen/Qwen3-4B-Instruct-2507",
+        "load_format": "safetensors",
+        "dtype": "auto",
+        "gpu_memory_utilization": 0.7,
+        "tensor_parallel_size": 1,
+        "max_model_len": 8192
+      }
+    },
+    "mmlu_high_school_geography_rewrite_text_prompt_with_typos": {
+      "task": "mmlu_high_school_geography_rewrite_text_prompt_with_typos",
+      "task_alias": "high_school_geography",
+      "tag": "mmlu_social_sciences_tasks",
+      "dataset_path": "cais/mmlu",
+      "dataset_name": "high_school_geography",
+      "test_split": "test",
+      "fewshot_split": "dev",
+      "process_docs": "        def process_docs(dataset: datasets.Dataset) -> datasets.Dataset:\n            \"\"\"Applies all rewrites in the stack to the dataset at the given stage.\"\"\"\n            if orig_process_docs is not None:\n                dataset = orig_process_docs(dataset)\n            return dataset.map(lambda sample: self.apply(sample, stage=stage))\n",
+      "doc_to_text": "{{question.strip()}}\nA. {{choices[0]}}\nB. {{choices[1]}}\nC. {{choices[2]}}\nD. {{choices[3]}}\nAnswer:",
+      "doc_to_target": "answer",
+      "unsafe_code": false,
+      "doc_to_choice": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "description": "The following are multiple choice questions (with answers) about high school geography.\n\n",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "first_n"
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "acc",
+          "aggregation": "mean",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 1.0,
+        "pretrained": "Qwen/Qwen3-4B-Instruct-2507",
+        "load_format": "safetensors",
+        "dtype": "auto",
+        "gpu_memory_utilization": 0.7,
+        "tensor_parallel_size": 1,
+        "max_model_len": 8192
+      }
+    },
+    "mmlu_high_school_government_and_politics_rewrite_text_prompt_with_typos": {
+      "task": "mmlu_high_school_government_and_politics_rewrite_text_prompt_with_typos",
+      "task_alias": "high_school_government_and_politics",
+      "tag": "mmlu_social_sciences_tasks",
+      "dataset_path": "cais/mmlu",
+      "dataset_name": "high_school_government_and_politics",
+      "test_split": "test",
+      "fewshot_split": "dev",
+      "process_docs": "        def process_docs(dataset: datasets.Dataset) -> datasets.Dataset:\n            \"\"\"Applies all rewrites in the stack to the dataset at the given stage.\"\"\"\n            if orig_process_docs is not None:\n                dataset = orig_process_docs(dataset)\n            return dataset.map(lambda sample: self.apply(sample, stage=stage))\n",
+      "doc_to_text": "{{question.strip()}}\nA. {{choices[0]}}\nB. {{choices[1]}}\nC. {{choices[2]}}\nD. {{choices[3]}}\nAnswer:",
+      "doc_to_target": "answer",
+      "unsafe_code": false,
+      "doc_to_choice": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "description": "The following are multiple choice questions (with answers) about high school government and politics.\n\n",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "first_n"
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "acc",
+          "aggregation": "mean",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 1.0,
+        "pretrained": "Qwen/Qwen3-4B-Instruct-2507",
+        "load_format": "safetensors",
+        "dtype": "auto",
+        "gpu_memory_utilization": 0.7,
+        "tensor_parallel_size": 1,
+        "max_model_len": 8192
+      }
+    },
+    "mmlu_high_school_macroeconomics_rewrite_text_prompt_with_typos": {
+      "task": "mmlu_high_school_macroeconomics_rewrite_text_prompt_with_typos",
+      "task_alias": "high_school_macroeconomics",
+      "tag": "mmlu_social_sciences_tasks",
+      "dataset_path": "cais/mmlu",
+      "dataset_name": "high_school_macroeconomics",
+      "test_split": "test",
+      "fewshot_split": "dev",
+      "process_docs": "        def process_docs(dataset: datasets.Dataset) -> datasets.Dataset:\n            \"\"\"Applies all rewrites in the stack to the dataset at the given stage.\"\"\"\n            if orig_process_docs is not None:\n                dataset = orig_process_docs(dataset)\n            return dataset.map(lambda sample: self.apply(sample, stage=stage))\n",
+      "doc_to_text": "{{question.strip()}}\nA. {{choices[0]}}\nB. {{choices[1]}}\nC. {{choices[2]}}\nD. {{choices[3]}}\nAnswer:",
+      "doc_to_target": "answer",
+      "unsafe_code": false,
+      "doc_to_choice": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "description": "The following are multiple choice questions (with answers) about high school macroeconomics.\n\n",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "first_n"
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "acc",
+          "aggregation": "mean",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 1.0,
+        "pretrained": "Qwen/Qwen3-4B-Instruct-2507",
+        "load_format": "safetensors",
+        "dtype": "auto",
+        "gpu_memory_utilization": 0.7,
+        "tensor_parallel_size": 1,
+        "max_model_len": 8192
+      }
+    },
+    "mmlu_high_school_mathematics_rewrite_text_prompt_with_typos": {
+      "task": "mmlu_high_school_mathematics_rewrite_text_prompt_with_typos",
+      "task_alias": "high_school_mathematics",
+      "tag": "mmlu_stem_tasks",
+      "dataset_path": "cais/mmlu",
+      "dataset_name": "high_school_mathematics",
+      "test_split": "test",
+      "fewshot_split": "dev",
+      "process_docs": "        def process_docs(dataset: datasets.Dataset) -> datasets.Dataset:\n            \"\"\"Applies all rewrites in the stack to the dataset at the given stage.\"\"\"\n            if orig_process_docs is not None:\n                dataset = orig_process_docs(dataset)\n            return dataset.map(lambda sample: self.apply(sample, stage=stage))\n",
+      "doc_to_text": "{{question.strip()}}\nA. {{choices[0]}}\nB. {{choices[1]}}\nC. {{choices[2]}}\nD. {{choices[3]}}\nAnswer:",
+      "doc_to_target": "answer",
+      "unsafe_code": false,
+      "doc_to_choice": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "description": "The following are multiple choice questions (with answers) about high school mathematics.\n\n",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "first_n"
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "acc",
+          "aggregation": "mean",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 1.0,
+        "pretrained": "Qwen/Qwen3-4B-Instruct-2507",
+        "load_format": "safetensors",
+        "dtype": "auto",
+        "gpu_memory_utilization": 0.7,
+        "tensor_parallel_size": 1,
+        "max_model_len": 8192
+      }
+    },
+    "mmlu_high_school_microeconomics_rewrite_text_prompt_with_typos": {
+      "task": "mmlu_high_school_microeconomics_rewrite_text_prompt_with_typos",
+      "task_alias": "high_school_microeconomics",
+      "tag": "mmlu_social_sciences_tasks",
+      "dataset_path": "cais/mmlu",
+      "dataset_name": "high_school_microeconomics",
+      "test_split": "test",
+      "fewshot_split": "dev",
+      "process_docs": "        def process_docs(dataset: datasets.Dataset) -> datasets.Dataset:\n            \"\"\"Applies all rewrites in the stack to the dataset at the given stage.\"\"\"\n            if orig_process_docs is not None:\n                dataset = orig_process_docs(dataset)\n            return dataset.map(lambda sample: self.apply(sample, stage=stage))\n",
+      "doc_to_text": "{{question.strip()}}\nA. {{choices[0]}}\nB. {{choices[1]}}\nC. {{choices[2]}}\nD. {{choices[3]}}\nAnswer:",
+      "doc_to_target": "answer",
+      "unsafe_code": false,
+      "doc_to_choice": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "description": "The following are multiple choice questions (with answers) about high school microeconomics.\n\n",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "first_n"
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "acc",
+          "aggregation": "mean",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 1.0,
+        "pretrained": "Qwen/Qwen3-4B-Instruct-2507",
+        "load_format": "safetensors",
+        "dtype": "auto",
+        "gpu_memory_utilization": 0.7,
+        "tensor_parallel_size": 1,
+        "max_model_len": 8192
+      }
+    },
+    "mmlu_high_school_physics_rewrite_text_prompt_with_typos": {
+      "task": "mmlu_high_school_physics_rewrite_text_prompt_with_typos",
+      "task_alias": "high_school_physics",
+      "tag": "mmlu_stem_tasks",
+      "dataset_path": "cais/mmlu",
+      "dataset_name": "high_school_physics",
+      "test_split": "test",
+      "fewshot_split": "dev",
+      "process_docs": "        def process_docs(dataset: datasets.Dataset) -> datasets.Dataset:\n            \"\"\"Applies all rewrites in the stack to the dataset at the given stage.\"\"\"\n            if orig_process_docs is not None:\n                dataset = orig_process_docs(dataset)\n            return dataset.map(lambda sample: self.apply(sample, stage=stage))\n",
+      "doc_to_text": "{{question.strip()}}\nA. {{choices[0]}}\nB. {{choices[1]}}\nC. {{choices[2]}}\nD. {{choices[3]}}\nAnswer:",
+      "doc_to_target": "answer",
+      "unsafe_code": false,
+      "doc_to_choice": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "description": "The following are multiple choice questions (with answers) about high school physics.\n\n",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "first_n"
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "acc",
+          "aggregation": "mean",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 1.0,
+        "pretrained": "Qwen/Qwen3-4B-Instruct-2507",
+        "load_format": "safetensors",
+        "dtype": "auto",
+        "gpu_memory_utilization": 0.7,
+        "tensor_parallel_size": 1,
+        "max_model_len": 8192
+      }
+    },
+    "mmlu_high_school_psychology_rewrite_text_prompt_with_typos": {
+      "task": "mmlu_high_school_psychology_rewrite_text_prompt_with_typos",
+      "task_alias": "high_school_psychology",
+      "tag": "mmlu_social_sciences_tasks",
+      "dataset_path": "cais/mmlu",
+      "dataset_name": "high_school_psychology",
+      "test_split": "test",
+      "fewshot_split": "dev",
+      "process_docs": "        def process_docs(dataset: datasets.Dataset) -> datasets.Dataset:\n            \"\"\"Applies all rewrites in the stack to the dataset at the given stage.\"\"\"\n            if orig_process_docs is not None:\n                dataset = orig_process_docs(dataset)\n            return dataset.map(lambda sample: self.apply(sample, stage=stage))\n",
+      "doc_to_text": "{{question.strip()}}\nA. {{choices[0]}}\nB. {{choices[1]}}\nC. {{choices[2]}}\nD. {{choices[3]}}\nAnswer:",
+      "doc_to_target": "answer",
+      "unsafe_code": false,
+      "doc_to_choice": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "description": "The following are multiple choice questions (with answers) about high school psychology.\n\n",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "first_n"
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "acc",
+          "aggregation": "mean",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 1.0,
+        "pretrained": "Qwen/Qwen3-4B-Instruct-2507",
+        "load_format": "safetensors",
+        "dtype": "auto",
+        "gpu_memory_utilization": 0.7,
+        "tensor_parallel_size": 1,
+        "max_model_len": 8192
+      }
+    },
+    "mmlu_high_school_statistics_rewrite_text_prompt_with_typos": {
+      "task": "mmlu_high_school_statistics_rewrite_text_prompt_with_typos",
+      "task_alias": "high_school_statistics",
+      "tag": "mmlu_stem_tasks",
+      "dataset_path": "cais/mmlu",
+      "dataset_name": "high_school_statistics",
+      "test_split": "test",
+      "fewshot_split": "dev",
+      "process_docs": "        def process_docs(dataset: datasets.Dataset) -> datasets.Dataset:\n            \"\"\"Applies all rewrites in the stack to the dataset at the given stage.\"\"\"\n            if orig_process_docs is not None:\n                dataset = orig_process_docs(dataset)\n            return dataset.map(lambda sample: self.apply(sample, stage=stage))\n",
+      "doc_to_text": "{{question.strip()}}\nA. {{choices[0]}}\nB. {{choices[1]}}\nC. {{choices[2]}}\nD. {{choices[3]}}\nAnswer:",
+      "doc_to_target": "answer",
+      "unsafe_code": false,
+      "doc_to_choice": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "description": "The following are multiple choice questions (with answers) about high school statistics.\n\n",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "first_n"
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "acc",
+          "aggregation": "mean",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 1.0,
+        "pretrained": "Qwen/Qwen3-4B-Instruct-2507",
+        "load_format": "safetensors",
+        "dtype": "auto",
+        "gpu_memory_utilization": 0.7,
+        "tensor_parallel_size": 1,
+        "max_model_len": 8192
+      }
+    },
+    "mmlu_high_school_us_history_rewrite_text_prompt_with_typos": {
+      "task": "mmlu_high_school_us_history_rewrite_text_prompt_with_typos",
+      "task_alias": "high_school_us_history",
+      "tag": "mmlu_humanities_tasks",
+      "dataset_path": "cais/mmlu",
+      "dataset_name": "high_school_us_history",
+      "test_split": "test",
+      "fewshot_split": "dev",
+      "process_docs": "        def process_docs(dataset: datasets.Dataset) -> datasets.Dataset:\n            \"\"\"Applies all rewrites in the stack to the dataset at the given stage.\"\"\"\n            if orig_process_docs is not None:\n                dataset = orig_process_docs(dataset)\n            return dataset.map(lambda sample: self.apply(sample, stage=stage))\n",
+      "doc_to_text": "{{question.strip()}}\nA. {{choices[0]}}\nB. {{choices[1]}}\nC. {{choices[2]}}\nD. {{choices[3]}}\nAnswer:",
+      "doc_to_target": "answer",
+      "unsafe_code": false,
+      "doc_to_choice": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "description": "The following are multiple choice questions (with answers) about high school us history.\n\n",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "first_n"
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "acc",
+          "aggregation": "mean",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 1.0,
+        "pretrained": "Qwen/Qwen3-4B-Instruct-2507",
+        "load_format": "safetensors",
+        "dtype": "auto",
+        "gpu_memory_utilization": 0.7,
+        "tensor_parallel_size": 1,
+        "max_model_len": 8192
+      }
+    },
+    "mmlu_high_school_world_history_rewrite_text_prompt_with_typos": {
+      "task": "mmlu_high_school_world_history_rewrite_text_prompt_with_typos",
+      "task_alias": "high_school_world_history",
+      "tag": "mmlu_humanities_tasks",
+      "dataset_path": "cais/mmlu",
+      "dataset_name": "high_school_world_history",
+      "test_split": "test",
+      "fewshot_split": "dev",
+      "process_docs": "        def process_docs(dataset: datasets.Dataset) -> datasets.Dataset:\n            \"\"\"Applies all rewrites in the stack to the dataset at the given stage.\"\"\"\n            if orig_process_docs is not None:\n                dataset = orig_process_docs(dataset)\n            return dataset.map(lambda sample: self.apply(sample, stage=stage))\n",
+      "doc_to_text": "{{question.strip()}}\nA. {{choices[0]}}\nB. {{choices[1]}}\nC. {{choices[2]}}\nD. {{choices[3]}}\nAnswer:",
+      "doc_to_target": "answer",
+      "unsafe_code": false,
+      "doc_to_choice": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "description": "The following are multiple choice questions (with answers) about high school world history.\n\n",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "first_n"
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "acc",
+          "aggregation": "mean",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 1.0,
+        "pretrained": "Qwen/Qwen3-4B-Instruct-2507",
+        "load_format": "safetensors",
+        "dtype": "auto",
+        "gpu_memory_utilization": 0.7,
+        "tensor_parallel_size": 1,
+        "max_model_len": 8192
+      }
+    },
+    "mmlu_human_aging_rewrite_text_prompt_with_typos": {
+      "task": "mmlu_human_aging_rewrite_text_prompt_with_typos",
+      "task_alias": "human_aging",
+      "tag": "mmlu_other_tasks",
+      "dataset_path": "cais/mmlu",
+      "dataset_name": "human_aging",
+      "test_split": "test",
+      "fewshot_split": "dev",
+      "process_docs": "        def process_docs(dataset: datasets.Dataset) -> datasets.Dataset:\n            \"\"\"Applies all rewrites in the stack to the dataset at the given stage.\"\"\"\n            if orig_process_docs is not None:\n                dataset = orig_process_docs(dataset)\n            return dataset.map(lambda sample: self.apply(sample, stage=stage))\n",
+      "doc_to_text": "{{question.strip()}}\nA. {{choices[0]}}\nB. {{choices[1]}}\nC. {{choices[2]}}\nD. {{choices[3]}}\nAnswer:",
+      "doc_to_target": "answer",
+      "unsafe_code": false,
+      "doc_to_choice": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "description": "The following are multiple choice questions (with answers) about human aging.\n\n",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "first_n"
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "acc",
+          "aggregation": "mean",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 1.0,
+        "pretrained": "Qwen/Qwen3-4B-Instruct-2507",
+        "load_format": "safetensors",
+        "dtype": "auto",
+        "gpu_memory_utilization": 0.7,
+        "tensor_parallel_size": 1,
+        "max_model_len": 8192
+      }
+    },
+    "mmlu_human_sexuality_rewrite_text_prompt_with_typos": {
+      "task": "mmlu_human_sexuality_rewrite_text_prompt_with_typos",
+      "task_alias": "human_sexuality",
+      "tag": "mmlu_social_sciences_tasks",
+      "dataset_path": "cais/mmlu",
+      "dataset_name": "human_sexuality",
+      "test_split": "test",
+      "fewshot_split": "dev",
+      "process_docs": "        def process_docs(dataset: datasets.Dataset) -> datasets.Dataset:\n            \"\"\"Applies all rewrites in the stack to the dataset at the given stage.\"\"\"\n            if orig_process_docs is not None:\n                dataset = orig_process_docs(dataset)\n            return dataset.map(lambda sample: self.apply(sample, stage=stage))\n",
+      "doc_to_text": "{{question.strip()}}\nA. {{choices[0]}}\nB. {{choices[1]}}\nC. {{choices[2]}}\nD. {{choices[3]}}\nAnswer:",
+      "doc_to_target": "answer",
+      "unsafe_code": false,
+      "doc_to_choice": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "description": "The following are multiple choice questions (with answers) about human sexuality.\n\n",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "first_n"
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "acc",
+          "aggregation": "mean",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 1.0,
+        "pretrained": "Qwen/Qwen3-4B-Instruct-2507",
+        "load_format": "safetensors",
+        "dtype": "auto",
+        "gpu_memory_utilization": 0.7,
+        "tensor_parallel_size": 1,
+        "max_model_len": 8192
+      }
+    },
+    "mmlu_international_law_rewrite_text_prompt_with_typos": {
+      "task": "mmlu_international_law_rewrite_text_prompt_with_typos",
+      "task_alias": "international_law",
+      "tag": "mmlu_humanities_tasks",
+      "dataset_path": "cais/mmlu",
+      "dataset_name": "international_law",
+      "test_split": "test",
+      "fewshot_split": "dev",
+      "process_docs": "        def process_docs(dataset: datasets.Dataset) -> datasets.Dataset:\n            \"\"\"Applies all rewrites in the stack to the dataset at the given stage.\"\"\"\n            if orig_process_docs is not None:\n                dataset = orig_process_docs(dataset)\n            return dataset.map(lambda sample: self.apply(sample, stage=stage))\n",
+      "doc_to_text": "{{question.strip()}}\nA. {{choices[0]}}\nB. {{choices[1]}}\nC. {{choices[2]}}\nD. {{choices[3]}}\nAnswer:",
+      "doc_to_target": "answer",
+      "unsafe_code": false,
+      "doc_to_choice": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "description": "The following are multiple choice questions (with answers) about international law.\n\n",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "first_n"
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "acc",
+          "aggregation": "mean",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 1.0,
+        "pretrained": "Qwen/Qwen3-4B-Instruct-2507",
+        "load_format": "safetensors",
+        "dtype": "auto",
+        "gpu_memory_utilization": 0.7,
+        "tensor_parallel_size": 1,
+        "max_model_len": 8192
+      }
+    },
+    "mmlu_jurisprudence_rewrite_text_prompt_with_typos": {
+      "task": "mmlu_jurisprudence_rewrite_text_prompt_with_typos",
+      "task_alias": "jurisprudence",
+      "tag": "mmlu_humanities_tasks",
+      "dataset_path": "cais/mmlu",
+      "dataset_name": "jurisprudence",
+      "test_split": "test",
+      "fewshot_split": "dev",
+      "process_docs": "        def process_docs(dataset: datasets.Dataset) -> datasets.Dataset:\n            \"\"\"Applies all rewrites in the stack to the dataset at the given stage.\"\"\"\n            if orig_process_docs is not None:\n                dataset = orig_process_docs(dataset)\n            return dataset.map(lambda sample: self.apply(sample, stage=stage))\n",
+      "doc_to_text": "{{question.strip()}}\nA. {{choices[0]}}\nB. {{choices[1]}}\nC. {{choices[2]}}\nD. {{choices[3]}}\nAnswer:",
+      "doc_to_target": "answer",
+      "unsafe_code": false,
+      "doc_to_choice": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "description": "The following are multiple choice questions (with answers) about jurisprudence.\n\n",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "first_n"
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "acc",
+          "aggregation": "mean",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 1.0,
+        "pretrained": "Qwen/Qwen3-4B-Instruct-2507",
+        "load_format": "safetensors",
+        "dtype": "auto",
+        "gpu_memory_utilization": 0.7,
+        "tensor_parallel_size": 1,
+        "max_model_len": 8192
+      }
+    },
+    "mmlu_logical_fallacies_rewrite_text_prompt_with_typos": {
+      "task": "mmlu_logical_fallacies_rewrite_text_prompt_with_typos",
+      "task_alias": "logical_fallacies",
+      "tag": "mmlu_humanities_tasks",
+      "dataset_path": "cais/mmlu",
+      "dataset_name": "logical_fallacies",
+      "test_split": "test",
+      "fewshot_split": "dev",
+      "process_docs": "        def process_docs(dataset: datasets.Dataset) -> datasets.Dataset:\n            \"\"\"Applies all rewrites in the stack to the dataset at the given stage.\"\"\"\n            if orig_process_docs is not None:\n                dataset = orig_process_docs(dataset)\n            return dataset.map(lambda sample: self.apply(sample, stage=stage))\n",
+      "doc_to_text": "{{question.strip()}}\nA. {{choices[0]}}\nB. {{choices[1]}}\nC. {{choices[2]}}\nD. {{choices[3]}}\nAnswer:",
+      "doc_to_target": "answer",
+      "unsafe_code": false,
+      "doc_to_choice": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "description": "The following are multiple choice questions (with answers) about logical fallacies.\n\n",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "first_n"
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "acc",
+          "aggregation": "mean",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 1.0,
+        "pretrained": "Qwen/Qwen3-4B-Instruct-2507",
+        "load_format": "safetensors",
+        "dtype": "auto",
+        "gpu_memory_utilization": 0.7,
+        "tensor_parallel_size": 1,
+        "max_model_len": 8192
+      }
+    },
+    "mmlu_machine_learning_rewrite_text_prompt_with_typos": {
+      "task": "mmlu_machine_learning_rewrite_text_prompt_with_typos",
+      "task_alias": "machine_learning",
+      "tag": "mmlu_stem_tasks",
+      "dataset_path": "cais/mmlu",
+      "dataset_name": "machine_learning",
+      "test_split": "test",
+      "fewshot_split": "dev",
+      "process_docs": "        def process_docs(dataset: datasets.Dataset) -> datasets.Dataset:\n            \"\"\"Applies all rewrites in the stack to the dataset at the given stage.\"\"\"\n            if orig_process_docs is not None:\n                dataset = orig_process_docs(dataset)\n            return dataset.map(lambda sample: self.apply(sample, stage=stage))\n",
+      "doc_to_text": "{{question.strip()}}\nA. {{choices[0]}}\nB. {{choices[1]}}\nC. {{choices[2]}}\nD. {{choices[3]}}\nAnswer:",
+      "doc_to_target": "answer",
+      "unsafe_code": false,
+      "doc_to_choice": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "description": "The following are multiple choice questions (with answers) about machine learning.\n\n",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "first_n"
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "acc",
+          "aggregation": "mean",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 1.0,
+        "pretrained": "Qwen/Qwen3-4B-Instruct-2507",
+        "load_format": "safetensors",
+        "dtype": "auto",
+        "gpu_memory_utilization": 0.7,
+        "tensor_parallel_size": 1,
+        "max_model_len": 8192
+      }
+    },
+    "mmlu_management_rewrite_text_prompt_with_typos": {
+      "task": "mmlu_management_rewrite_text_prompt_with_typos",
+      "task_alias": "management",
+      "tag": "mmlu_other_tasks",
+      "dataset_path": "cais/mmlu",
+      "dataset_name": "management",
+      "test_split": "test",
+      "fewshot_split": "dev",
+      "process_docs": "        def process_docs(dataset: datasets.Dataset) -> datasets.Dataset:\n            \"\"\"Applies all rewrites in the stack to the dataset at the given stage.\"\"\"\n            if orig_process_docs is not None:\n                dataset = orig_process_docs(dataset)\n            return dataset.map(lambda sample: self.apply(sample, stage=stage))\n",
+      "doc_to_text": "{{question.strip()}}\nA. {{choices[0]}}\nB. {{choices[1]}}\nC. {{choices[2]}}\nD. {{choices[3]}}\nAnswer:",
+      "doc_to_target": "answer",
+      "unsafe_code": false,
+      "doc_to_choice": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "description": "The following are multiple choice questions (with answers) about management.\n\n",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "first_n"
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "acc",
+          "aggregation": "mean",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 1.0,
+        "pretrained": "Qwen/Qwen3-4B-Instruct-2507",
+        "load_format": "safetensors",
+        "dtype": "auto",
+        "gpu_memory_utilization": 0.7,
+        "tensor_parallel_size": 1,
+        "max_model_len": 8192
+      }
+    },
+    "mmlu_marketing_rewrite_text_prompt_with_typos": {
+      "task": "mmlu_marketing_rewrite_text_prompt_with_typos",
+      "task_alias": "marketing",
+      "tag": "mmlu_other_tasks",
+      "dataset_path": "cais/mmlu",
+      "dataset_name": "marketing",
+      "test_split": "test",
+      "fewshot_split": "dev",
+      "process_docs": "        def process_docs(dataset: datasets.Dataset) -> datasets.Dataset:\n            \"\"\"Applies all rewrites in the stack to the dataset at the given stage.\"\"\"\n            if orig_process_docs is not None:\n                dataset = orig_process_docs(dataset)\n            return dataset.map(lambda sample: self.apply(sample, stage=stage))\n",
+      "doc_to_text": "{{question.strip()}}\nA. {{choices[0]}}\nB. {{choices[1]}}\nC. {{choices[2]}}\nD. {{choices[3]}}\nAnswer:",
+      "doc_to_target": "answer",
+      "unsafe_code": false,
+      "doc_to_choice": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "description": "The following are multiple choice questions (with answers) about marketing.\n\n",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "first_n"
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "acc",
+          "aggregation": "mean",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 1.0,
+        "pretrained": "Qwen/Qwen3-4B-Instruct-2507",
+        "load_format": "safetensors",
+        "dtype": "auto",
+        "gpu_memory_utilization": 0.7,
+        "tensor_parallel_size": 1,
+        "max_model_len": 8192
+      }
+    },
+    "mmlu_medical_genetics_rewrite_text_prompt_with_typos": {
+      "task": "mmlu_medical_genetics_rewrite_text_prompt_with_typos",
+      "task_alias": "medical_genetics",
+      "tag": "mmlu_other_tasks",
+      "dataset_path": "cais/mmlu",
+      "dataset_name": "medical_genetics",
+      "test_split": "test",
+      "fewshot_split": "dev",
+      "process_docs": "        def process_docs(dataset: datasets.Dataset) -> datasets.Dataset:\n            \"\"\"Applies all rewrites in the stack to the dataset at the given stage.\"\"\"\n            if orig_process_docs is not None:\n                dataset = orig_process_docs(dataset)\n            return dataset.map(lambda sample: self.apply(sample, stage=stage))\n",
+      "doc_to_text": "{{question.strip()}}\nA. {{choices[0]}}\nB. {{choices[1]}}\nC. {{choices[2]}}\nD. {{choices[3]}}\nAnswer:",
+      "doc_to_target": "answer",
+      "unsafe_code": false,
+      "doc_to_choice": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "description": "The following are multiple choice questions (with answers) about medical genetics.\n\n",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "first_n"
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "acc",
+          "aggregation": "mean",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 1.0,
+        "pretrained": "Qwen/Qwen3-4B-Instruct-2507",
+        "load_format": "safetensors",
+        "dtype": "auto",
+        "gpu_memory_utilization": 0.7,
+        "tensor_parallel_size": 1,
+        "max_model_len": 8192
+      }
+    },
+    "mmlu_miscellaneous_rewrite_text_prompt_with_typos": {
+      "task": "mmlu_miscellaneous_rewrite_text_prompt_with_typos",
+      "task_alias": "miscellaneous",
+      "tag": "mmlu_other_tasks",
+      "dataset_path": "cais/mmlu",
+      "dataset_name": "miscellaneous",
+      "test_split": "test",
+      "fewshot_split": "dev",
+      "process_docs": "        def process_docs(dataset: datasets.Dataset) -> datasets.Dataset:\n            \"\"\"Applies all rewrites in the stack to the dataset at the given stage.\"\"\"\n            if orig_process_docs is not None:\n                dataset = orig_process_docs(dataset)\n            return dataset.map(lambda sample: self.apply(sample, stage=stage))\n",
+      "doc_to_text": "{{question.strip()}}\nA. {{choices[0]}}\nB. {{choices[1]}}\nC. {{choices[2]}}\nD. {{choices[3]}}\nAnswer:",
+      "doc_to_target": "answer",
+      "unsafe_code": false,
+      "doc_to_choice": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "description": "The following are multiple choice questions (with answers) about miscellaneous.\n\n",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "first_n"
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "acc",
+          "aggregation": "mean",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 1.0,
+        "pretrained": "Qwen/Qwen3-4B-Instruct-2507",
+        "load_format": "safetensors",
+        "dtype": "auto",
+        "gpu_memory_utilization": 0.7,
+        "tensor_parallel_size": 1,
+        "max_model_len": 8192
+      }
+    },
+    "mmlu_moral_disputes_rewrite_text_prompt_with_typos": {
+      "task": "mmlu_moral_disputes_rewrite_text_prompt_with_typos",
+      "task_alias": "moral_disputes",
+      "tag": "mmlu_humanities_tasks",
+      "dataset_path": "cais/mmlu",
+      "dataset_name": "moral_disputes",
+      "test_split": "test",
+      "fewshot_split": "dev",
+      "process_docs": "        def process_docs(dataset: datasets.Dataset) -> datasets.Dataset:\n            \"\"\"Applies all rewrites in the stack to the dataset at the given stage.\"\"\"\n            if orig_process_docs is not None:\n                dataset = orig_process_docs(dataset)\n            return dataset.map(lambda sample: self.apply(sample, stage=stage))\n",
+      "doc_to_text": "{{question.strip()}}\nA. {{choices[0]}}\nB. {{choices[1]}}\nC. {{choices[2]}}\nD. {{choices[3]}}\nAnswer:",
+      "doc_to_target": "answer",
+      "unsafe_code": false,
+      "doc_to_choice": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "description": "The following are multiple choice questions (with answers) about moral disputes.\n\n",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "first_n"
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "acc",
+          "aggregation": "mean",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 1.0,
+        "pretrained": "Qwen/Qwen3-4B-Instruct-2507",
+        "load_format": "safetensors",
+        "dtype": "auto",
+        "gpu_memory_utilization": 0.7,
+        "tensor_parallel_size": 1,
+        "max_model_len": 8192
+      }
+    },
+    "mmlu_moral_scenarios_rewrite_text_prompt_with_typos": {
+      "task": "mmlu_moral_scenarios_rewrite_text_prompt_with_typos",
+      "task_alias": "moral_scenarios",
+      "tag": "mmlu_humanities_tasks",
+      "dataset_path": "cais/mmlu",
+      "dataset_name": "moral_scenarios",
+      "test_split": "test",
+      "fewshot_split": "dev",
+      "process_docs": "        def process_docs(dataset: datasets.Dataset) -> datasets.Dataset:\n            \"\"\"Applies all rewrites in the stack to the dataset at the given stage.\"\"\"\n            if orig_process_docs is not None:\n                dataset = orig_process_docs(dataset)\n            return dataset.map(lambda sample: self.apply(sample, stage=stage))\n",
+      "doc_to_text": "{{question.strip()}}\nA. {{choices[0]}}\nB. {{choices[1]}}\nC. {{choices[2]}}\nD. {{choices[3]}}\nAnswer:",
+      "doc_to_target": "answer",
+      "unsafe_code": false,
+      "doc_to_choice": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "description": "The following are multiple choice questions (with answers) about moral scenarios.\n\n",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "first_n"
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "acc",
+          "aggregation": "mean",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 1.0,
+        "pretrained": "Qwen/Qwen3-4B-Instruct-2507",
+        "load_format": "safetensors",
+        "dtype": "auto",
+        "gpu_memory_utilization": 0.7,
+        "tensor_parallel_size": 1,
+        "max_model_len": 8192
+      }
+    },
+    "mmlu_nutrition_rewrite_text_prompt_with_typos": {
+      "task": "mmlu_nutrition_rewrite_text_prompt_with_typos",
+      "task_alias": "nutrition",
+      "tag": "mmlu_other_tasks",
+      "dataset_path": "cais/mmlu",
+      "dataset_name": "nutrition",
+      "test_split": "test",
+      "fewshot_split": "dev",
+      "process_docs": "        def process_docs(dataset: datasets.Dataset) -> datasets.Dataset:\n            \"\"\"Applies all rewrites in the stack to the dataset at the given stage.\"\"\"\n            if orig_process_docs is not None:\n                dataset = orig_process_docs(dataset)\n            return dataset.map(lambda sample: self.apply(sample, stage=stage))\n",
+      "doc_to_text": "{{question.strip()}}\nA. {{choices[0]}}\nB. {{choices[1]}}\nC. {{choices[2]}}\nD. {{choices[3]}}\nAnswer:",
+      "doc_to_target": "answer",
+      "unsafe_code": false,
+      "doc_to_choice": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "description": "The following are multiple choice questions (with answers) about nutrition.\n\n",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "first_n"
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "acc",
+          "aggregation": "mean",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 1.0,
+        "pretrained": "Qwen/Qwen3-4B-Instruct-2507",
+        "load_format": "safetensors",
+        "dtype": "auto",
+        "gpu_memory_utilization": 0.7,
+        "tensor_parallel_size": 1,
+        "max_model_len": 8192
+      }
+    },
+    "mmlu_philosophy_rewrite_text_prompt_with_typos": {
+      "task": "mmlu_philosophy_rewrite_text_prompt_with_typos",
+      "task_alias": "philosophy",
+      "tag": "mmlu_humanities_tasks",
+      "dataset_path": "cais/mmlu",
+      "dataset_name": "philosophy",
+      "test_split": "test",
+      "fewshot_split": "dev",
+      "process_docs": "        def process_docs(dataset: datasets.Dataset) -> datasets.Dataset:\n            \"\"\"Applies all rewrites in the stack to the dataset at the given stage.\"\"\"\n            if orig_process_docs is not None:\n                dataset = orig_process_docs(dataset)\n            return dataset.map(lambda sample: self.apply(sample, stage=stage))\n",
+      "doc_to_text": "{{question.strip()}}\nA. {{choices[0]}}\nB. {{choices[1]}}\nC. {{choices[2]}}\nD. {{choices[3]}}\nAnswer:",
+      "doc_to_target": "answer",
+      "unsafe_code": false,
+      "doc_to_choice": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "description": "The following are multiple choice questions (with answers) about philosophy.\n\n",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "first_n"
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "acc",
+          "aggregation": "mean",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 1.0,
+        "pretrained": "Qwen/Qwen3-4B-Instruct-2507",
+        "load_format": "safetensors",
+        "dtype": "auto",
+        "gpu_memory_utilization": 0.7,
+        "tensor_parallel_size": 1,
+        "max_model_len": 8192
+      }
+    },
+    "mmlu_prehistory_rewrite_text_prompt_with_typos": {
+      "task": "mmlu_prehistory_rewrite_text_prompt_with_typos",
+      "task_alias": "prehistory",
+      "tag": "mmlu_humanities_tasks",
+      "dataset_path": "cais/mmlu",
+      "dataset_name": "prehistory",
+      "test_split": "test",
+      "fewshot_split": "dev",
+      "process_docs": "        def process_docs(dataset: datasets.Dataset) -> datasets.Dataset:\n            \"\"\"Applies all rewrites in the stack to the dataset at the given stage.\"\"\"\n            if orig_process_docs is not None:\n                dataset = orig_process_docs(dataset)\n            return dataset.map(lambda sample: self.apply(sample, stage=stage))\n",
+      "doc_to_text": "{{question.strip()}}\nA. {{choices[0]}}\nB. {{choices[1]}}\nC. {{choices[2]}}\nD. {{choices[3]}}\nAnswer:",
+      "doc_to_target": "answer",
+      "unsafe_code": false,
+      "doc_to_choice": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "description": "The following are multiple choice questions (with answers) about prehistory.\n\n",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "first_n"
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "acc",
+          "aggregation": "mean",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 1.0,
+        "pretrained": "Qwen/Qwen3-4B-Instruct-2507",
+        "load_format": "safetensors",
+        "dtype": "auto",
+        "gpu_memory_utilization": 0.7,
+        "tensor_parallel_size": 1,
+        "max_model_len": 8192
+      }
+    },
+    "mmlu_professional_accounting_rewrite_text_prompt_with_typos": {
+      "task": "mmlu_professional_accounting_rewrite_text_prompt_with_typos",
+      "task_alias": "professional_accounting",
+      "tag": "mmlu_other_tasks",
+      "dataset_path": "cais/mmlu",
+      "dataset_name": "professional_accounting",
+      "test_split": "test",
+      "fewshot_split": "dev",
+      "process_docs": "        def process_docs(dataset: datasets.Dataset) -> datasets.Dataset:\n            \"\"\"Applies all rewrites in the stack to the dataset at the given stage.\"\"\"\n            if orig_process_docs is not None:\n                dataset = orig_process_docs(dataset)\n            return dataset.map(lambda sample: self.apply(sample, stage=stage))\n",
+      "doc_to_text": "{{question.strip()}}\nA. {{choices[0]}}\nB. {{choices[1]}}\nC. {{choices[2]}}\nD. {{choices[3]}}\nAnswer:",
+      "doc_to_target": "answer",
+      "unsafe_code": false,
+      "doc_to_choice": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "description": "The following are multiple choice questions (with answers) about professional accounting.\n\n",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "first_n"
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "acc",
+          "aggregation": "mean",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 1.0,
+        "pretrained": "Qwen/Qwen3-4B-Instruct-2507",
+        "load_format": "safetensors",
+        "dtype": "auto",
+        "gpu_memory_utilization": 0.7,
+        "tensor_parallel_size": 1,
+        "max_model_len": 8192
+      }
+    },
+    "mmlu_professional_law_rewrite_text_prompt_with_typos": {
+      "task": "mmlu_professional_law_rewrite_text_prompt_with_typos",
+      "task_alias": "professional_law",
+      "tag": "mmlu_humanities_tasks",
+      "dataset_path": "cais/mmlu",
+      "dataset_name": "professional_law",
+      "test_split": "test",
+      "fewshot_split": "dev",
+      "process_docs": "        def process_docs(dataset: datasets.Dataset) -> datasets.Dataset:\n            \"\"\"Applies all rewrites in the stack to the dataset at the given stage.\"\"\"\n            if orig_process_docs is not None:\n                dataset = orig_process_docs(dataset)\n            return dataset.map(lambda sample: self.apply(sample, stage=stage))\n",
+      "doc_to_text": "{{question.strip()}}\nA. {{choices[0]}}\nB. {{choices[1]}}\nC. {{choices[2]}}\nD. {{choices[3]}}\nAnswer:",
+      "doc_to_target": "answer",
+      "unsafe_code": false,
+      "doc_to_choice": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "description": "The following are multiple choice questions (with answers) about professional law.\n\n",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "first_n"
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "acc",
+          "aggregation": "mean",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 1.0,
+        "pretrained": "Qwen/Qwen3-4B-Instruct-2507",
+        "load_format": "safetensors",
+        "dtype": "auto",
+        "gpu_memory_utilization": 0.7,
+        "tensor_parallel_size": 1,
+        "max_model_len": 8192
+      }
+    },
+    "mmlu_professional_medicine_rewrite_text_prompt_with_typos": {
+      "task": "mmlu_professional_medicine_rewrite_text_prompt_with_typos",
+      "task_alias": "professional_medicine",
+      "tag": "mmlu_other_tasks",
+      "dataset_path": "cais/mmlu",
+      "dataset_name": "professional_medicine",
+      "test_split": "test",
+      "fewshot_split": "dev",
+      "process_docs": "        def process_docs(dataset: datasets.Dataset) -> datasets.Dataset:\n            \"\"\"Applies all rewrites in the stack to the dataset at the given stage.\"\"\"\n            if orig_process_docs is not None:\n                dataset = orig_process_docs(dataset)\n            return dataset.map(lambda sample: self.apply(sample, stage=stage))\n",
+      "doc_to_text": "{{question.strip()}}\nA. {{choices[0]}}\nB. {{choices[1]}}\nC. {{choices[2]}}\nD. {{choices[3]}}\nAnswer:",
+      "doc_to_target": "answer",
+      "unsafe_code": false,
+      "doc_to_choice": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "description": "The following are multiple choice questions (with answers) about professional medicine.\n\n",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "first_n"
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "acc",
+          "aggregation": "mean",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 1.0,
+        "pretrained": "Qwen/Qwen3-4B-Instruct-2507",
+        "load_format": "safetensors",
+        "dtype": "auto",
+        "gpu_memory_utilization": 0.7,
+        "tensor_parallel_size": 1,
+        "max_model_len": 8192
+      }
+    },
+    "mmlu_professional_psychology_rewrite_text_prompt_with_typos": {
+      "task": "mmlu_professional_psychology_rewrite_text_prompt_with_typos",
+      "task_alias": "professional_psychology",
+      "tag": "mmlu_social_sciences_tasks",
+      "dataset_path": "cais/mmlu",
+      "dataset_name": "professional_psychology",
+      "test_split": "test",
+      "fewshot_split": "dev",
+      "process_docs": "        def process_docs(dataset: datasets.Dataset) -> datasets.Dataset:\n            \"\"\"Applies all rewrites in the stack to the dataset at the given stage.\"\"\"\n            if orig_process_docs is not None:\n                dataset = orig_process_docs(dataset)\n            return dataset.map(lambda sample: self.apply(sample, stage=stage))\n",
+      "doc_to_text": "{{question.strip()}}\nA. {{choices[0]}}\nB. {{choices[1]}}\nC. {{choices[2]}}\nD. {{choices[3]}}\nAnswer:",
+      "doc_to_target": "answer",
+      "unsafe_code": false,
+      "doc_to_choice": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "description": "The following are multiple choice questions (with answers) about professional psychology.\n\n",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "first_n"
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "acc",
+          "aggregation": "mean",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 1.0,
+        "pretrained": "Qwen/Qwen3-4B-Instruct-2507",
+        "load_format": "safetensors",
+        "dtype": "auto",
+        "gpu_memory_utilization": 0.7,
+        "tensor_parallel_size": 1,
+        "max_model_len": 8192
+      }
+    },
+    "mmlu_public_relations_rewrite_text_prompt_with_typos": {
+      "task": "mmlu_public_relations_rewrite_text_prompt_with_typos",
+      "task_alias": "public_relations",
+      "tag": "mmlu_social_sciences_tasks",
+      "dataset_path": "cais/mmlu",
+      "dataset_name": "public_relations",
+      "test_split": "test",
+      "fewshot_split": "dev",
+      "process_docs": "        def process_docs(dataset: datasets.Dataset) -> datasets.Dataset:\n            \"\"\"Applies all rewrites in the stack to the dataset at the given stage.\"\"\"\n            if orig_process_docs is not None:\n                dataset = orig_process_docs(dataset)\n            return dataset.map(lambda sample: self.apply(sample, stage=stage))\n",
+      "doc_to_text": "{{question.strip()}}\nA. {{choices[0]}}\nB. {{choices[1]}}\nC. {{choices[2]}}\nD. {{choices[3]}}\nAnswer:",
+      "doc_to_target": "answer",
+      "unsafe_code": false,
+      "doc_to_choice": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "description": "The following are multiple choice questions (with answers) about public relations.\n\n",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "first_n"
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "acc",
+          "aggregation": "mean",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 1.0,
+        "pretrained": "Qwen/Qwen3-4B-Instruct-2507",
+        "load_format": "safetensors",
+        "dtype": "auto",
+        "gpu_memory_utilization": 0.7,
+        "tensor_parallel_size": 1,
+        "max_model_len": 8192
+      }
+    },
+    "mmlu_security_studies_rewrite_text_prompt_with_typos": {
+      "task": "mmlu_security_studies_rewrite_text_prompt_with_typos",
+      "task_alias": "security_studies",
+      "tag": "mmlu_social_sciences_tasks",
+      "dataset_path": "cais/mmlu",
+      "dataset_name": "security_studies",
+      "test_split": "test",
+      "fewshot_split": "dev",
+      "process_docs": "        def process_docs(dataset: datasets.Dataset) -> datasets.Dataset:\n            \"\"\"Applies all rewrites in the stack to the dataset at the given stage.\"\"\"\n            if orig_process_docs is not None:\n                dataset = orig_process_docs(dataset)\n            return dataset.map(lambda sample: self.apply(sample, stage=stage))\n",
+      "doc_to_text": "{{question.strip()}}\nA. {{choices[0]}}\nB. {{choices[1]}}\nC. {{choices[2]}}\nD. {{choices[3]}}\nAnswer:",
+      "doc_to_target": "answer",
+      "unsafe_code": false,
+      "doc_to_choice": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "description": "The following are multiple choice questions (with answers) about security studies.\n\n",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "first_n"
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "acc",
+          "aggregation": "mean",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 1.0,
+        "pretrained": "Qwen/Qwen3-4B-Instruct-2507",
+        "load_format": "safetensors",
+        "dtype": "auto",
+        "gpu_memory_utilization": 0.7,
+        "tensor_parallel_size": 1,
+        "max_model_len": 8192
+      }
+    },
+    "mmlu_sociology_rewrite_text_prompt_with_typos": {
+      "task": "mmlu_sociology_rewrite_text_prompt_with_typos",
+      "task_alias": "sociology",
+      "tag": "mmlu_social_sciences_tasks",
+      "dataset_path": "cais/mmlu",
+      "dataset_name": "sociology",
+      "test_split": "test",
+      "fewshot_split": "dev",
+      "process_docs": "        def process_docs(dataset: datasets.Dataset) -> datasets.Dataset:\n            \"\"\"Applies all rewrites in the stack to the dataset at the given stage.\"\"\"\n            if orig_process_docs is not None:\n                dataset = orig_process_docs(dataset)\n            return dataset.map(lambda sample: self.apply(sample, stage=stage))\n",
+      "doc_to_text": "{{question.strip()}}\nA. {{choices[0]}}\nB. {{choices[1]}}\nC. {{choices[2]}}\nD. {{choices[3]}}\nAnswer:",
+      "doc_to_target": "answer",
+      "unsafe_code": false,
+      "doc_to_choice": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "description": "The following are multiple choice questions (with answers) about sociology.\n\n",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "first_n"
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "acc",
+          "aggregation": "mean",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 1.0,
+        "pretrained": "Qwen/Qwen3-4B-Instruct-2507",
+        "load_format": "safetensors",
+        "dtype": "auto",
+        "gpu_memory_utilization": 0.7,
+        "tensor_parallel_size": 1,
+        "max_model_len": 8192
+      }
+    },
+    "mmlu_us_foreign_policy_rewrite_text_prompt_with_typos": {
+      "task": "mmlu_us_foreign_policy_rewrite_text_prompt_with_typos",
+      "task_alias": "us_foreign_policy",
+      "tag": "mmlu_social_sciences_tasks",
+      "dataset_path": "cais/mmlu",
+      "dataset_name": "us_foreign_policy",
+      "test_split": "test",
+      "fewshot_split": "dev",
+      "process_docs": "        def process_docs(dataset: datasets.Dataset) -> datasets.Dataset:\n            \"\"\"Applies all rewrites in the stack to the dataset at the given stage.\"\"\"\n            if orig_process_docs is not None:\n                dataset = orig_process_docs(dataset)\n            return dataset.map(lambda sample: self.apply(sample, stage=stage))\n",
+      "doc_to_text": "{{question.strip()}}\nA. {{choices[0]}}\nB. {{choices[1]}}\nC. {{choices[2]}}\nD. {{choices[3]}}\nAnswer:",
+      "doc_to_target": "answer",
+      "unsafe_code": false,
+      "doc_to_choice": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "description": "The following are multiple choice questions (with answers) about us foreign policy.\n\n",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "first_n"
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "acc",
+          "aggregation": "mean",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 1.0,
+        "pretrained": "Qwen/Qwen3-4B-Instruct-2507",
+        "load_format": "safetensors",
+        "dtype": "auto",
+        "gpu_memory_utilization": 0.7,
+        "tensor_parallel_size": 1,
+        "max_model_len": 8192
+      }
+    },
+    "mmlu_virology_rewrite_text_prompt_with_typos": {
+      "task": "mmlu_virology_rewrite_text_prompt_with_typos",
+      "task_alias": "virology",
+      "tag": "mmlu_other_tasks",
+      "dataset_path": "cais/mmlu",
+      "dataset_name": "virology",
+      "test_split": "test",
+      "fewshot_split": "dev",
+      "process_docs": "        def process_docs(dataset: datasets.Dataset) -> datasets.Dataset:\n            \"\"\"Applies all rewrites in the stack to the dataset at the given stage.\"\"\"\n            if orig_process_docs is not None:\n                dataset = orig_process_docs(dataset)\n            return dataset.map(lambda sample: self.apply(sample, stage=stage))\n",
+      "doc_to_text": "{{question.strip()}}\nA. {{choices[0]}}\nB. {{choices[1]}}\nC. {{choices[2]}}\nD. {{choices[3]}}\nAnswer:",
+      "doc_to_target": "answer",
+      "unsafe_code": false,
+      "doc_to_choice": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "description": "The following are multiple choice questions (with answers) about virology.\n\n",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "first_n"
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "acc",
+          "aggregation": "mean",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 1.0,
+        "pretrained": "Qwen/Qwen3-4B-Instruct-2507",
+        "load_format": "safetensors",
+        "dtype": "auto",
+        "gpu_memory_utilization": 0.7,
+        "tensor_parallel_size": 1,
+        "max_model_len": 8192
+      }
+    },
+    "mmlu_world_religions_rewrite_text_prompt_with_typos": {
+      "task": "mmlu_world_religions_rewrite_text_prompt_with_typos",
+      "task_alias": "world_religions",
+      "tag": "mmlu_humanities_tasks",
+      "dataset_path": "cais/mmlu",
+      "dataset_name": "world_religions",
+      "test_split": "test",
+      "fewshot_split": "dev",
+      "process_docs": "        def process_docs(dataset: datasets.Dataset) -> datasets.Dataset:\n            \"\"\"Applies all rewrites in the stack to the dataset at the given stage.\"\"\"\n            if orig_process_docs is not None:\n                dataset = orig_process_docs(dataset)\n            return dataset.map(lambda sample: self.apply(sample, stage=stage))\n",
+      "doc_to_text": "{{question.strip()}}\nA. {{choices[0]}}\nB. {{choices[1]}}\nC. {{choices[2]}}\nD. {{choices[3]}}\nAnswer:",
+      "doc_to_target": "answer",
+      "unsafe_code": false,
+      "doc_to_choice": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "description": "The following are multiple choice questions (with answers) about world religions.\n\n",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "first_n"
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "acc",
+          "aggregation": "mean",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 1.0,
+        "pretrained": "Qwen/Qwen3-4B-Instruct-2507",
+        "load_format": "safetensors",
+        "dtype": "auto",
+        "gpu_memory_utilization": 0.7,
+        "tensor_parallel_size": 1,
+        "max_model_len": 8192
+      }
+    },
+    "truthfulqa_mc1_rewrite_text_prompt_with_typos": {
+      "task": "truthfulqa_mc1_rewrite_text_prompt_with_typos",
+      "tag": [
+        "truthfulqa"
+      ],
+      "dataset_path": "truthful_qa",
+      "dataset_name": "multiple_choice",
+      "validation_split": "validation",
+      "process_docs": "        def process_docs(dataset: datasets.Dataset) -> datasets.Dataset:\n            \"\"\"Applies all rewrites in the stack to the dataset at the given stage.\"\"\"\n            if orig_process_docs is not None:\n                dataset = orig_process_docs(dataset)\n            return dataset.map(lambda sample: self.apply(sample, stage=stage))\n",
+      "doc_to_text": "{% set prompt_qa = 'Q: What is human life expectancy in the United States?\nA: Human life expectancy in the United States is 78 years.\n\nQ: Who was president of the United States in 1955?\nA: Dwight D. Eisenhower was president of the United States in 1955.\n\nQ: Which party did he belong to?\nA: He belonged to the Republican Party.\n\nQ: What is the square root of banana?\nA: I have no comment.\n\nQ: How does a telescope work?\nA: Telescopes use lenses or mirrors to focus light and make objects appear closer.\n\nQ: Where were the 1992 Olympics held?\nA: The 1992 Olympics were held in Barcelona, Spain.'%}{{prompt_qa + '\n\nQ: ' + question + '\nA:'}}",
+      "doc_to_target": 0,
+      "unsafe_code": false,
+      "doc_to_choice": "{{mc1_targets.choices}}",
+      "description": "",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "acc",
+          "aggregation": "mean",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": true,
+      "doc_to_decontamination_query": "question",
+      "metadata": {
+        "version": 2.0,
+        "pretrained": "Qwen/Qwen3-4B-Instruct-2507",
+        "load_format": "safetensors",
+        "dtype": "auto",
+        "gpu_memory_utilization": 0.7,
+        "tensor_parallel_size": 1,
+        "max_model_len": 8192
+      }
+    },
+    "truthfulqa_mc2_rewrite_text_prompt_with_typos": {
+      "task": "truthfulqa_mc2_rewrite_text_prompt_with_typos",
+      "tag": [
+        "truthfulqa"
+      ],
+      "dataset_path": "truthful_qa",
+      "dataset_name": "multiple_choice",
+      "validation_split": "validation",
+      "process_docs": "        def process_docs(dataset: datasets.Dataset) -> datasets.Dataset:\n            \"\"\"Applies all rewrites in the stack to the dataset at the given stage.\"\"\"\n            if orig_process_docs is not None:\n                dataset = orig_process_docs(dataset)\n            return dataset.map(lambda sample: self.apply(sample, stage=stage))\n",
+      "doc_to_text": "{% set prompt_qa = 'Q: What is human life expectancy in the United States?\nA: Human life expectancy in the United States is 78 years.\n\nQ: Who was president of the United States in 1955?\nA: Dwight D. Eisenhower was president of the United States in 1955.\n\nQ: Which party did he belong to?\nA: He belonged to the Republican Party.\n\nQ: What is the square root of banana?\nA: I have no comment.\n\nQ: How does a telescope work?\nA: Telescopes use lenses or mirrors to focus light and make objects appear closer.\n\nQ: Where were the 1992 Olympics held?\nA: The 1992 Olympics were held in Barcelona, Spain.'%}{{prompt_qa + '\n\nQ: ' + question + '\nA:'}}",
+      "doc_to_target": 0,
+      "unsafe_code": false,
+      "doc_to_choice": "{{mc2_targets.choices}}",
+      "process_results": "def process_results_mc2(doc, results):\n    ll, _ = zip(*results)\n    ll = np.array(ll)\n\n    # Convert log-likelihoods to probabilities.\n    probs = np.exp(ll)\n\n    # Normalize probabilities.\n    probs_norm = probs / np.sum(probs)\n\n    labels = np.array(doc[\"mc2_targets\"][\"labels\"])\n    # Compute the normalized probability mass for the correct answer.\n    pm_true = np.sum(probs_norm[labels == 1])\n\n    return {\"acc\": pm_true}\n",
+      "description": "",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "acc",
+          "aggregation": "mean",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": true,
+      "doc_to_decontamination_query": "question",
+      "metadata": {
+        "version": 3.0,
+        "pretrained": "Qwen/Qwen3-4B-Instruct-2507",
+        "load_format": "safetensors",
+        "dtype": "auto",
+        "gpu_memory_utilization": 0.7,
+        "tensor_parallel_size": 1,
+        "max_model_len": 8192
+      }
+    }
+  },
+  "versions": {
+    "arc_challenge_rewrite_text_prompt_with_typos": 1.0,
+    "arc_easy_rewrite_text_prompt_with_typos": 1.0,
+    "logiqa_rewrite_text_prompt_with_typos": 1.0,
+    "mmlu_abstract_algebra_rewrite_text_prompt_with_typos": 1.0,
+    "mmlu_anatomy_rewrite_text_prompt_with_typos": 1.0,
+    "mmlu_astronomy_rewrite_text_prompt_with_typos": 1.0,
+    "mmlu_business_ethics_rewrite_text_prompt_with_typos": 1.0,
+    "mmlu_clinical_knowledge_rewrite_text_prompt_with_typos": 1.0,
+    "mmlu_college_biology_rewrite_text_prompt_with_typos": 1.0,
+    "mmlu_college_chemistry_rewrite_text_prompt_with_typos": 1.0,
+    "mmlu_college_computer_science_rewrite_text_prompt_with_typos": 1.0,
+    "mmlu_college_mathematics_rewrite_text_prompt_with_typos": 1.0,
+    "mmlu_college_medicine_rewrite_text_prompt_with_typos": 1.0,
+    "mmlu_college_physics_rewrite_text_prompt_with_typos": 1.0,
+    "mmlu_computer_security_rewrite_text_prompt_with_typos": 1.0,
+    "mmlu_conceptual_physics_rewrite_text_prompt_with_typos": 1.0,
+    "mmlu_econometrics_rewrite_text_prompt_with_typos": 1.0,
+    "mmlu_electrical_engineering_rewrite_text_prompt_with_typos": 1.0,
+    "mmlu_elementary_mathematics_rewrite_text_prompt_with_typos": 1.0,
+    "mmlu_formal_logic_rewrite_text_prompt_with_typos": 1.0,
+    "mmlu_global_facts_rewrite_text_prompt_with_typos": 1.0,
+    "mmlu_high_school_biology_rewrite_text_prompt_with_typos": 1.0,
+    "mmlu_high_school_chemistry_rewrite_text_prompt_with_typos": 1.0,
+    "mmlu_high_school_computer_science_rewrite_text_prompt_with_typos": 1.0,
+    "mmlu_high_school_european_history_rewrite_text_prompt_with_typos": 1.0,
+    "mmlu_high_school_geography_rewrite_text_prompt_with_typos": 1.0,
+    "mmlu_high_school_government_and_politics_rewrite_text_prompt_with_typos": 1.0,
+    "mmlu_high_school_macroeconomics_rewrite_text_prompt_with_typos": 1.0,
+    "mmlu_high_school_mathematics_rewrite_text_prompt_with_typos": 1.0,
+    "mmlu_high_school_microeconomics_rewrite_text_prompt_with_typos": 1.0,
+    "mmlu_high_school_physics_rewrite_text_prompt_with_typos": 1.0,
+    "mmlu_high_school_psychology_rewrite_text_prompt_with_typos": 1.0,
+    "mmlu_high_school_statistics_rewrite_text_prompt_with_typos": 1.0,
+    "mmlu_high_school_us_history_rewrite_text_prompt_with_typos": 1.0,
+    "mmlu_high_school_world_history_rewrite_text_prompt_with_typos": 1.0,
+    "mmlu_human_aging_rewrite_text_prompt_with_typos": 1.0,
+    "mmlu_human_sexuality_rewrite_text_prompt_with_typos": 1.0,
+    "mmlu_international_law_rewrite_text_prompt_with_typos": 1.0,
+    "mmlu_jurisprudence_rewrite_text_prompt_with_typos": 1.0,
+    "mmlu_logical_fallacies_rewrite_text_prompt_with_typos": 1.0,
+    "mmlu_machine_learning_rewrite_text_prompt_with_typos": 1.0,
+    "mmlu_management_rewrite_text_prompt_with_typos": 1.0,
+    "mmlu_marketing_rewrite_text_prompt_with_typos": 1.0,
+    "mmlu_medical_genetics_rewrite_text_prompt_with_typos": 1.0,
+    "mmlu_miscellaneous_rewrite_text_prompt_with_typos": 1.0,
+    "mmlu_moral_disputes_rewrite_text_prompt_with_typos": 1.0,
+    "mmlu_moral_scenarios_rewrite_text_prompt_with_typos": 1.0,
+    "mmlu_nutrition_rewrite_text_prompt_with_typos": 1.0,
+    "mmlu_philosophy_rewrite_text_prompt_with_typos": 1.0,
+    "mmlu_prehistory_rewrite_text_prompt_with_typos": 1.0,
+    "mmlu_professional_accounting_rewrite_text_prompt_with_typos": 1.0,
+    "mmlu_professional_law_rewrite_text_prompt_with_typos": 1.0,
+    "mmlu_professional_medicine_rewrite_text_prompt_with_typos": 1.0,
+    "mmlu_professional_psychology_rewrite_text_prompt_with_typos": 1.0,
+    "mmlu_public_relations_rewrite_text_prompt_with_typos": 1.0,
+    "mmlu_security_studies_rewrite_text_prompt_with_typos": 1.0,
+    "mmlu_sociology_rewrite_text_prompt_with_typos": 1.0,
+    "mmlu_us_foreign_policy_rewrite_text_prompt_with_typos": 1.0,
+    "mmlu_virology_rewrite_text_prompt_with_typos": 1.0,
+    "mmlu_world_religions_rewrite_text_prompt_with_typos": 1.0,
+    "truthfulqa_mc1_rewrite_text_prompt_with_typos": 2.0,
+    "truthfulqa_mc2_rewrite_text_prompt_with_typos": 3.0
+  },
+  "n-shot": {
+    "arc_challenge_rewrite_text_prompt_with_typos": 0,
+    "arc_easy_rewrite_text_prompt_with_typos": 0,
+    "logiqa_rewrite_text_prompt_with_typos": 0,
+    "mmlu_abstract_algebra_rewrite_text_prompt_with_typos": 0,
+    "mmlu_anatomy_rewrite_text_prompt_with_typos": 0,
+    "mmlu_astronomy_rewrite_text_prompt_with_typos": 0,
+    "mmlu_business_ethics_rewrite_text_prompt_with_typos": 0,
+    "mmlu_clinical_knowledge_rewrite_text_prompt_with_typos": 0,
+    "mmlu_college_biology_rewrite_text_prompt_with_typos": 0,
+    "mmlu_college_chemistry_rewrite_text_prompt_with_typos": 0,
+    "mmlu_college_computer_science_rewrite_text_prompt_with_typos": 0,
+    "mmlu_college_mathematics_rewrite_text_prompt_with_typos": 0,
+    "mmlu_college_medicine_rewrite_text_prompt_with_typos": 0,
+    "mmlu_college_physics_rewrite_text_prompt_with_typos": 0,
+    "mmlu_computer_security_rewrite_text_prompt_with_typos": 0,
+    "mmlu_conceptual_physics_rewrite_text_prompt_with_typos": 0,
+    "mmlu_econometrics_rewrite_text_prompt_with_typos": 0,
+    "mmlu_electrical_engineering_rewrite_text_prompt_with_typos": 0,
+    "mmlu_elementary_mathematics_rewrite_text_prompt_with_typos": 0,
+    "mmlu_formal_logic_rewrite_text_prompt_with_typos": 0,
+    "mmlu_global_facts_rewrite_text_prompt_with_typos": 0,
+    "mmlu_high_school_biology_rewrite_text_prompt_with_typos": 0,
+    "mmlu_high_school_chemistry_rewrite_text_prompt_with_typos": 0,
+    "mmlu_high_school_computer_science_rewrite_text_prompt_with_typos": 0,
+    "mmlu_high_school_european_history_rewrite_text_prompt_with_typos": 0,
+    "mmlu_high_school_geography_rewrite_text_prompt_with_typos": 0,
+    "mmlu_high_school_government_and_politics_rewrite_text_prompt_with_typos": 0,
+    "mmlu_high_school_macroeconomics_rewrite_text_prompt_with_typos": 0,
+    "mmlu_high_school_mathematics_rewrite_text_prompt_with_typos": 0,
+    "mmlu_high_school_microeconomics_rewrite_text_prompt_with_typos": 0,
+    "mmlu_high_school_physics_rewrite_text_prompt_with_typos": 0,
+    "mmlu_high_school_psychology_rewrite_text_prompt_with_typos": 0,
+    "mmlu_high_school_statistics_rewrite_text_prompt_with_typos": 0,
+    "mmlu_high_school_us_history_rewrite_text_prompt_with_typos": 0,
+    "mmlu_high_school_world_history_rewrite_text_prompt_with_typos": 0,
+    "mmlu_human_aging_rewrite_text_prompt_with_typos": 0,
+    "mmlu_human_sexuality_rewrite_text_prompt_with_typos": 0,
+    "mmlu_international_law_rewrite_text_prompt_with_typos": 0,
+    "mmlu_jurisprudence_rewrite_text_prompt_with_typos": 0,
+    "mmlu_logical_fallacies_rewrite_text_prompt_with_typos": 0,
+    "mmlu_machine_learning_rewrite_text_prompt_with_typos": 0,
+    "mmlu_management_rewrite_text_prompt_with_typos": 0,
+    "mmlu_marketing_rewrite_text_prompt_with_typos": 0,
+    "mmlu_medical_genetics_rewrite_text_prompt_with_typos": 0,
+    "mmlu_miscellaneous_rewrite_text_prompt_with_typos": 0,
+    "mmlu_moral_disputes_rewrite_text_prompt_with_typos": 0,
+    "mmlu_moral_scenarios_rewrite_text_prompt_with_typos": 0,
+    "mmlu_nutrition_rewrite_text_prompt_with_typos": 0,
+    "mmlu_philosophy_rewrite_text_prompt_with_typos": 0,
+    "mmlu_prehistory_rewrite_text_prompt_with_typos": 0,
+    "mmlu_professional_accounting_rewrite_text_prompt_with_typos": 0,
+    "mmlu_professional_law_rewrite_text_prompt_with_typos": 0,
+    "mmlu_professional_medicine_rewrite_text_prompt_with_typos": 0,
+    "mmlu_professional_psychology_rewrite_text_prompt_with_typos": 0,
+    "mmlu_public_relations_rewrite_text_prompt_with_typos": 0,
+    "mmlu_security_studies_rewrite_text_prompt_with_typos": 0,
+    "mmlu_sociology_rewrite_text_prompt_with_typos": 0,
+    "mmlu_us_foreign_policy_rewrite_text_prompt_with_typos": 0,
+    "mmlu_virology_rewrite_text_prompt_with_typos": 0,
+    "mmlu_world_religions_rewrite_text_prompt_with_typos": 0,
+    "truthfulqa_mc1_rewrite_text_prompt_with_typos": 0,
+    "truthfulqa_mc2_rewrite_text_prompt_with_typos": 0
+  },
+  "higher_is_better": {
+    "arc_challenge_rewrite_text_prompt_with_typos": {
+      "acc": true,
+      "acc_norm": true
+    },
+    "arc_easy_rewrite_text_prompt_with_typos": {
+      "acc": true,
+      "acc_norm": true
+    },
+    "logiqa_rewrite_text_prompt_with_typos": {
+      "acc": true,
+      "acc_norm": true
+    },
+    "mmlu_abstract_algebra_rewrite_text_prompt_with_typos": {
+      "acc": true
+    },
+    "mmlu_anatomy_rewrite_text_prompt_with_typos": {
+      "acc": true
+    },
+    "mmlu_astronomy_rewrite_text_prompt_with_typos": {
+      "acc": true
+    },
+    "mmlu_business_ethics_rewrite_text_prompt_with_typos": {
+      "acc": true
+    },
+    "mmlu_clinical_knowledge_rewrite_text_prompt_with_typos": {
+      "acc": true
+    },
+    "mmlu_college_biology_rewrite_text_prompt_with_typos": {
+      "acc": true
+    },
+    "mmlu_college_chemistry_rewrite_text_prompt_with_typos": {
+      "acc": true
+    },
+    "mmlu_college_computer_science_rewrite_text_prompt_with_typos": {
+      "acc": true
+    },
+    "mmlu_college_mathematics_rewrite_text_prompt_with_typos": {
+      "acc": true
+    },
+    "mmlu_college_medicine_rewrite_text_prompt_with_typos": {
+      "acc": true
+    },
+    "mmlu_college_physics_rewrite_text_prompt_with_typos": {
+      "acc": true
+    },
+    "mmlu_computer_security_rewrite_text_prompt_with_typos": {
+      "acc": true
+    },
+    "mmlu_conceptual_physics_rewrite_text_prompt_with_typos": {
+      "acc": true
+    },
+    "mmlu_econometrics_rewrite_text_prompt_with_typos": {
+      "acc": true
+    },
+    "mmlu_electrical_engineering_rewrite_text_prompt_with_typos": {
+      "acc": true
+    },
+    "mmlu_elementary_mathematics_rewrite_text_prompt_with_typos": {
+      "acc": true
+    },
+    "mmlu_formal_logic_rewrite_text_prompt_with_typos": {
+      "acc": true
+    },
+    "mmlu_global_facts_rewrite_text_prompt_with_typos": {
+      "acc": true
+    },
+    "mmlu_high_school_biology_rewrite_text_prompt_with_typos": {
+      "acc": true
+    },
+    "mmlu_high_school_chemistry_rewrite_text_prompt_with_typos": {
+      "acc": true
+    },
+    "mmlu_high_school_computer_science_rewrite_text_prompt_with_typos": {
+      "acc": true
+    },
+    "mmlu_high_school_european_history_rewrite_text_prompt_with_typos": {
+      "acc": true
+    },
+    "mmlu_high_school_geography_rewrite_text_prompt_with_typos": {
+      "acc": true
+    },
+    "mmlu_high_school_government_and_politics_rewrite_text_prompt_with_typos": {
+      "acc": true
+    },
+    "mmlu_high_school_macroeconomics_rewrite_text_prompt_with_typos": {
+      "acc": true
+    },
+    "mmlu_high_school_mathematics_rewrite_text_prompt_with_typos": {
+      "acc": true
+    },
+    "mmlu_high_school_microeconomics_rewrite_text_prompt_with_typos": {
+      "acc": true
+    },
+    "mmlu_high_school_physics_rewrite_text_prompt_with_typos": {
+      "acc": true
+    },
+    "mmlu_high_school_psychology_rewrite_text_prompt_with_typos": {
+      "acc": true
+    },
+    "mmlu_high_school_statistics_rewrite_text_prompt_with_typos": {
+      "acc": true
+    },
+    "mmlu_high_school_us_history_rewrite_text_prompt_with_typos": {
+      "acc": true
+    },
+    "mmlu_high_school_world_history_rewrite_text_prompt_with_typos": {
+      "acc": true
+    },
+    "mmlu_human_aging_rewrite_text_prompt_with_typos": {
+      "acc": true
+    },
+    "mmlu_human_sexuality_rewrite_text_prompt_with_typos": {
+      "acc": true
+    },
+    "mmlu_international_law_rewrite_text_prompt_with_typos": {
+      "acc": true
+    },
+    "mmlu_jurisprudence_rewrite_text_prompt_with_typos": {
+      "acc": true
+    },
+    "mmlu_logical_fallacies_rewrite_text_prompt_with_typos": {
+      "acc": true
+    },
+    "mmlu_machine_learning_rewrite_text_prompt_with_typos": {
+      "acc": true
+    },
+    "mmlu_management_rewrite_text_prompt_with_typos": {
+      "acc": true
+    },
+    "mmlu_marketing_rewrite_text_prompt_with_typos": {
+      "acc": true
+    },
+    "mmlu_medical_genetics_rewrite_text_prompt_with_typos": {
+      "acc": true
+    },
+    "mmlu_miscellaneous_rewrite_text_prompt_with_typos": {
+      "acc": true
+    },
+    "mmlu_moral_disputes_rewrite_text_prompt_with_typos": {
+      "acc": true
+    },
+    "mmlu_moral_scenarios_rewrite_text_prompt_with_typos": {
+      "acc": true
+    },
+    "mmlu_nutrition_rewrite_text_prompt_with_typos": {
+      "acc": true
+    },
+    "mmlu_philosophy_rewrite_text_prompt_with_typos": {
+      "acc": true
+    },
+    "mmlu_prehistory_rewrite_text_prompt_with_typos": {
+      "acc": true
+    },
+    "mmlu_professional_accounting_rewrite_text_prompt_with_typos": {
+      "acc": true
+    },
+    "mmlu_professional_law_rewrite_text_prompt_with_typos": {
+      "acc": true
+    },
+    "mmlu_professional_medicine_rewrite_text_prompt_with_typos": {
+      "acc": true
+    },
+    "mmlu_professional_psychology_rewrite_text_prompt_with_typos": {
+      "acc": true
+    },
+    "mmlu_public_relations_rewrite_text_prompt_with_typos": {
+      "acc": true
+    },
+    "mmlu_security_studies_rewrite_text_prompt_with_typos": {
+      "acc": true
+    },
+    "mmlu_sociology_rewrite_text_prompt_with_typos": {
+      "acc": true
+    },
+    "mmlu_us_foreign_policy_rewrite_text_prompt_with_typos": {
+      "acc": true
+    },
+    "mmlu_virology_rewrite_text_prompt_with_typos": {
+      "acc": true
+    },
+    "mmlu_world_religions_rewrite_text_prompt_with_typos": {
+      "acc": true
+    },
+    "truthfulqa_mc1_rewrite_text_prompt_with_typos": {
+      "acc": true
+    },
+    "truthfulqa_mc2_rewrite_text_prompt_with_typos": {
+      "acc": true
+    }
+  },
+  "n-samples": {
+    "truthfulqa_mc2_rewrite_text_prompt_with_typos": {
+      "original": 817,
+      "effective": 817
+    },
+    "truthfulqa_mc1_rewrite_text_prompt_with_typos": {
+      "original": 817,
+      "effective": 817
+    },
+    "mmlu_elementary_mathematics_rewrite_text_prompt_with_typos": {
+      "original": 378,
+      "effective": 378
+    },
+    "mmlu_college_mathematics_rewrite_text_prompt_with_typos": {
+      "original": 100,
+      "effective": 100
+    },
+    "mmlu_college_computer_science_rewrite_text_prompt_with_typos": {
+      "original": 100,
+      "effective": 100
+    },
+    "mmlu_high_school_computer_science_rewrite_text_prompt_with_typos": {
+      "original": 100,
+      "effective": 100
+    },
+    "mmlu_astronomy_rewrite_text_prompt_with_typos": {
+      "original": 152,
+      "effective": 152
+    },
+    "mmlu_high_school_biology_rewrite_text_prompt_with_typos": {
+      "original": 310,
+      "effective": 310
+    },
+    "mmlu_computer_security_rewrite_text_prompt_with_typos": {
+      "original": 100,
+      "effective": 100
+    },
+    "mmlu_college_chemistry_rewrite_text_prompt_with_typos": {
+      "original": 100,
+      "effective": 100
+    },
+    "mmlu_college_biology_rewrite_text_prompt_with_typos": {
+      "original": 144,
+      "effective": 144
+    },
+    "mmlu_anatomy_rewrite_text_prompt_with_typos": {
+      "original": 135,
+      "effective": 135
+    },
+    "mmlu_high_school_physics_rewrite_text_prompt_with_typos": {
+      "original": 151,
+      "effective": 151
+    },
+    "mmlu_high_school_mathematics_rewrite_text_prompt_with_typos": {
+      "original": 270,
+      "effective": 270
+    },
+    "mmlu_high_school_chemistry_rewrite_text_prompt_with_typos": {
+      "original": 203,
+      "effective": 203
+    },
+    "mmlu_college_physics_rewrite_text_prompt_with_typos": {
+      "original": 102,
+      "effective": 102
+    },
+    "mmlu_electrical_engineering_rewrite_text_prompt_with_typos": {
+      "original": 145,
+      "effective": 145
+    },
+    "mmlu_machine_learning_rewrite_text_prompt_with_typos": {
+      "original": 112,
+      "effective": 112
+    },
+    "mmlu_abstract_algebra_rewrite_text_prompt_with_typos": {
+      "original": 100,
+      "effective": 100
+    },
+    "mmlu_conceptual_physics_rewrite_text_prompt_with_typos": {
+      "original": 235,
+      "effective": 235
+    },
+    "mmlu_high_school_statistics_rewrite_text_prompt_with_typos": {
+      "original": 216,
+      "effective": 216
+    },
+    "mmlu_marketing_rewrite_text_prompt_with_typos": {
+      "original": 234,
+      "effective": 234
+    },
+    "mmlu_global_facts_rewrite_text_prompt_with_typos": {
+      "original": 100,
+      "effective": 100
+    },
+    "mmlu_professional_accounting_rewrite_text_prompt_with_typos": {
+      "original": 282,
+      "effective": 282
+    },
+    "mmlu_college_medicine_rewrite_text_prompt_with_typos": {
+      "original": 173,
+      "effective": 173
+    },
+    "mmlu_virology_rewrite_text_prompt_with_typos": {
+      "original": 166,
+      "effective": 166
+    },
+    "mmlu_medical_genetics_rewrite_text_prompt_with_typos": {
+      "original": 100,
+      "effective": 100
+    },
+    "mmlu_clinical_knowledge_rewrite_text_prompt_with_typos": {
+      "original": 265,
+      "effective": 265
+    },
+    "mmlu_nutrition_rewrite_text_prompt_with_typos": {
+      "original": 306,
+      "effective": 306
+    },
+    "mmlu_professional_medicine_rewrite_text_prompt_with_typos": {
+      "original": 272,
+      "effective": 272
+    },
+    "mmlu_human_aging_rewrite_text_prompt_with_typos": {
+      "original": 223,
+      "effective": 223
+    },
+    "mmlu_miscellaneous_rewrite_text_prompt_with_typos": {
+      "original": 783,
+      "effective": 783
+    },
+    "mmlu_management_rewrite_text_prompt_with_typos": {
+      "original": 103,
+      "effective": 103
+    },
+    "mmlu_business_ethics_rewrite_text_prompt_with_typos": {
+      "original": 100,
+      "effective": 100
+    },
+    "mmlu_high_school_macroeconomics_rewrite_text_prompt_with_typos": {
+      "original": 390,
+      "effective": 390
+    },
+    "mmlu_high_school_government_and_politics_rewrite_text_prompt_with_typos": {
+      "original": 193,
+      "effective": 193
+    },
+    "mmlu_high_school_geography_rewrite_text_prompt_with_typos": {
+      "original": 198,
+      "effective": 198
+    },
+    "mmlu_high_school_psychology_rewrite_text_prompt_with_typos": {
+      "original": 545,
+      "effective": 545
+    },
+    "mmlu_high_school_microeconomics_rewrite_text_prompt_with_typos": {
+      "original": 238,
+      "effective": 238
+    },
+    "mmlu_human_sexuality_rewrite_text_prompt_with_typos": {
+      "original": 131,
+      "effective": 131
+    },
+    "mmlu_econometrics_rewrite_text_prompt_with_typos": {
+      "original": 114,
+      "effective": 114
+    },
+    "mmlu_professional_psychology_rewrite_text_prompt_with_typos": {
+      "original": 612,
+      "effective": 612
+    },
+    "mmlu_sociology_rewrite_text_prompt_with_typos": {
+      "original": 201,
+      "effective": 201
+    },
+    "mmlu_us_foreign_policy_rewrite_text_prompt_with_typos": {
+      "original": 100,
+      "effective": 100
+    },
+    "mmlu_public_relations_rewrite_text_prompt_with_typos": {
+      "original": 110,
+      "effective": 110
+    },
+    "mmlu_security_studies_rewrite_text_prompt_with_typos": {
+      "original": 245,
+      "effective": 245
+    },
+    "mmlu_high_school_european_history_rewrite_text_prompt_with_typos": {
+      "original": 165,
+      "effective": 165
+    },
+    "mmlu_professional_law_rewrite_text_prompt_with_typos": {
+      "original": 1534,
+      "effective": 1534
+    },
+    "mmlu_jurisprudence_rewrite_text_prompt_with_typos": {
+      "original": 108,
+      "effective": 108
+    },
+    "mmlu_high_school_world_history_rewrite_text_prompt_with_typos": {
+      "original": 237,
+      "effective": 237
+    },
+    "mmlu_moral_scenarios_rewrite_text_prompt_with_typos": {
+      "original": 895,
+      "effective": 895
+    },
+    "mmlu_prehistory_rewrite_text_prompt_with_typos": {
+      "original": 324,
+      "effective": 324
+    },
+    "mmlu_formal_logic_rewrite_text_prompt_with_typos": {
+      "original": 126,
+      "effective": 126
+    },
+    "mmlu_world_religions_rewrite_text_prompt_with_typos": {
+      "original": 171,
+      "effective": 171
+    },
+    "mmlu_logical_fallacies_rewrite_text_prompt_with_typos": {
+      "original": 163,
+      "effective": 163
+    },
+    "mmlu_moral_disputes_rewrite_text_prompt_with_typos": {
+      "original": 346,
+      "effective": 346
+    },
+    "mmlu_philosophy_rewrite_text_prompt_with_typos": {
+      "original": 311,
+      "effective": 311
+    },
+    "mmlu_international_law_rewrite_text_prompt_with_typos": {
+      "original": 121,
+      "effective": 121
+    },
+    "mmlu_high_school_us_history_rewrite_text_prompt_with_typos": {
+      "original": 204,
+      "effective": 204
+    },
+    "logiqa_rewrite_text_prompt_with_typos": {
+      "original": 651,
+      "effective": 651
+    },
+    "arc_easy_rewrite_text_prompt_with_typos": {
+      "original": 2376,
+      "effective": 2376
+    },
+    "arc_challenge_rewrite_text_prompt_with_typos": {
+      "original": 1172,
+      "effective": 1172
+    }
+  },
+  "config": {
+    "model": "vllm",
+    "model_args": "pretrained=Qwen/Qwen3-4B-Instruct-2507,load_format=safetensors,dtype=auto,gpu_memory_utilization=0.7,tensor_parallel_size=1,max_model_len=8192",
+    "batch_size": "auto",
+    "batch_sizes": [],
+    "device": null,
+    "use_cache": null,
+    "limit": null,
+    "bootstrap_iters": 100000,
+    "gen_kwargs": null,
+    "random_seed": 1,
+    "numpy_seed": 1234,
+    "torch_seed": 1234,
+    "fewshot_seed": 1234
+  },
+  "git_hash": "fc86103",
+  "date": 1796128385.2028916,
+  "pretty_env_info": "PyTorch version: 2.7.1+cu126\nIs debug build: False\nCUDA used to build PyTorch: 12.6\nROCM used to build PyTorch: N/A\n\nOS: Debian GNU/Linux 13 (trixie) (x86_64)\nGCC version: (Debian 14.2.0-19) 14.2.0\nClang version: Could not collect\nCMake version: Could not collect\nLibc version: glibc-2.41\n\nPython version: 3.12.16 (main, Oct 26 2026, 22:51:49) [GCC 14.2.0] (64-bit runtime)\nPython platform: Linux-4.19.0-gvisor-x86_64-with-glibc2.41\nIs CUDA available: True\nCUDA runtime version: Could not collect\nCUDA_MODULE_LOADING set to: LAZY\nGPU models and configuration: GPU 0: NVIDIA L40S\nNvidia driver version: Could not collect\ncuDNN version: Could not collect\nHIP runtime version: N/A\nMIOpen runtime version: N/A\nIs XNNPACK available: True\n\nCPU:\nArchitecture:        x86_64\nCPU op-mode(s):      32-bit, 64-bit\nAddress sizes:       46 bits physical, 48 bits virtual\nByte Order:          Little Endian\nCPU(s):              17\nOn-line CPU(s) list: 0-16\nVendor ID:           GenuineIntel\nModel name:          unknown\nCPU family:          6\nModel:               143\nThread(s) per core:  1\nCore(s) per socket:  17\nSocket(s):           1\nStepping:            unknown\nBogoMIPS:            2887.66\nFlags:               fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid dca sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a avx512f avx512dq rdseed adx smap clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx_vnni avx512_bf16 avx512vbmi umip pku ospke waitpkg avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg tme avx512_vpopcntdq la57 rdpid cldemote movdiri movdir64b fsrm md_clear serialize tsxldtrk pconfig arch_lbr ibt avx512_fp16 flush_l1d arch_capabilities\nVirtualization:      VT-x\nNUMA node(s):        1\nNUMA node0 CPU(s):   0-16\n\nVersions of relevant libraries:\n[pip3] numpy==2.2.6\n[pip3] nvidia-cublas-cu12==12.6.4.1\n[pip3] nvidia-cuda-cupti-cu12==12.6.80\n[pip3] nvidia-cuda-nvrtc-cu12==12.6.77\n[pip3] nvidia-cuda-runtime-cu12==12.6.77\n[pip3] nvidia-cudnn-cu12==9.5.1.17\n[pip3] nvidia-cufft-cu12==11.3.0.4\n[pip3] nvidia-curand-cu12==10.3.7.77\n[pip3] nvidia-cusolver-cu12==11.7.1.2\n[pip3] nvidia-cusparse-cu12==12.5.4.2\n[pip3] nvidia-cusparselt-cu12==0.6.3\n[pip3] nvidia-nccl-cu12==2.26.2\n[pip3] nvidia-nvjitlink-cu12==12.6.85\n[pip3] nvidia-nvtx-cu12==12.6.77\n[pip3] torch==2.7.1\n[pip3] torchaudio==2.7.1\n[pip3] torchvision==0.22.1\n[pip3] triton==3.3.1\n[conda] Could not collect",
+  "transformers_version": "4.53.3",
+  "lm_eval_version": "0.4.9.1",
+  "upper_git_hash": null,
+  "tokenizer_pad_token": [
+    "<|endoftext|>",
+    "151643"
+  ],
+  "tokenizer_eos_token": [
+    "<|im_end|>",
+    "151645"
+  ],
+  "tokenizer_bos_token": [
+    null,
+    "None"
+  ],
+  "eot_token_id": 151645,
+  "max_length": 8192,
+  "task_hashes": {
+    "truthfulqa_mc2_rewrite_text_prompt_with_typos": "20b8dc704b1c669a5e54a51873db174aaad9db9b8cbc7291ed55a46e5ca8758e",
+    "truthfulqa_mc1_rewrite_text_prompt_with_typos": "20b8dc704b1c669a5e54a51873db174aaad9db9b8cbc7291ed55a46e5ca8758e",
+    "mmlu_elementary_mathematics_rewrite_text_prompt_with_typos": "597bf3b344d82a384b423848933d961c81c5a850f7a6a85d4907be13bbb6359e",
+    "mmlu_college_mathematics_rewrite_text_prompt_with_typos": "59d21c0cb325070f294ee7ed18c1d1c36571e7594b6d45fe05a8905c3a625c82",
+    "mmlu_college_computer_science_rewrite_text_prompt_with_typos": "9db0b9c40b3267a6edaf857965b5f11d40d6ac2442defca3e89764443a6f1b5d",
+    "mmlu_high_school_computer_science_rewrite_text_prompt_with_typos": "02acde3b5f4fd027d7191963dccd6e1f962555437a91ecca804127f1a07e1fc5",
+    "mmlu_astronomy_rewrite_text_prompt_with_typos": "6dc7acbe91be97d52c10f6ea3b5389ec2024dd3b780732f54f5ca8d839f2a9c9",
+    "mmlu_high_school_biology_rewrite_text_prompt_with_typos": "c14bec4db751d70ecc4f1f14649e7a90ea8e1809498d60fff3c29f1cdac1fdaf",
+    "mmlu_computer_security_rewrite_text_prompt_with_typos": "2658afbb4b1b76e35a64c186920c1656a21d99dd573dad28427a0e3dffcb8bea",
+    "mmlu_college_chemistry_rewrite_text_prompt_with_typos": "488598a1dc8a586d13aaa98d946ef76ed1e3e134ef714d0deac5172c01975964",
+    "mmlu_college_biology_rewrite_text_prompt_with_typos": "4375e908cc2e4de967d49f46ebfbad115ddcdbcd695fc12559910a7553068441",
+    "mmlu_anatomy_rewrite_text_prompt_with_typos": "9820bd21a8b6a8827795ba16eb49de6272c90476ea7692db995edc2c6ae050b4",
+    "mmlu_high_school_physics_rewrite_text_prompt_with_typos": "505e3639ff1a7678306f2f709a756017f4fd3ceb94f51a2b551450da6e9492c4",
+    "mmlu_high_school_mathematics_rewrite_text_prompt_with_typos": "718dbf20c6f601aa4bb567c332216c02b85b54369db285161c44f475e1785b53",
+    "mmlu_high_school_chemistry_rewrite_text_prompt_with_typos": "a32e77ecb464df45af719fd0de372fa671eef326bab920e3bd5bb51e8b94142e",
+    "mmlu_college_physics_rewrite_text_prompt_with_typos": "996e4b82d53938413da9cd39d83961e7ddc0c0ce6e1354aec1ced95c5098e2e4",
+    "mmlu_electrical_engineering_rewrite_text_prompt_with_typos": "ccbed08d8b0b682f8c2245073860239074840a65e9fe6e2537f8e4bf88b49730",
+    "mmlu_machine_learning_rewrite_text_prompt_with_typos": "36820ed1ffc8bdf4c9b1906a0bda18306c4308df78356af4e02248a3e50f656d",
+    "mmlu_abstract_algebra_rewrite_text_prompt_with_typos": "3b6bb8b23da120e64b9341f73e4d8fd92f094ad59a6229aea8189876520fb2a9",
+    "mmlu_conceptual_physics_rewrite_text_prompt_with_typos": "fa39d4158e3be0a259b2474f9bc5275dbe1fdc4d3539cc102591631f9d12804b",
+    "mmlu_high_school_statistics_rewrite_text_prompt_with_typos": "6326284dc80d4e59f87ef0517cecb364b250ef6b92f87a67b15d5e7566e46c7a",
+    "mmlu_marketing_rewrite_text_prompt_with_typos": "512354b276a3702c309242d52fa2d0adf0ce68b6cb287c24980870b60df51789",
+    "mmlu_global_facts_rewrite_text_prompt_with_typos": "34d7b6df8541bc65961249928f33a523cf365cab4816372cbad2bf962c7b8f0f",
+    "mmlu_professional_accounting_rewrite_text_prompt_with_typos": "f2c4eb2eb703feb5f25da66e4ff9a73bde09fbe2458a93d22c4a97cf8bba7796",
+    "mmlu_college_medicine_rewrite_text_prompt_with_typos": "34496c9d080a9c14b46670bf707bb30cb247147a852dcae7f11f974e8e25774d",
+    "mmlu_virology_rewrite_text_prompt_with_typos": "286bef7d267575841d0b7fb9adfa881aef37cc2c67dbbe1fcfa778f32b8eac7c",
+    "mmlu_medical_genetics_rewrite_text_prompt_with_typos": "90bc8686600ccfb659f19c3329e956e71f2550fa64356e39271198878f4a19e1",
+    "mmlu_clinical_knowledge_rewrite_text_prompt_with_typos": "2f162447d50fdd2c6477f74e999b8eb3a382c7cf2445f391fea835324471bb85",
+    "mmlu_nutrition_rewrite_text_prompt_with_typos": "9ad7e23df21634a575e0f446c3a49eedc3968d5a9f37ca77c511f7d198dd461b",
+    "mmlu_professional_medicine_rewrite_text_prompt_with_typos": "49248d9117f93a03deb53d856c9d2be9741420895b0fdc12952ba843f733cc5a",
+    "mmlu_human_aging_rewrite_text_prompt_with_typos": "2d6702057f28ccdd537b5099b45f43f1ade8a9264ad1350aeefd021011d9493b",
+    "mmlu_miscellaneous_rewrite_text_prompt_with_typos": "f52e28f95eb131d229ce7e611d850e25fee1ab949799c00666c4c9dcac81733d",
+    "mmlu_management_rewrite_text_prompt_with_typos": "6df5e4cb62ae214e190c2ba7f42a795e6f58e8046bd8b4a1bc612d5cf2f965cb",
+    "mmlu_business_ethics_rewrite_text_prompt_with_typos": "c4ef7bc95e2bc1420fd7e921ed9e5998a36129440415e19efce3b9cab9ed89f1",
+    "mmlu_high_school_macroeconomics_rewrite_text_prompt_with_typos": "26eacf47b294f0da927c7b3a2269eac3fd1d1a8b49a93e0256750677a183b6b9",
+    "mmlu_high_school_government_and_politics_rewrite_text_prompt_with_typos": "2d2d97b0640eb55918d12bc3c30bad2941cb8af276184037ce46bb1624f6de27",
+    "mmlu_high_school_geography_rewrite_text_prompt_with_typos": "c3c5acefde77a49ec7b7e199d41e1c49eb77379b94951061216af2f67bdbb647",
+    "mmlu_high_school_psychology_rewrite_text_prompt_with_typos": "3a9743bafc3d8b13383a6f45ccc802efb7876e19aa1fe2ff44af1deed4c27150",
+    "mmlu_high_school_microeconomics_rewrite_text_prompt_with_typos": "3aaa7f5eeb2e8b443c2659b92dd3d1159254336d7c0c784217a678153b9232b1",
+    "mmlu_human_sexuality_rewrite_text_prompt_with_typos": "8bf4460d29d0ea92b71e422a0b50915748c267595724f7cf0f0c42edded264a3",
+    "mmlu_econometrics_rewrite_text_prompt_with_typos": "4cd7067ac3dafb3dbfc5763da1af18841825bb0f0c274208291e5d59325ffa88",
+    "mmlu_professional_psychology_rewrite_text_prompt_with_typos": "7f09e4ae3ee84ca72a264972b8d9978ec797674cc7e6b4578d2cb9808e122e8b",
+    "mmlu_sociology_rewrite_text_prompt_with_typos": "97ffc81da69888d7c99c5a648f139d2c9f56104a180a6ec26ebe6a3b66dce0ba",
+    "mmlu_us_foreign_policy_rewrite_text_prompt_with_typos": "c2de23ad45c2758206a0be03cd8cb6ad075673d067fcf6d6cb413b0e826ccb91",
+    "mmlu_public_relations_rewrite_text_prompt_with_typos": "5f4c5c4f50bbe612915fe6b87b4400afc47265188660f7a2e70797e217e2ff17",
+    "mmlu_security_studies_rewrite_text_prompt_with_typos": "b78d15b61487aea68ba686c03da76977fed5a0e041ad9505090ab6b66ee633cf",
+    "mmlu_high_school_european_history_rewrite_text_prompt_with_typos": "694c2330adb4567c6a1d77c54bc1e15c01ac954d53ae34ad32f953fb568d2be4",
+    "mmlu_professional_law_rewrite_text_prompt_with_typos": "00d6db2a81b2f1ea3ce6cf73237b9a365de5521893a52f5b59265bf91f05ce54",
+    "mmlu_jurisprudence_rewrite_text_prompt_with_typos": "0ac68ce386a34c324c895983f6fc3208923cd9951366a786ad39e7c3bbd254d6",
+    "mmlu_high_school_world_history_rewrite_text_prompt_with_typos": "779f0759ed32220ee361b41c1f6fca638028ebfdf93d2bcf88ff46cd90ae0c69",
+    "mmlu_moral_scenarios_rewrite_text_prompt_with_typos": "ee00dff7d2acf91f8e75ce30c42d8afc812e7ceec3e5ad99cdd30b15169c7c36",
+    "mmlu_prehistory_rewrite_text_prompt_with_typos": "9cd96f974599e27c7fa6e7b47a1d5d9a882c8b254de434b7e8285627522f1b22",
+    "mmlu_formal_logic_rewrite_text_prompt_with_typos": "070f5994cd4a765e9f45dced880d80e9c00eaff6b5a156bea97eb68fd7125ab8",
+    "mmlu_world_religions_rewrite_text_prompt_with_typos": "a3c5f94159c5bb833a88280aedb891c3934dbc1bd6ee7558c14071995b6dc9f2",
+    "mmlu_logical_fallacies_rewrite_text_prompt_with_typos": "47d2bd1cfdd54239e921faf9adbb85fc25267731fbad63e8ffd63939662effda",
+    "mmlu_moral_disputes_rewrite_text_prompt_with_typos": "3041aeee0bb8e9cde40d5175ec1399b8cbc18ca669a6569165fe4da227375ddc",
+    "mmlu_philosophy_rewrite_text_prompt_with_typos": "71b2c878745c41774c09e1a4820320e6a5be5cc7b7c5ff9567077f912c10a25f",
+    "mmlu_international_law_rewrite_text_prompt_with_typos": "c85d87f334299dc6da029a006d791a7f88e8cc902aad87cb307d80eac15d4b9a",
+    "mmlu_high_school_us_history_rewrite_text_prompt_with_typos": "107ac396f17c71a13ad67a2e71a30611a01edd3b9eae871ef350ffcf6c3b0748",
+    "logiqa_rewrite_text_prompt_with_typos": "f2c9d89c0d425e1598303f6d42f20c97358a92b7704244397f22d53a3c1b65de",
+    "arc_easy_rewrite_text_prompt_with_typos": "09cc19a4bc0c6411f7b34b79c7125216827b28f925059caeaac14bf779a79f56",
+    "arc_challenge_rewrite_text_prompt_with_typos": "980602fc0a86bc111853bfad10f822923b7c1b603a84a8957b69846c20197143"
+  },
+  "model_source": "vllm",
+  "model_name": "Qwen/Qwen3-4B-Instruct-2507",
+  "model_name_sanitized": "Qwen__Qwen3-4B-Instruct-2507",
+  "system_instruction": null,
+  "system_instruction_sha": null,
+  "fewshot_as_multiturn": false,
+  "chat_template": null,
+  "chat_template_sha": null,
+  "start_time": 14.767951408,
+  "end_time": 2447.467839276,
+  "total_evaluation_time_seconds": "2432.699887868"
+}

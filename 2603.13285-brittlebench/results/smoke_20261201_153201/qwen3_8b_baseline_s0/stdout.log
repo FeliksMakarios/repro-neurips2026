@@ -1,0 +1,41 @@
+# gpu: NVIDIA L40S, 46068 MiB, 620.70.06
+# cmd: python -c "from submit_job import run; run(num_gpus=1, tasks='mmlu,arc_challenge,arc_easy,truthfulqa_mc1,truthfulqa_mc2,mathqa,gpqa_main_zeroshot,gpqa_diamond_zeroshot,logiqa', stacks='baseline', num_fewshot=0, log_samples=True, limit=20, config='/tmp/run_qwen3_8b_baseline_s0/config.yaml', save_loc='/tmp/run_qwen3_8b_baseline_s0')"
+/usr/local/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.53.3. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+INFO 12-01 08:37:48 [__init__.py:235] Automatically detected platform cuda.
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/opt/brittlebench/submit_job.py", line 15, in <module>
+    from eval_scaffold import run_eval
+  File "/opt/brittlebench/eval_scaffold.py", line 31, in <module>
+    from brittlebench.rewrites.registry import RewriteRegistry
+  File "/opt/brittlebench/src/brittlebench/rewrites/registry.py", line 25, in <module>
+    from brittlebench.rewrites.rewrite_text_prompt_with_typos import (
+  File "/opt/brittlebench/src/brittlebench/rewrites/rewrite_text_prompt_with_typos.py", line 9, in <module>
+    from brittlebench.perturbations.typo_perturbation import TypoPerturbation, TypoCountPerturbation
+  File "/opt/brittlebench/src/brittlebench/perturbations/typo_perturbation.py", line 7, in <module>
+    from augly.text.functional import simulate_typos
+  File "/usr/local/lib/python3.12/site-packages/augly/text/__init__.py", line 8, in <module>
+    from augly.text.composition import Compose, OneOf
+  File "/usr/local/lib/python3.12/site-packages/augly/text/composition.py", line 11, in <module>
+    from augly.text.transforms import BaseTransform
+  File "/usr/local/lib/python3.12/site-packages/augly/text/transforms.py", line 12, in <module>
+    from augly.text import functional as F
+  File "/usr/local/lib/python3.12/site-packages/augly/text/functional.py", line 11, in <module>
+    from augly.text import augmenters as a
+  File "/usr/local/lib/python3.12/site-packages/augly/text/augmenters/__init__.py", line 8, in <module>
+    from augly.text.augmenters.baseline import BaselineAugmenter
+  File "/usr/local/lib/python3.12/site-packages/augly/text/augmenters/baseline.py", line 8, in <module>
+    from augly.text.augmenters.utils import detokenize, tokenize
+  File "/usr/local/lib/python3.12/site-packages/augly/text/augmenters/utils.py", line 12, in <module>
+    from augly.utils.libsndfile import install_libsndfile
+  File "/usr/local/lib/python3.12/site-packages/augly/utils/__init__.py", line 8, in <module>
+    from augly.utils.asserts import (
+  File "/usr/local/lib/python3.12/site-packages/augly/utils/asserts.py", line 11, in <module>
+    import magic
+  File "/usr/local/lib/python3.12/site-packages/magic/__init__.py", line 209, in <module>
+    libmagic = loader.load_lib()
+               ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/magic/loader.py", line 49, in load_lib
+    raise ImportError('failed to find libmagic.  Check your installation')
+ImportError: failed to find libmagic.  Check your installation
