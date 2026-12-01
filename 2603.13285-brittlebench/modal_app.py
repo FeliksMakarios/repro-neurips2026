@@ -181,9 +181,14 @@ def main(smoke: bool = False, models: str = "", typo_seeds: str = "", run_name: 
         for g, n in res["n_result_files"].items():
             log = d / f"stdout_{g}.log"
             if n == 0 and log.exists():
-                tail = [ln for ln in log.read_text(errors="replace").splitlines() if "│" not in ln][-25:]
-                print(f"---- {g} produced no results; last lines of {log.relative_to(HERE)} ----")
-                print("\n".join(tail))
+                lines = [ln for ln in log.read_text(errors="replace").splitlines() if "│" not in ln]
+                # Root causes are often far above the final traceback (e.g. vLLM's engine process).
+                key = [ln for ln in lines if any(s in ln for s in ("Error", "error:", "Exception", "CUDA", "fork"))
+                       and "warn" not in ln.lower()][:15]
+                print(f"---- {g} produced no results; key lines of {log.relative_to(HERE)} ----")
+                print("\n".join(key))
+                print("---- last lines ----")
+                print("\n".join(lines[-12:]))
                 print("---- end ----")
     (out_root / "jobs.json").write_text(json.dumps({"jobs": summary, "wall_seconds": round(time.time() - t0, 1),
                                                     "gpu_type": GPU, "tasks": TASKS, "task_groups": TASK_GROUPS, "models": MODELS,
