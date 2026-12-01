@@ -1,3 +1,8 @@
 ### 2026-12-01T12:15:34Z authors' scripts/analyze_llm.py @ 24f8a18, torch 2.7.1 numpy 2.2.6 safetensors 0.6.2
 Q     v1 0.817   u1 0.024
 K     v1 0.771   u1 0.025
+V     v1 0.133   u1 0.024
+O     v1 0.012   u1 0.892
+Gate  v1 0.800   u1 0.571
+Up    v1 0.611   u1 0.007
+Down  v1 0.005   u1 0.697
