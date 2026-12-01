@@ -14,8 +14,9 @@ This section was written and committed **before any model was run**, so the anal
 ## Sources and versions
 
 * Code: [facebookresearch/Brittlebench](https://github.com/facebookresearch/Brittlebench) at `fc86103c275e3b6aab767003f7c46b98a815dcd7` (pinned on the claim card), used unchanged through its own `submit_job.run(...)`.
-* lm-evaluation-harness at `0bb8406f2ebfe074cf173c333bdcd6cffb17279b` (the commit named in the Brittlebench README; the repo ships no submodule).
-* Full dependency lock: [`requirements.lock`](requirements.lock) (vllm 0.10.0, torch 2.7.1, transformers 4.53.3, datasets 3.6.0), resolved from the Brittlebench `pyproject.toml` constraints.
+* lm-evaluation-harness **0.4.9.1**. The Brittlebench README names commit `0bb8406` (Jan 2025), but the scaffold calls functions that commit does not have (`lm_eval.utils.setup_logging`, the `--samples`/`--metadata` CLI arguments), so the authors must have used a later version. We checked every release: only the 0.4.9.x line has the full API the scaffold uses (0.4.10 removed `setup_parser`), and 0.4.9.2 added a log helper that crashes on the scaffold's renamed tasks. 0.4.9.1 (Aug 2025) is the one release that runs the scaffold unchanged.
+* `gitpython` added: `src/brittlebench/perturbations/drop_options_perturbation.py` does `from git import List, Union, Optional, Tuple` (almost certainly meant `typing`). It works only if GitPython happens to be installed, which wandb used to pull in; current wandb does not.
+* Full dependency lock: [`requirements.lock`](requirements.lock), resolved from [`requirements.in`](requirements.in) (the Brittlebench `pyproject.toml` constraints plus the two points above): vllm 0.10.0, torch 2.7.1, transformers 4.53.3, datasets 3.6.0, lm-eval 0.4.9.1.
 * Models (from the authors' configs): `Qwen/Qwen3-4B-Instruct-2507` (`configs/qwen3_4B.yaml`) and `Qwen/Qwen3-8B` (`configs/qwen3_8B.yaml`).
 
 ## What the released code does, and how it differs from the paper
@@ -35,6 +36,18 @@ This section was written and committed **before any model was run**, so the anal
    | LogiQA | `logiqa` | |
 
    The verdict uses the primary set. All 8 combinations of the variants are reported as a robustness check.
+
+## Problems found in the released code
+
+Found while getting the pipeline to run (each was confirmed on CPU in this sandbox with a tiny model before using any GPU):
+
+1. **Wrong lm-eval version in the README** (see above).
+2. **Undeclared GitPython dependency** via `from git import List, ...` (see above).
+3. **`submit_job.run` shifts arguments for non-vllm backends.** It calls `notebook_launcher(run_eval, args)` with a tuple that skips `limit`, so `trust_remote_code=False` lands in `limit`, and lm-eval then evaluates 0 documents and fails. The vllm path (used here) passes keyword arguments and is unaffected.
+4. **Failures are silent.** `run_eval` catches every exception and returns normally, so a failed run still exits with code 0. Our runner therefore checks that result files were written.
+5. **One unavailable dataset fails every task in the run**, because lm-eval loads all tasks before evaluating. MathQA's loader downloads a zip from `math-qa.github.io`, outside the Hub. Our runner runs three task groups in separate processes (core six tasks, GPQA, MathQA).
+6. **The typo rewrite is applied to every document of a task**, even when `--limit` is set, at about 50 ms per question (AugLy builds a new augmenter per word). A full typo run spends roughly 20 CPU-minutes on this before the GPU is used.
+7. **Modal image:** AugLy imports `python-magic`, which needs the system library `libmagic1` (absent from `debian-slim`).
 
 ## Protocol
 
@@ -56,4 +69,4 @@ modal run 2603.13285-brittlebench/modal_app.py             # full run
 python 2603.13285-brittlebench/analyze_results.py 2603.13285-brittlebench/results/<run_name>
 ```
 
-GPU: one NVIDIA L40S per job (8 jobs: 2 models × (1 clean + 3 typo seeds)).
+GPU: one NVIDIA L40S per job. Full run: 8 jobs (2 models × (1 clean + 3 typo seeds)). Smoke run: 2 jobs (Qwen3-4B clean + typo seed 0, 20 items per task).

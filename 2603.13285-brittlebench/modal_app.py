@@ -4,12 +4,13 @@ Claim: 0-shot, AugLy typos (default settings) lower mean accuracy over six MCQ b
 (MMLU, ARC, TruthfulQA, MathQA, GPQA, LogiQA); Qwen3-4B 75.71 -> 66.44, Qwen3-8B 78.50 -> 70.00.
 
 This app runs the authors' released code (facebookresearch/Brittlebench @ fc86103) unchanged,
-through its own `submit_job.run(...)` entry point, with the lm-evaluation-harness commit named in
-its README (0bb8406). Each (model, condition, seed) runs in its own container, so the random state
-and the datasets map-cache of one condition can never leak into another.
+through its own `submit_job.run(...)` entry point. lm-evaluation-harness is pinned to 0.4.9.1, the
+only release whose API matches the scaffold (the commit named in the Brittlebench README, 0bb8406,
+lacks functions the scaffold calls; see README.md). Each (model, condition, seed) runs in its own
+container, so the random state and the datasets map-cache of one condition never leak into another.
 
 Usage (from the repository root, after `modal setup` and creating the `huggingface` secret):
-    modal run 2603.13285-brittlebench/modal_app.py --smoke        # ~10 min, 20 items per task
+    modal run 2603.13285-brittlebench/modal_app.py --smoke        # Qwen3-4B, clean + 1 typo seed, 20 items per task
     modal run 2603.13285-brittlebench/modal_app.py                # full run
 Results are written to 2603.13285-brittlebench/results/<run_name>/ on your machine.
 """
@@ -44,6 +45,12 @@ MODELS = {
     "qwen3_8b": "pretrained=Qwen/Qwen3-8B,dtype=auto,gpu_memory_utilization=0.7,tensor_parallel_size=1",
 }
 TYPO_STACK = "rewrite_text_prompt_with_typos"
+TASK_GROUPS = {
+    "core": ["mmlu", "arc_challenge", "arc_easy", "truthfulqa_mc1", "truthfulqa_mc2", "logiqa"],
+    "gpqa": ["gpqa_main_zeroshot", "gpqa_diamond_zeroshot"],
+    "mathqa": ["mathqa"],
+}
+assert sorted(sum(TASK_GROUPS.values(), [])) == sorted(TASKS)
 
 image = (
     modal.Image.debian_slim(python_version="3.12")
@@ -95,19 +102,27 @@ def evaluate(model_key: str, condition: str, seed: int, limit: int | None) -> di
     cfg_path = run_dir / "config.yaml"
     cfg_path.write_text(yaml.safe_dump(cfg))
     stacks = "baseline" if condition == "baseline" else TYPO_STACK
-    log_path = run_dir / "stdout.log"
-    code = (
-        "from submit_job import run; "
-        f"run(num_gpus=1, tasks={','.join(TASKS)!r}, stacks={stacks!r}, num_fewshot=0, "
-        f"log_samples=True, limit={limit!r}, config={str(cfg_path)!r}, save_loc={str(run_dir)!r})"
-    )
     env = dict(os.environ)
     gpu = subprocess.run(["nvidia-smi", "--query-gpu=name,memory.total,driver_version", "--format=csv,noheader"],
                          capture_output=True, text=True).stdout.strip()
-    with open(log_path, "w") as log:
-        log.write(f"# gpu: {gpu}\n# cmd: python -c {code!r}\n")
-        log.flush()
-        proc = subprocess.run([sys.executable, "-c", code], stdout=log, stderr=subprocess.STDOUT, env=env)
+    # lm-eval loads every requested task before evaluating, so one task whose data cannot be
+    # fetched (e.g. MathQA's zip on math-qa.github.io, or gated GPQA) would fail the whole run.
+    # Run three groups in separate processes so one failure cannot take the others down.
+    returncodes = {}
+    for group, group_tasks in TASK_GROUPS.items():
+        log_path = run_dir / f"stdout_{group}.log"
+        # Keyword arguments on purpose: for non-vllm backends the authors' submit_job.run passes
+        # run_eval's arguments positionally and shifts `limit` (see README).
+        code = (
+            "from submit_job import run; "
+            f"run(num_gpus=1, tasks={','.join(group_tasks)!r}, stacks={stacks!r}, num_fewshot=0, "
+            f"log_samples=True, limit={limit!r}, config={str(cfg_path)!r}, save_loc={str(run_dir / group)!r})"
+        )
+        with open(log_path, "w") as log:
+            log.write(f"# gpu: {gpu}\n# cmd: python -c {code!r}\n")
+            log.flush()
+            proc = subprocess.run([sys.executable, "-c", code], stdout=log, stderr=subprocess.STDOUT, env=env)
+        returncodes[group] = proc.returncode
     # The authors' scaffold prints every CLI argument (including hf_hub_log_args, which carries
     # HF_TOKEN) and wandb stores the whole environment in its config. Never ship wandb files, and
     # redact the token from everything else before it leaves the container.
@@ -125,13 +140,16 @@ def evaluate(model_key: str, condition: str, seed: int, limit: int | None) -> di
                 blob = blob.replace(s, b"<REDACTED>")
             files[rel] = blob
     return {"model": model_key, "condition": condition, "seed": seed, "limit": limit,
-            "returncode": proc.returncode, "seconds": round(time.time() - started, 1), "gpu": gpu,
+            "returncode": max(returncodes.values()), "returncodes": returncodes, "seconds": round(time.time() - started, 1), "gpu": gpu,
             "files": files}
 
 
 @app.local_entrypoint()
-def main(smoke: bool = False, models: str = "qwen3_4b,qwen3_8b", typo_seeds: str = "0,1,2",
-         run_name: str = ""):
+def main(smoke: bool = False, models: str = "", typo_seeds: str = "", run_name: str = ""):
+    # The typo rewrite is applied to every document of a task (a `limit` only trims evaluation),
+    # costing ~20 CPU-minutes per typo job, so the smoke test runs just 2 jobs by default.
+    models = models or ("qwen3_4b" if smoke else "qwen3_4b,qwen3_8b")
+    typo_seeds = typo_seeds or ("0" if smoke else "0,1,2")
     limit = 20 if smoke else None
     run_name = run_name or ("smoke" if smoke else "full") + time.strftime("_%Y%m%d_%H%M%S")
     out_root = HERE / "results" / run_name
@@ -155,17 +173,19 @@ def main(smoke: bool = False, models: str = "qwen3_4b,qwen3_8b", typo_seeds: str
             p = d / rel
             p.parent.mkdir(parents=True, exist_ok=True)
             p.write_bytes(blob)
-        n_results = sum(1 for _ in d.rglob("results_*.json")) if d.exists() else 0
-        res["n_result_files"] = n_results
+        # The authors' run_eval catches exceptions and still exits 0, so check for result files.
+        res["n_result_files"] = {g: sum(1 for _ in (d / g).rglob("results_*.json")) if (d / g).exists() else 0
+                                 for g in TASK_GROUPS}
         summary.append(res)
         print(json.dumps(res))
-        log = d / "stdout.log"
-        if (res["returncode"] != 0 or n_results == 0) and log.exists():
-            tail = log.read_text(errors="replace").splitlines()[-40:]
-            print(f"---- last lines of {log.relative_to(HERE)} ----")
-            print("\n".join(tail))
-            print("---- end ----")
+        for g, n in res["n_result_files"].items():
+            log = d / f"stdout_{g}.log"
+            if n == 0 and log.exists():
+                tail = [ln for ln in log.read_text(errors="replace").splitlines() if "│" not in ln][-25:]
+                print(f"---- {g} produced no results; last lines of {log.relative_to(HERE)} ----")
+                print("\n".join(tail))
+                print("---- end ----")
     (out_root / "jobs.json").write_text(json.dumps({"jobs": summary, "wall_seconds": round(time.time() - t0, 1),
-                                                    "gpu_type": GPU, "tasks": TASKS, "models": MODELS,
+                                                    "gpu_type": GPU, "tasks": TASKS, "task_groups": TASK_GROUPS, "models": MODELS,
                                                     "brittlebench_commit": BRITTLEBENCH_COMMIT}, indent=2))
     print(f"saved to {out_root}")
