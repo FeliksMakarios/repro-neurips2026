@@ -1,0 +1,14 @@
+### 2026-12-01T11:32:56Z independent run, torch 2.7.1 numpy 2.2.6 scipy 1.15.3 safetensors 0.6.2
+Q     shape (4096, 4096)  v1 0.817 (paper 0.817)  u1 0.024 (paper 0.024)  min gap 1.386  algo diff 7.8e-16  86s
+K     shape (1024, 4096)  v1 0.771 (paper 0.771)  u1 0.025 (paper 0.025)  min gap 1.104  algo diff 1.5e-15  8s
+V     shape (1024, 4096)  v1 0.133 (paper 0.133)  u1 0.024 (paper 0.024)  min gap 1.007  algo diff 1.1e-15  12s
+O     shape (4096, 4096)  v1 0.012 (paper 0.012)  u1 0.892 (paper 0.892)  min gap 1.043  algo diff 1.1e-15  109s
+Gate  shape (14336, 4096)  v1 0.800 (paper 0.800)  u1 0.571 (paper 0.571)  min gap 1.231  algo diff 1.2e-15  225s
+Up    shape (14336, 4096)  v1 0.611 (paper 0.611)  u1 0.007 (paper 0.007)  min gap 1.031  algo diff 5.6e-16  246s
+Down  shape (4096, 14336)  v1 0.005 (paper 0.005)  u1 0.697 (paper 0.697)  min gap 1.005  algo diff 1.2e-15  260s
+wrote results/independent/continuity.json
+
+real	15m52.158s
+user	28m52.482s
+sys	1m4.970s
+### exit 0
