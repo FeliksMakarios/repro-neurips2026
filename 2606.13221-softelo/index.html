@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soft-Elo Reproduction</title>
+<style>
+  :root {
+    --bg: #fbfaf7; --fg: #1d2230; --muted: #5d6475; --line: #e3e0d8; --card: #ffffff;
+    --ok: #17804a; --ok-bg: #e2f4ea; --accent: #2f55d4; --code: #f1efe9;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #14161c; --fg: #e8e9ee; --muted: #a3a8b6; --line: #2c3040; --card: #1b1e26;
+      --ok: #5fd295; --ok-bg: #173226; --accent: #8ea6ff; --code: #232733;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #14161c; --fg: #e8e9ee; --muted: #a3a8b6; --line: #2c3040; --card: #1b1e26;
+    --ok: #5fd295; --ok-bg: #173226; --accent: #8ea6ff; --code: #232733;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 920px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 1.7rem; line-height: 1.25; margin: 0 0 6px; }
+  h2 { font-size: 1.2rem; margin: 36px 0 10px; }
+  p { margin: 8px 0; }
+  a { color: var(--accent); }
+  .sub { color: var(--muted); margin: 0 0 20px; }
+  .verdict { display: flex; gap: 14px; align-items: flex-start; background: var(--ok-bg);
+             border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin: 18px 0; }
+  .badge { flex: none; background: var(--ok); color: var(--bg); font-weight: 700; letter-spacing: .04em;
+           border-radius: 8px; padding: 4px 10px; font-size: .85rem; }
+  blockquote { margin: 12px 0; padding: 10px 16px; border-left: 3px solid var(--line);
+               background: var(--card); border-radius: 0 8px 8px 0; color: var(--muted); }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 16px 0; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+  .stat .k { font-size: .8rem; color: var(--muted); }
+  .stat .v { font-size: 1.25rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+  table { border-collapse: collapse; width: 100%; font-size: .92rem; font-variant-numeric: tabular-nums; }
+  th, td { padding: 8px 10px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; }
+  th { font-weight: 600; color: var(--muted); }
+  tr:last-child td { border-bottom: 0; font-weight: 700; }
+  code { background: var(--code); border-radius: 5px; padding: 1px 5px; font-size: .9em; }
+  ul { padding-left: 20px; }
+  li { margin: 4px 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Reproduction: Soft-Elo (arXiv 2606.13221)</h1>
+  <p class="sub"><em>From Uncertain Judgments to Calibrated Rankings: Conformal Elo Estimation for LLM Evaluation</em>,
+    Kargi and Salinas, NeurIPS 2026 · <a href="https://arxiv.org/abs/2606.13221">arXiv</a> ·
+    <a href="https://github.com/kargibora/SoftElo">code</a> · <a href="https://huggingface.co/datasets/kbora/SoftElo">data</a></p>
+
+  <div class="verdict">
+    <span class="badge">VERIFIED</span>
+    <div>Replacing hard win/tie/loss labels with calibrated soft targets lowers held-out Elo MAE for all 8 judges.
+      The authors' pipeline matches their saved per-model results to within 1e-9, and an independent
+      re-implementation written from the paper gives the same result.</div>
+  </div>
+
+  <blockquote>Claim: on LMArena 100K with leave-one-model-out evaluation over 55 models, soft targets σ(β·s) lower
+    held-out Elo MAE against human Elo for all 8 judges, by 39–73% (mean 45.9 → 17.9 Elo), while Spearman ρ changes
+    by at most ±0.012.</blockquote>
+
+  <div class="stats">
+    <div class="stat"><div class="k">Mean Hard-Elo MAE (ours / paper)</div><div class="v">45.85 / 45.9</div></div>
+    <div class="stat"><div class="k">Mean Soft-Elo MAE (ours / paper)</div><div class="v">17.87 / 17.9</div></div>
+    <div class="stat"><div class="k">MAE reduction per judge</div><div class="v">39–73%</div></div>
+    <div class="stat"><div class="k">Largest |Δρ|</div><div class="v">0.012</div></div>
+  </div>
+
+  <h2>Authors' pipeline, all 8 judges</h2>
+  <div class="wrap"><table>
+    <thead><tr><th>Judge</th><th>Hard MAE (ours / paper)</th><th>Soft MAE (ours / paper)</th><th>Reduction</th><th>Δρ</th><th>Max diff vs. authors' saved results</th></tr></thead>
+    <tbody>
+      <tr><td>DeepSeek-V3.2</td><td>63.4 / 63.4</td><td>17.1 / 17.1</td><td>73%</td><td>+0.003</td><td>6.6e-10</td></tr>
+      <tr><td>Gemma4-26B-A4B</td><td>55.9 / 55.9</td><td>15.7 / 15.7</td><td>72%</td><td>−0.011</td><td>5.4e-10</td></tr>
+      <tr><td>Qwen3.5-27B</td><td>46.0 / 46.0</td><td>13.6 / 13.6</td><td>70%</td><td>+0.003</td><td>2.6e-10</td></tr>
+      <tr><td>GPT-OSS-120B</td><td>47.4 / 47.4</td><td>14.4 / 14.4</td><td>70%</td><td>−0.002</td><td>1.4e-10</td></tr>
+      <tr><td>Gemma4-E4B</td><td>48.2 / 48.2</td><td>21.0 / 21.0</td><td>57%</td><td>+0.012</td><td>6.7e-10</td></tr>
+      <tr><td>Llama-3.3-70B</td><td>43.9 / 43.9</td><td>24.5 / 24.5</td><td>44%</td><td>+0.004</td><td>1.3e-10</td></tr>
+      <tr><td>GPT-OSS-20B</td><td>34.5 / 34.5</td><td>19.8 / 19.8</td><td>42%</td><td>+0.009</td><td>1.3e-10</td></tr>
+      <tr><td>Qwen3-32B</td><td>27.5 / 27.5</td><td>16.7 / 16.7</td><td>39%</td><td>+0.005</td><td>3.0e-10</td></tr>
+      <tr><td>Mean</td><td>45.85 / 45.9</td><td>17.87 / 17.9</td><td>39–73%</td><td>max 0.012</td><td>8/8 match</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Independent re-implementation</h2>
+  <p><a href="independent_softelo.py"><code>independent_softelo.py</code></a> follows Eq. 1, Eqs. 5–6 and Algorithm 1 of the
+    paper and does not import the authors' code. It runs in about 45 seconds.</p>
+  <div class="wrap"><table>
+    <thead><tr><th>Tie rule for the soft target</th><th>Mean Hard MAE</th><th>Mean Soft MAE</th><th>Reduction</th><th>Largest |Δρ|</th></tr></thead>
+    <tbody>
+      <tr><td>As in the paper text (σ(β·s) on every battle)</td><td>45.85</td><td>17.25</td><td>46–73%</td><td>0.011</td></tr>
+      <tr><td>As in the released code (judge ties → 0.5)</td><td>45.85</td><td>17.80</td><td>39–73%</td><td>0.012</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Discrepancy found</h2>
+  <p>The paper (Sec. 5.1) says the soft target is applied to every battle, "including near-ties". The released code
+    (<code>soft_tie_strategy="half"</code>) gives battles that the judge itself calls a tie a target of 0.5 instead, and the
+    paper's Table 2 comes from that rule. With the rule as written in the text, Soft-Elo is slightly better
+    (mean MAE 17.25), so the verdict does not change.</p>
+
+  <h2>Files</h2>
+  <ul>
+    <li><a href="README.md">README.md</a>: full report, scope, caveats and per-judge tables</li>
+    <li><a href="run_all.sh">run_all.sh</a>: one script that reruns everything (CPU only, about 15 minutes)</li>
+    <li><a href="env/uv.lock">env/uv.lock</a>, <a href="env/pyproject.toml">env/pyproject.toml</a>: exact environment (from the authors' pinned commit)</li>
+    <li><a href="logs/01_official_main.log">logs/</a>: every run, including the failed first independent run</li>
+    <li><a href="results/official/official_summary.csv">results/</a>: per-judge and per-model outputs</li>
+  </ul>
+  <p class="sub">Code: kargibora/SoftElo @ b4d3471 · Data: kbora/SoftElo @ 6223cb4 (annotation files identical to the claim card's 4608e45) ·
+    Hardware: 4 vCPU, 15 GB RAM · Agent: Claude Code</p>
+</main>
+</body>
+</html>

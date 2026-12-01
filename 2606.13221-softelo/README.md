@@ -1,3 +1,20 @@
+---
+title: Repro 2606.13221 Soft-Elo
+emoji: 📏
+colorFrom: blue
+colorTo: green
+sdk: static
+pinned: false
+license: apache-2.0
+short_description: Reproduction of the Soft-Elo claim (verified)
+tags:
+  - ml-intern
+  - reproducibility
+  - reproduction
+  - neurips-2026
+  - arxiv-2606.13221
+---
+
 # Reproduction: Soft-Elo (arXiv 2606.13221, NeurIPS 2026)
 
 **Paper:** *From Uncertain Judgments to Calibrated Rankings: Conformal Elo Estimation for LLM Evaluation*, Bora Kargi and David Salinas.
@@ -105,15 +122,10 @@ Every run is logged, including the failed one:
 
 ## Re-running
 
+One script reruns everything (needs `git` and [`uv`](https://docs.astral.sh/uv/); CPU only, about 15 minutes on 4 cores):
+
 ```bash
-git clone https://github.com/kargibora/SoftElo.git && cd SoftElo
-git checkout b4d34712a3931a85ec7a2929d6ce7c63d5b2dfcf
-uv sync --project reproduction --locked --python 3.12
-uv run --project reproduction python -m unittest discover -s reproduction/tests
-uv run --project reproduction python reproduce.py --suite main --jobs 4 --out outputs/main
-# independent check (data path = local snapshot of kbora/SoftElo)
-uv run --project reproduction python independent_softelo.py --data <snapshot> --out results/independent_paper_text
-uv run --project reproduction python independent_softelo.py --data <snapshot> --out results/independent_code_tie_half --judge-tie-policy half
+./run_all.sh
 ```
 
-The official suite takes about 12 minutes on 4 vCPUs; each independent run takes about 45 seconds.
+It clones the authors' code at the pinned commit, builds the environment from their `uv.lock` (copied in [`env/`](env/)), runs their unit tests and pipeline, summarises the pipeline output with [`summarize_official.py`](summarize_official.py), and runs [`independent_softelo.py`](independent_softelo.py) with both tie rules. Everything lands in `./rerun/`.

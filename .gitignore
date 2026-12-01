@@ -4,3 +4,4 @@ __pycache__/
 outputs/
 # Brittlebench per-sample logs are large; they are published on the Hugging Face Hub instead.
 2603.13285-brittlebench/results/*/**/samples_*.jsonl
+2606.13221-softelo/rerun/
