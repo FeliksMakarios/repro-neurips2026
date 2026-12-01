@@ -1,0 +1,25 @@
+### independent run (label convention fixed) 2026-12-01T07:59:37Z data=kbora/SoftElo@6223cb4116d76a1bae376c0730df4d968d7172be
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+{"n_models": 55, "n_rows": 24922, "beta_mean": 0.3582, "beta_std": 0.0028, "mae_hard": 63.3837, "rho_hard": 0.9437, "mae_soft": 16.9838, "rho_soft": 0.9462, "mae_reduction_pct": 73.2049, "delta_rho": 0.0025, "judge": "DeepSeek-V3.2", "paper_beta": 0.36, "paper_mae_hard": 63.4, "paper_mae_soft": 17.1, "paper_delta_rho": 0.003, "seconds": 5.8}
+{"n_models": 55, "n_rows": 25000, "beta_mean": 0.5361, "beta_std": 0.0037, "mae_hard": 55.9813, "rho_hard": 0.9755, "mae_soft": 15.7717, "rho_soft": 0.9646, "mae_reduction_pct": 71.8268, "delta_rho": -0.011, "judge": "Gemma4-26B-A4B", "paper_beta": 0.54, "paper_mae_hard": 55.9, "paper_mae_soft": 15.7, "paper_delta_rho": -0.011, "seconds": 5.5}
+{"n_models": 55, "n_rows": 19078, "beta_mean": 0.5992, "beta_std": 0.0034, "mae_hard": 46.0404, "rho_hard": 0.9672, "mae_soft": 15.6418, "rho_soft": 0.9693, "mae_reduction_pct": 66.0259, "delta_rho": 0.0021, "judge": "Qwen3.5-27B", "paper_beta": 0.6, "paper_mae_hard": 46.0, "paper_mae_soft": 13.6, "paper_delta_rho": 0.003, "seconds": 4.2}
+{"n_models": 55, "n_rows": 24933, "beta_mean": 0.5796, "beta_std": 0.0034, "mae_hard": 47.3916, "rho_hard": 0.9673, "mae_soft": 14.4051, "rho_soft": 0.9635, "mae_reduction_pct": 69.6042, "delta_rho": -0.0038, "judge": "GPT-OSS-120B", "paper_beta": 0.58, "paper_mae_hard": 47.4, "paper_mae_soft": 14.4, "paper_delta_rho": -0.002, "seconds": 4.9}
+{"n_models": 55, "n_rows": 25000, "beta_mean": 0.3805, "beta_std": 0.0035, "mae_hard": 48.2053, "rho_hard": 0.9264, "mae_soft": 20.1928, "rho_soft": 0.9373, "mae_reduction_pct": 58.1109, "delta_rho": 0.0109, "judge": "Gemma4-E4B", "paper_beta": 0.38, "paper_mae_hard": 48.2, "paper_mae_soft": 21.0, "paper_delta_rho": 0.012, "seconds": 5.1}
+{"n_models": 55, "n_rows": 25000, "beta_mean": 0.4084, "beta_std": 0.0042, "mae_hard": 43.9368, "rho_hard": 0.8662, "mae_soft": 23.6214, "rho_soft": 0.8745, "mae_reduction_pct": 46.2378, "delta_rho": 0.0083, "judge": "Llama-3.3-70B", "paper_beta": 0.41, "paper_mae_hard": 43.9, "paper_mae_soft": 24.5, "paper_delta_rho": 0.004, "seconds": 5.1}
+{"n_models": 55, "n_rows": 24536, "beta_mean": 0.4608, "beta_std": 0.0028, "mae_hard": 34.4199, "rho_hard": 0.9561, "mae_soft": 17.451, "rho_soft": 0.9638, "mae_reduction_pct": 49.2996, "delta_rho": 0.0076, "judge": "GPT-OSS-20B", "paper_beta": 0.46, "paper_mae_hard": 34.5, "paper_mae_soft": 19.8, "paper_delta_rho": 0.009, "seconds": 5.4}
+{"n_models": 55, "n_rows": 24802, "beta_mean": 0.4968, "beta_std": 0.0032, "mae_hard": 27.46, "rho_hard": 0.9679, "mae_soft": 13.903, "rho_soft": 0.9701, "mae_reduction_pct": 49.37, "delta_rho": 0.0022, "judge": "Qwen3-32B", "paper_beta": 0.5, "paper_mae_hard": 27.5, "paper_mae_soft": 16.7, "paper_delta_rho": 0.005, "seconds": 4.8}
+         judge  n_rows  n_models  beta_mean  paper_beta  mae_hard  paper_mae_hard  mae_soft  paper_mae_soft  mae_reduction_pct  rho_hard  rho_soft  delta_rho  paper_delta_rho  seconds
+ DeepSeek-V3.2   24922        55      0.358        0.36    63.384            63.4    16.984            17.1             73.205     0.944     0.946      0.003            0.003      5.8
+Gemma4-26B-A4B   25000        55      0.536        0.54    55.981            55.9    15.772            15.7             71.827     0.976     0.965     -0.011           -0.011      5.5
+   Qwen3.5-27B   19078        55      0.599        0.60    46.040            46.0    15.642            13.6             66.026     0.967     0.969      0.002            0.003      4.2
+  GPT-OSS-120B   24933        55      0.580        0.58    47.392            47.4    14.405            14.4             69.604     0.967     0.963     -0.004           -0.002      4.9
+    Gemma4-E4B   25000        55      0.380        0.38    48.205            48.2    20.193            21.0             58.111     0.926     0.937      0.011            0.012      5.1
+ Llama-3.3-70B   25000        55      0.408        0.41    43.937            43.9    23.621            24.5             46.238     0.866     0.875      0.008            0.004      5.1
+   GPT-OSS-20B   24536        55      0.461        0.46    34.420            34.5    17.451            19.8             49.300     0.956     0.964      0.008            0.009      5.4
+     Qwen3-32B   24802        55      0.497        0.50    27.460            27.5    13.903            16.7             49.370     0.968     0.970      0.002            0.005      4.8
+{"mean_mae_hard": 45.852, "mean_mae_soft": 17.246, "paper_mean_mae_hard": 45.9, "paper_mean_mae_soft": 17.9, "min_reduction_pct": 46.238, "max_reduction_pct": 73.205, "max_abs_delta_rho": 0.011, "lambda": 0.01}
+
+real	0m41.884s
+user	0m40.564s
+sys	0m0.262s
+### exit 0 2026-12-01T08:00:19Z

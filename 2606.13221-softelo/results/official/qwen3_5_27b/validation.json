@@ -1,0 +1,36 @@
+{
+  "passed": true,
+  "operation": "fresh_annotation_fits",
+  "corpus": "lmarena100k",
+  "judge": "Qwen3.5-27B",
+  "protocol": "main",
+  "annotation_rows": 19078,
+  "heldout_rows": 110,
+  "checks": [
+    {
+      "column": "judge_bt_elo",
+      "rows": 110,
+      "max_abs_difference": 2.646629582159221e-10,
+      "passed": true
+    },
+    {
+      "column": "human_bt_elo",
+      "rows": 110,
+      "max_abs_difference": 2.2737367544323206e-13,
+      "passed": true
+    },
+    {
+      "column": "temperature",
+      "rows": 110,
+      "max_abs_difference": 3.4133806892100438e-12,
+      "passed": true
+    }
+  ],
+  "elapsed_seconds": 335.19259923899995,
+  "references": [
+    {
+      "path": "/root/.cache/huggingface/hub/datasets--kbora--SoftElo/snapshots/6223cb4116d76a1bae376c0730df4d968d7172be/results/main91/qwen3_5_27b/heldout_models_decisive.csv",
+      "sha256": "ccb91faffb9ed95b13484c36d355f9f1804bde63ed48cba96fd4b91101428afb"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "mean_mae_hard": 45.852362347179536,
+  "mean_mae_soft": 17.24631181371102,
+  "paper_mean_mae_hard": 45.9,
+  "paper_mean_mae_soft": 17.9,
+  "min_reduction_pct": 46.23781972891751,
+  "max_reduction_pct": 73.20485383160833,
+  "max_abs_delta_rho": 0.01096681096681107,
+  "lambda": 0.01
+}

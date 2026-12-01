@@ -1,0 +1,14 @@
+{
+  "data": "/root/.cache/huggingface/hub/datasets--kbora--SoftElo/snapshots/6223cb4116d76a1bae376c0730df4d968d7172be",
+  "out": "/tmp/claude-0/-home-user-batak-toba-mt-eval/0c2022e6-d7f1-51b9-9de9-305b7ac4485a/scratchpad/softelo-src/repo/outputs/main/lmarena100k/main/gpt_oss_20b",
+  "references": "/tmp/claude-0/-home-user-batak-toba-mt-eval/0c2022e6-d7f1-51b9-9de9-305b7ac4485a/scratchpad/softelo-src/repo/reproduction/references",
+  "corpus": "lmarena100k",
+  "judge": "GPT-OSS-20B",
+  "protocol": "main",
+  "annotation_sha256": "7c5ad1252d6c9094182c4bb019865850521556b7dc6a7e651a7ef008bd6b586c",
+  "manifest_sha256": "c38089b2bab75220bf67bd2c75b970dbb71771705034ec33de8667faf6b10e32",
+  "numerical_core_sha256": "165e7c9dc388054920dad2fe28aca8148b59aff40cc5b414bd70d19cb622d2ec",
+  "protocol_code_sha256": "cf6e073804e938f68b31731ff4664ea8b085714258b6d8c0133cf1df754ff527",
+  "regularization": 0.01,
+  "beta_fit": "per_target"
+}

@@ -1,0 +1,36 @@
+{
+  "passed": true,
+  "operation": "fresh_annotation_fits",
+  "corpus": "lmarena100k",
+  "judge": "GPT-OSS-120B",
+  "protocol": "main",
+  "annotation_rows": 24933,
+  "heldout_rows": 110,
+  "checks": [
+    {
+      "column": "judge_bt_elo",
+      "rows": 110,
+      "max_abs_difference": 1.439275365555659e-10,
+      "passed": true
+    },
+    {
+      "column": "human_bt_elo",
+      "rows": 110,
+      "max_abs_difference": 2.2737367544323206e-13,
+      "passed": true
+    },
+    {
+      "column": "temperature",
+      "rows": 110,
+      "max_abs_difference": 2.0431434322176756e-12,
+      "passed": true
+    }
+  ],
+  "elapsed_seconds": 407.8097128559998,
+  "references": [
+    {
+      "path": "/root/.cache/huggingface/hub/datasets--kbora--SoftElo/snapshots/6223cb4116d76a1bae376c0730df4d968d7172be/results/main91/gpt_oss_120b/heldout_models_decisive.csv",
+      "sha256": "7972a682436ec911dc7238711a2b1c9230c311b23f740f3acd172081c5ee839e"
+    }
+  ]
+}

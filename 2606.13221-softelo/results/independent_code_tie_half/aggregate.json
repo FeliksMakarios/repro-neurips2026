@@ -1,0 +1,11 @@
+{
+  "mean_mae_hard": 45.852362347179536,
+  "mean_mae_soft": 17.804287666303676,
+  "paper_mean_mae_hard": 45.9,
+  "paper_mean_mae_soft": 17.9,
+  "min_reduction_pct": 39.31838389207803,
+  "max_reduction_pct": 72.99694678054209,
+  "max_abs_delta_rho": 0.012481962481962539,
+  "lambda": 0.01,
+  "judge_tie_policy": "half"
+}

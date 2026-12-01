@@ -1,0 +1,27 @@
+### main suite (rerun after network fix) 2026-12-01T07:58:06Z
+### host: 4 CPU, 15 GB RAM, Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+Fetching 129 files:   0%|          | 0/129 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 129 files:  18%|█▊        | 23/129 [00:01<00:07, 14.85it/s]Fetching 129 files:  19%|█▉        | 25/129 [00:01<00:06, 14.96it/s]Fetching 129 files:  21%|██        | 27/129 [00:02<00:08, 11.53it/s]Fetching 129 files:  22%|██▏       | 29/129 [00:02<00:08, 12.36it/s]Fetching 129 files:  24%|██▍       | 31/129 [00:02<00:08, 11.20it/s]Fetching 129 files:  26%|██▌       | 33/129 [00:02<00:08, 11.62it/s]Fetching 129 files:  27%|██▋       | 35/129 [00:02<00:07, 11.87it/s]Fetching 129 files:  32%|███▏      | 41/129 [00:02<00:04, 18.78it/s]Fetching 129 files:  36%|███▌      | 46/129 [00:03<00:03, 23.25it/s]Fetching 129 files:  41%|████      | 53/129 [00:03<00:02, 32.24it/s]Fetching 129 files:  45%|████▍     | 58/129 [00:03<00:02, 34.43it/s]Fetching 129 files:  50%|████▉     | 64/129 [00:03<00:01, 39.86it/s]Fetching 129 files:  54%|█████▍    | 70/129 [00:03<00:01, 43.71it/s]Fetching 129 files:  60%|█████▉    | 77/129 [00:03<00:01, 46.27it/s]Fetching 129 files:  66%|██████▌   | 85/129 [00:03<00:00, 50.07it/s]Fetching 129 files:  71%|███████   | 91/129 [00:03<00:00, 50.99it/s]Fetching 129 files:  75%|███████▌  | 97/129 [00:04<00:00, 45.67it/s]Fetching 129 files:  80%|███████▉  | 103/129 [00:04<00:00, 47.25it/s]Fetching 129 files:  85%|████████▌ | 110/129 [00:04<00:00, 52.11it/s]Fetching 129 files:  90%|████████▉ | 116/129 [00:04<00:00, 52.30it/s]Fetching 129 files:  95%|█████████▌| 123/129 [00:04<00:00, 48.67it/s]Fetching 129 files: 100%|██████████| 129/129 [00:05<00:00, 24.70it/s]Fetching 129 files: 100%|██████████| 129/129 [00:05<00:00, 25.50it/s]
+{"event": "start", "corpus": "lmarena100k", "judge": "DeepSeek-V3.2", "protocol": "main"}
+{"event": "start", "corpus": "lmarena100k", "judge": "Qwen3.5-27B", "protocol": "main"}
+{"event": "start", "corpus": "lmarena100k", "judge": "GPT-OSS-120B", "protocol": "main"}
+{"event": "start", "corpus": "lmarena100k", "judge": "Gemma4-26B-A4B", "protocol": "main"}
+{"event": "finished", "passed": true, "operation": "fresh_annotation_fits", "corpus": "lmarena100k", "judge": "Qwen3.5-27B", "protocol": "main", "annotation_rows": 19078, "heldout_rows": 110, "elapsed_seconds": 335.19259923899995, "max_abs_difference": 2.646629582159221e-10}
+{"event": "start", "corpus": "lmarena100k", "judge": "Gemma4-E4B", "protocol": "main"}
+{"event": "finished", "passed": true, "operation": "fresh_annotation_fits", "corpus": "lmarena100k", "judge": "GPT-OSS-120B", "protocol": "main", "annotation_rows": 24933, "heldout_rows": 110, "elapsed_seconds": 407.8097128559998, "max_abs_difference": 1.439275365555659e-10}
+{"event": "start", "corpus": "lmarena100k", "judge": "Llama-3.3-70B", "protocol": "main"}
+{"event": "finished", "passed": true, "operation": "fresh_annotation_fits", "corpus": "lmarena100k", "judge": "Gemma4-26B-A4B", "protocol": "main", "annotation_rows": 25000, "heldout_rows": 110, "elapsed_seconds": 411.39352465900015, "max_abs_difference": 5.370566213969141e-10}
+{"event": "start", "corpus": "lmarena100k", "judge": "GPT-OSS-20B", "protocol": "main"}
+{"event": "finished", "passed": true, "operation": "fresh_annotation_fits", "corpus": "lmarena100k", "judge": "DeepSeek-V3.2", "protocol": "main", "annotation_rows": 24922, "heldout_rows": 110, "elapsed_seconds": 413.982314956, "max_abs_difference": 6.584741640836e-10}
+{"event": "start", "corpus": "lmarena100k", "judge": "Qwen3-32B", "protocol": "main"}
+{"event": "finished", "passed": true, "operation": "fresh_annotation_fits", "corpus": "lmarena100k", "judge": "Gemma4-E4B", "protocol": "main", "annotation_rows": 25000, "heldout_rows": 110, "elapsed_seconds": 376.82590134, "max_abs_difference": 6.732534529874101e-10}
+{"event": "finished", "passed": true, "operation": "fresh_annotation_fits", "corpus": "lmarena100k", "judge": "GPT-OSS-20B", "protocol": "main", "annotation_rows": 24536, "heldout_rows": 110, "elapsed_seconds": 354.8749235419998, "max_abs_difference": 1.3369572116062045e-10}
+{"event": "finished", "passed": true, "operation": "fresh_annotation_fits", "corpus": "lmarena100k", "judge": "Llama-3.3-70B", "protocol": "main", "annotation_rows": 25000, "heldout_rows": 110, "elapsed_seconds": 359.9920508370001, "max_abs_difference": 1.2505552149377763e-10}
+{"event": "finished", "passed": true, "operation": "fresh_annotation_fits", "corpus": "lmarena100k", "judge": "Qwen3-32B", "protocol": "main", "annotation_rows": 24802, "heldout_rows": 110, "elapsed_seconds": 360.22731012200006, "max_abs_difference": 2.9604052542708814e-10}
+{"passed": true, "expected_tasks": 8, "completed_tasks": 8, "errors": []}
+
+real	13m0.997s
+user	47m49.988s
+sys	0m5.015s
+### exit 0 2026-12-01T08:11:07Z
