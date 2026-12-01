@@ -26,7 +26,7 @@ Paper values (Table 2 and the pinned code README), mean |cos| of the leading sin
 
 ## Verdict: VERIFIED
 
-An independent re-implementation written from the paper's definition reproduces all 14 numbers to the third decimal on the exact checkpoint the claim card pins, using a different algorithm from the authors'. The authors' own script is still running on this machine at the time of writing; its first projections (Q, K) give the same values.
+An independent re-implementation written from the paper's definition reproduces all 14 numbers to the third decimal on the exact checkpoint the claim card pins, using a different algorithm from the authors'. The authors' own script, run on the same checkpoint, gives the same 14 values; the two agree to within 3.3e-16.
 
 | | Q | K | V | O | Gate | Up | Down |
 |---|---|---|---|---|---|---|---|
@@ -43,14 +43,14 @@ The pattern in the claim holds: Q, K, Gate and Up are continuous in input space;
 |---|---|---|
 | 0 | Checkpoint identity: SHA-256 of the four safetensors shards of `meta-llama/Llama-3.1-8B` at `d04e592bb4f6aa9cfee91e2e20afa771667e1d4b` vs. the Hub's LFS hashes | 4/4 match ([log](logs/00_checkpoint_sha256.log)) |
 | 1 | Independent re-implementation ([`independent_continuity.py`](independent_continuity.py)) | 14/14 values match to 3 decimals ([log](logs/02_independent.log)) |
-| 2 | Authors' `scripts/analyze_llm.py` at the pinned commit `24f8a18` | running (Q and K done, identical to the paper) |
+| 2 | Authors' `scripts/analyze_llm.py` at the pinned commit `24f8a18` | 14/14 values identical to the paper and to step 1 (max difference 3.3e-16); OV composite .268 / .797 as in their README ([log](logs/03_official_analyze_llm.log), [output](results/official/Llama-3.1-8B.json)) |
 
 ### Independent re-implementation
 
 Written from Sec. 3 (Eq. 1) and Sec. 5.2 of the paper; it does not import the authors' `continuity` package. For each projection and each of the 32 layers, it takes the weight as stored in the checkpoint (PyTorch `nn.Linear` layout, `[out, in]`), computes the leading singular pair in float64, and averages |cos| between adjacent layers.
 
 * **Different algorithm from the authors.** We use ARPACK Lanczos (`scipy.sparse.linalg.svds`) for every layer and cross-check against a full LAPACK SVD (`numpy.linalg.svd`) on the first, middle and last layer of each projection; the two agree to within 1.5e-15. The authors take the top eigenvector of the smaller Gram matrix (`torch.linalg.eigh`). Agreement of the two routes rules out a numerical artefact of either.
-* Runtime: 16 minutes on 4 vCPUs.
+* Runtime: 16 minutes on 4 vCPUs (the authors' script: 54 minutes on the same machine; their README says about 10 minutes with 16 threads).
 
 ### An observation about V (does not change the verdict)
 
