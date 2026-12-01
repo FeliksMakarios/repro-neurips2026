@@ -68,6 +68,10 @@ For V the top two singular values are nearly equal in most layers (median ratio 
 * The claim is about one frozen checkpoint, so there is no seed variation to reproduce. The paper's other results (toy MLP ablations of Table 1, the small trained transformer, other pretrained models) are outside this claim and were not run.
 * Environment: the authors' `requirements.txt` is unpinned. We used the exact versions in [`env/requirements.txt`](env/requirements.txt) (torch 2.7.1, numpy 2.2.6, scipy 1.15.3, safetensors 0.6.2) on Linux, 4 vCPUs, 15 GB RAM, no GPU.
 
+## Agent trace
+
+The full Claude Code session that produced this reproduction (and the three others from the same session) is published, redacted for personal data, at [makarios19/repro-neurips2026-agent-trace](https://huggingface.co/datasets/makarios19/repro-neurips2026-agent-trace). Agent: Claude Code; the participant ran the GPU jobs and the uploads and approved each step.
+
 ## Logs
 
 * [`logs/00_checkpoint_sha256.log`](logs/00_checkpoint_sha256.log): checkpoint identity.

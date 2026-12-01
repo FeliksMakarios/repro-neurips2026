@@ -77,6 +77,10 @@ Two run samples are reported ([log](logs/02b_independent.log), [results](results
 
 The sample rule is not stated in the claim; it changes no reported number at two decimals.
 
+## Agent trace
+
+The full Claude Code session that produced this reproduction (and the three others from the same session) is published, redacted for personal data, at [makarios19/repro-neurips2026-agent-trace](https://huggingface.co/datasets/makarios19/repro-neurips2026-agent-trace). Agent: Claude Code; the participant ran the GPU jobs and the uploads and approved each step.
+
 ## Logs
 
 Every attempt is logged, including the failed ones:

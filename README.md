@@ -11,4 +11,4 @@ Independent reproductions of claims from the [NeurIPS 2026 claim list](https://h
 
 Each folder holds the script that runs the experiment end to end, the exact environment, the paper's numbers next to ours, the full logs (failed runs included) and the verdict.
 
-The agent used is Claude Code. Agent traces will be published as a Hugging Face dataset.
+The agent used is Claude Code. The agent trace (the full session, redacted for personal data) is at [makarios19/repro-neurips2026-agent-trace](https://huggingface.co/datasets/makarios19/repro-neurips2026-agent-trace).

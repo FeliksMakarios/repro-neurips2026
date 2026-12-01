@@ -111,6 +111,10 @@ Files: [`results/independent_code_tie_half/`](results/independent_code_tie_half/
 * **The comparison with the authors' saved results is not fully independent.** Step 2 checks the code against the authors' own saved outputs. Steps 3 and 4 are the independent check.
 * **The conformal-interval results (Table 3) and LMArena 140K were not part of this claim** and were not run.
 
+## Agent trace
+
+The full Claude Code session that produced this reproduction (and the three others from the same session) is published, redacted for personal data, at [makarios19/repro-neurips2026-agent-trace](https://huggingface.co/datasets/makarios19/repro-neurips2026-agent-trace). Agent: Claude Code; the participant ran the GPU jobs and the uploads and approved each step.
+
 ## Logs
 
 Every run is logged, including the failed one:

@@ -144,6 +144,10 @@ python 2603.13285-brittlebench/analyze_results.py 2603.13285-brittlebench/result
 
 GPU: one NVIDIA L40S per job. Full run: 8 jobs (2 models × (1 clean + 3 typo seeds)). Smoke run: 2 jobs (Qwen3-4B clean + typo seed 0, 20 items per task).
 
+## Agent trace
+
+The full Claude Code session that produced this reproduction (and the three others from the same session) is published, redacted for personal data, at [makarios19/repro-neurips2026-agent-trace](https://huggingface.co/datasets/makarios19/repro-neurips2026-agent-trace). Agent: Claude Code; the participant ran the GPU jobs and the uploads and approved each step.
+
 ## Logs and per-sample outputs
 
 Every Modal run is kept, including the failed smoke runs, under [`results/`](results/):
