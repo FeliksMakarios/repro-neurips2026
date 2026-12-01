@@ -47,7 +47,8 @@ TYPO_STACK = "rewrite_text_prompt_with_typos"
 
 image = (
     modal.Image.debian_slim(python_version="3.12")
-    .apt_install("git")
+    # libmagic1: AugLy (typo perturbation) imports python-magic, which needs the C library.
+    .apt_install("git", "libmagic1")
     .pip_install_from_requirements(str(HERE / "requirements.lock"))
     .run_commands(
         "git clone https://github.com/facebookresearch/Brittlebench /opt/brittlebench",
@@ -154,8 +155,16 @@ def main(smoke: bool = False, models: str = "qwen3_4b,qwen3_8b", typo_seeds: str
             p = d / rel
             p.parent.mkdir(parents=True, exist_ok=True)
             p.write_bytes(blob)
+        n_results = sum(1 for _ in d.rglob("results_*.json")) if d.exists() else 0
+        res["n_result_files"] = n_results
         summary.append(res)
         print(json.dumps(res))
+        log = d / "stdout.log"
+        if (res["returncode"] != 0 or n_results == 0) and log.exists():
+            tail = log.read_text(errors="replace").splitlines()[-40:]
+            print(f"---- last lines of {log.relative_to(HERE)} ----")
+            print("\n".join(tail))
+            print("---- end ----")
     (out_root / "jobs.json").write_text(json.dumps({"jobs": summary, "wall_seconds": round(time.time() - t0, 1),
                                                     "gpu_type": GPU, "tasks": TASKS, "models": MODELS,
                                                     "brittlebench_commit": BRITTLEBENCH_COMMIT}, indent=2))
