@@ -1,0 +1,8 @@
+# Exact versions used for both the independent script and the authors' analyze_llm.py
+# (the authors' requirements.txt is unpinned: torch>=2.1, numpy, matplotlib, safetensors, huggingface_hub).
+torch==2.7.1
+numpy==2.2.6
+scipy==1.15.3
+safetensors==0.6.2
+huggingface_hub==0.36.2
+matplotlib==3.10.7
