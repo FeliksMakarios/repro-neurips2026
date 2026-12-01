@@ -1,0 +1,39 @@
+### 2026-12-01T11:35:08Z snapshot_download hit HTTP 429 (see 01_*.log); fetching the same commit with git instead
+
+real	0m7.048s
+user	0m3.157s
+sys	0m2.406s
+### dataset commit 7f794354f62af86078f73f7332f64283fce3f0d3 Thu Nov 5 20:21:57 2026 +0000
+### files: 19116, lfs pointers left: 0
+/bin/bash: line 1: rsync: command not found
+### reproduce.sh --hf --no-fetch 2026-12-01T11:35:17Z
+==> fetching DriftBench HF dataset
+  WARN: missing in cache: transcripts
+  WARN: missing in cache: scores
+  WARN: missing in cache: openweight/transcripts
+  WARN: missing in cache: openweight/scores
+  WARN: missing in cache: openweight/aggregated/scores.parquet
+  WARN: missing in cache: monitored/transcripts
+  WARN: missing in cache: monitored/scores
+  WARN: missing in cache: monitored/aggregated/scores.parquet
+  WARN: missing in cache: followup_a/transcripts
+  WARN: missing in cache: followup_a/scores
+  WARN: missing in cache: followup_a/aggregated/all_scores.parquet
+  WARN: missing in cache: followup_b/transcripts
+  WARN: missing in cache: followup_b/scores
+  WARN: missing in cache: followup_b/aggregated/all_scores.parquet
+  WARN: missing in cache: run_summary.json
+  WARN: missing in cache: openweight/run_summary.json
+  WARN: missing in cache: monitored/run_summary.json
+  WARN: missing in cache: followup_a/run_summary.json
+  WARN: missing in cache: followup_b/run_summary.json
+  WARN: missing in cache: scores_skeptical
+  WARN: missing in cache: openweight_judges
+  WARN: missing in cache: human_validation
+
+linked 5 new symlinks; 0 already-real (skipped); 22 missing in cache
+
+real	0m0.193s
+user	0m0.039s
+sys	0m0.014s
+### exit 1 2026-12-01T11:35:17Z
