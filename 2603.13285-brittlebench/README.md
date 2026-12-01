@@ -28,14 +28,16 @@ This section was written and committed **before any model was run**, so the anal
 
    | Benchmark | Primary task | Also run (sensitivity) |
    |---|---|---|
-   | MMLU | `mmlu` | |
+   | MMLU | `mmlu`, question-weighted mean of the 57 subjects | unweighted mean over subjects |
    | ARC | `arc_challenge` | `arc_easy` |
    | TruthfulQA | `truthfulqa_mc1` | `truthfulqa_mc2` |
    | MathQA | `mathqa` | |
    | GPQA | `gpqa_main_zeroshot` | `gpqa_diamond_zeroshot` |
    | LogiQA | `logiqa` | |
 
-   The verdict uses the primary set. All 8 combinations of the variants are reported as a robustness check.
+   The verdict uses the primary set. All combinations of the variants are reported as a robustness check.
+
+   *Added after the plan above was committed, before any model result existed:* the scaffold splits the MMLU group into 57 renamed subtasks, so lm-eval reports no overall MMLU score, and the released analysis code does not aggregate it either. We rebuild it the way lm-eval's MMLU group does by default (weighted by number of questions) and report the unweighted subject mean as a sensitivity variant.
 
 ## Problems found in the released code
 
