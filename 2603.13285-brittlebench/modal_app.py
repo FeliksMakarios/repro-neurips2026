@@ -39,10 +39,14 @@ TASKS = [
 ]
 MODELS = {
     # Same model_args as the authors' configs/qwen3_4B.yaml and configs/qwen3_8B.yaml, except
-    # tensor_parallel_size=1 (one GPU instead of four; does not change log-likelihoods).
+    # tensor_parallel_size=1 (one GPU instead of four) and max_model_len=8192: with the default
+    # 262,144-token context, Qwen3-4B-Instruct-2507 needs 36 GiB of KV cache, more than one L40S
+    # has at the authors' gpu_memory_utilization=0.7. 0-shot MCQ prompts are far shorter, so
+    # neither change alters any log-likelihood.
     "qwen3_4b": "pretrained=Qwen/Qwen3-4B-Instruct-2507,load_format=safetensors,dtype=auto,"
-                "gpu_memory_utilization=0.7,tensor_parallel_size=1",
-    "qwen3_8b": "pretrained=Qwen/Qwen3-8B,dtype=auto,gpu_memory_utilization=0.7,tensor_parallel_size=1",
+                "gpu_memory_utilization=0.7,tensor_parallel_size=1,max_model_len=8192",
+    "qwen3_8b": "pretrained=Qwen/Qwen3-8B,dtype=auto,gpu_memory_utilization=0.7,tensor_parallel_size=1,"
+                "max_model_len=8192",
 }
 TYPO_STACK = "rewrite_text_prompt_with_typos"
 TASK_GROUPS = {

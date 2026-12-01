@@ -23,7 +23,7 @@ This section was written and committed **before any model was run**, so the anal
 
 1. **Scoring.** Appendix C of the paper says MCQ answers were *generated*: a system prompt asks for free-form reasoning and an answer inside `<answer>…</answer>`, up to 32,768 tokens, and a custom harness filter extracts the letter. None of this (system prompt wiring, generative task configs, filter) is in the released repository. The released code runs the default lm-eval tasks, which score each option by **log-likelihood**. We run the released code, so our numbers are log-likelihood accuracies. Absolute accuracies will therefore differ from the paper's; the claim is about the *drop* caused by typos, which is what we test.
 2. **Model name.** The paper says "Qwen3-4B"; the authors' config uses `Qwen3-4B-Instruct-2507`. We follow the config.
-3. **Tensor parallelism.** The authors' configs use `tensor_parallel_size=4`. We use 1 GPU; this does not change log-likelihoods beyond floating-point noise.
+3. **Tensor parallelism and context length.** The authors' configs use `tensor_parallel_size=4`. We use 1 GPU, which does not change log-likelihoods beyond floating-point noise. On one GPU, vLLM cannot reserve KV cache for Qwen3-4B-Instruct-2507's default 262,144-token context (36 GiB needed, 22 GiB available on an L40S at the authors' `gpu_memory_utilization=0.7`; this is what failed the third smoke run). We set `max_model_len=8192` for both models. 0-shot MCQ prompts are far shorter (the longest prompt in our CPU test was about 2,300 characters), so nothing is truncated.
 4. **Benchmark variants.** The paper names six benchmarks but not the lm-eval subtasks. Fixed in advance:
 
    | Benchmark | Primary task | Also run (sensitivity) |
@@ -49,7 +49,8 @@ Found while getting the pipeline to run (each was confirmed on CPU in this sandb
 4. **Failures are silent.** `run_eval` catches every exception and returns normally, so a failed run still exits with code 0. Our runner therefore checks that result files were written.
 5. **One unavailable dataset fails every task in the run**, because lm-eval loads all tasks before evaluating. MathQA's loader downloads a zip from `math-qa.github.io`, outside the Hub. Our runner runs three task groups in separate processes (core six tasks, GPQA, MathQA).
 6. **The typo rewrite is applied to every document of a task**, even when `--limit` is set, at about 50 ms per question (AugLy builds a new augmenter per word). A full typo run spends roughly 20 CPU-minutes on this before the GPU is used.
-7. **Modal image:** AugLy imports `python-magic`, which needs the system library `libmagic1` (absent from `debian-slim`).
+7. **Single-GPU memory:** see point 3 under "What the released code does".
+8. **Modal image:** AugLy imports `python-magic`, which needs the system library `libmagic1` (absent from `debian-slim`).
 
 ## Protocol
 
