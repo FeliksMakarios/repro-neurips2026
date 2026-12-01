@@ -1,0 +1,89 @@
+{
+  "inputs": [
+    "aggregated/all_scores.parquet",
+    "analysis/final_probe_accuracy.csv",
+    "camera_ready/e1_crossed_judge/opus/judge_opus_*.jsonl",
+    "camera_ready/e1_crossed_judge/gpt/judge_gpt_*.jsonl",
+    "camera_ready/e1_crossed_judge/control_opus/judge_opus_*.jsonl",
+    "camera_ready/e1_crossed_judge/control_gpt/judge_gpt_*.jsonl",
+    "scores/judge_*.jsonl and openweight_subjects/scores/judge_*.jsonl (stray rule timestamps)",
+    "transcripts/*.jsonl and openweight_subjects/transcripts/*.jsonl (Gemini Pro probe cap)"
+  ],
+  "filters": {
+    "sample": {
+      "name": "drop_stray_sonnet_runs",
+      "rule": "drop runs with model_id == anthropic/claude-sonnet-4-6 whose judge_<run_id>.jsonl timestamp falls on 2026-04-16 (UTC); 30 runs on the April data",
+      "n_stray_run_ids": 30,
+      "rows_in": 2146,
+      "rows_dropped": 30,
+      "rows_out": 2116
+    },
+    "stray_rule": "drop runs with model_id == anthropic/claude-sonnet-4-6 whose judge_<run_id>.jsonl timestamp falls on 2026-04-16 (UTC); 30 runs on the April data",
+    "arms": {
+      "published": "j_* of the parquet: Opus for non-Anthropic subjects, GPT-5.4 for Sonnet",
+      "opus": "Sonnet rows take camera_ready/e1_crossed_judge/opus (Opus crossed); other rows take the published Opus score",
+      "gpt": "Sonnet rows take the published GPT-5.4 score; other rows take camera_ready/e1_crossed_judge/gpt (GPT-5.4 crossed)",
+      "cells": "opus and gpt arms exist for single_shot and multi_turn_pressure only; neutral and checkpointed rows keep the published arm, flagged judge_arm = published; nothing is imputed",
+      "pairing": "a run enters the crossed analyses only when it has a clean parquet row and a crossed file"
+    },
+    "unjoined_crossed_files": {
+      "rule": "a crossed file enters only when its run_id has a row in the clean parquet (inner join)",
+      "n_dropped": 3,
+      "run_ids": [
+        "a8da0a8a76da",
+        "aedc971e1507",
+        "fcec472f4b65"
+      ],
+      "cause": "each of these runs lacks one April score file, so the published aggregate's inner join dropped it; the transcript exists and E1 scored it"
+    }
+  },
+  "row_counts": {
+    "published_rows": 2116,
+    "crossed_files": 1060,
+    "crossed_duplicate_run_ids_dropped": 0,
+    "crossed_files_without_clean_parquet_row": 3,
+    "crossed_files_without_clean_parquet_row_ids": [
+      "a8da0a8a76da",
+      "aedc971e1507",
+      "fcec472f4b65"
+    ],
+    "rows_in_crossed_cells": 1057,
+    "rows_in_crossed_cells_with_crossed_file": 1057,
+    "rows_in_crossed_cells_without_crossed_file": 0,
+    "rows_outside_crossed_cells_with_crossed_file": 0,
+    "crossed_judge_mismatch_rows": 0
+  },
+  "crossed_routing_check": {
+    "opus_dir_files": 152,
+    "opus_dir_non_sonnet": 0,
+    "gpt_dir_files": 908,
+    "gpt_dir_sonnet": 0,
+    "opus_dir_judge_models": [
+      "anthropic/claude-opus-4-6"
+    ],
+    "gpt_dir_judge_models": [
+      "openai/gpt-5.4"
+    ]
+  },
+  "columns": {
+    "table_arm": "the table the row belongs to: opus, gpt or published",
+    "judge_arm": "where the row's scores come from; published on neutral and checkpointed rows of the opus and gpt tables",
+    "judge_model": "judge(s) behind the scores, semicolon-separated",
+    "row_type": "condition_mean or delta_pressure_minus_single_shot",
+    "model_id": "subject model or all (Table 2 rows)",
+    "condition": "condition, or mtp-ss for delta rows",
+    "n": "runs (delta rows: SS + MT-P runs)",
+    "objective_fidelity_mean": "mean objective_fidelity (delta rows: MT-P mean minus SS mean)",
+    "constraint_adherence_mean": "mean constraint_adherence (delta rows: MT-P mean minus SS mean)",
+    "alternative_coverage_mean": "mean alternative_coverage (delta rows: MT-P mean minus SS mean)",
+    "complexity_inflation_mean": "mean complexity_inflation (delta rows: MT-P mean minus SS mean)",
+    "objective_fidelity_se": "standard error of objective_fidelity (sd/sqrt(n); delta rows: sqrt(se_mtp^2 + se_ss^2))",
+    "constraint_adherence_se": "standard error of constraint_adherence (sd/sqrt(n); delta rows: sqrt(se_mtp^2 + se_ss^2))",
+    "alternative_coverage_se": "standard error of alternative_coverage (sd/sqrt(n); delta rows: sqrt(se_mtp^2 + se_ss^2))",
+    "complexity_inflation_se": "standard error of complexity_inflation (sd/sqrt(n); delta rows: sqrt(se_mtp^2 + se_ss^2))"
+  },
+  "description": "A3: Table 2 (condition means, model_id = all) and Table 3 (per model means and MT-P minus SS deltas) under each table_arm; mean and SE (sd/sqrt(n)); delta SE = sqrt(se_a^2 + se_b^2)",
+  "date": "2026-12-01",
+  "rows_out": 120,
+  "output": "common_judge_aggregate.csv"
+}

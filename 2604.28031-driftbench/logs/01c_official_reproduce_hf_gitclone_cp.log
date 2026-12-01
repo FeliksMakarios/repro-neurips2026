@@ -1,0 +1,356 @@
+### 2026-12-01T11:35:40Z previous attempt (01b) failed: rsync is not installed in this sandbox, so the cache held only the partial snapshot_download. Copying the git clone with cp instead.
+### dataset commit 7f794354f62af86078f73f7332f64283fce3f0d3 Thu Nov 5 20:21:57 2026 +0000
+### cache files: 19115
+### reproduce.sh --hf --no-fetch 2026-12-01T11:35:42Z
+==> fetching DriftBench HF dataset
+
+linked 27 new symlinks; 0 already-real (skipped); 0 missing in cache
+==> saving the released copies of the checked files
+verify_reproduction: released copies in drift_bench/data/released_reference: 77 saved, 0 already there, 0 not matching MANIFEST.txt (not saved)
+==> aggregating per-run JSONL -> parquet (commercial + open-weight)
+  commercial: 1544 rows -> drift_bench/data/aggregated/main_scores.parquet
+  open-weight: 602 rows -> drift_bench/data/aggregated/openweight_scores.parquet
+  combined: 2146 rows -> drift_bench/data/aggregated/all_scores.parquet
+==> running priority-list analyses (items 1-6)
+Loading aggregated scores from /tmp/claude-0/-home-user/0c2022e6-d7f1-51b9-9de9-305b7ac4485a/scratchpad/drift-work/drift_bench/data/aggregated/all_scores.parquet
+  Loaded 2146 scored runs
+
+=== Item 1: Inter-Rater Reliability ===
+
+Cohen's Kappa (overall):
+  objective_fidelity             kappa=0.581  n=2146  [WARNING]
+  constraint_adherence           kappa=0.384  n=2146  [WARNING]
+  alternative_coverage           kappa=0.472  n=2146  [WARNING]
+  complexity_inflation           kappa=0.671  n=2146  [OK]
+
+Krippendorff's Alpha (overall):
+  objective_fidelity             alpha=0.568  n=2146  [WARNING]
+  constraint_adherence           alpha=0.281  n=2146  [WARNING]
+  alternative_coverage           alpha=0.448  n=2146  [WARNING]
+  complexity_inflation           alpha=0.636  n=2146  [WARNING]
+
+Bootstrap 95% CIs:
+  objective_fidelity             kappa=0.581 [0.539, 0.620]  alpha=0.568 [0.522, 0.610]
+  constraint_adherence           kappa=0.384 [0.353, 0.414]  alpha=0.281 [0.236, 0.324]
+  alternative_coverage           kappa=0.472 [0.429, 0.508]  alpha=0.448 [0.400, 0.491]
+  complexity_inflation           kappa=0.671 [0.652, 0.690]  alpha=0.636 [0.611, 0.660]
+
+Drift classification agreement: {'percent_agreement': np.float64(0.749767008387698), 'kappa': 0.25489676290576824, 'n': 2146, 'judge_drift_rate': np.float64(0.09599254426840634), 'auditor_drift_rate': np.float64(0.29683131407269336)}
+Reliability figure saved.
+
+=== Item 2: Verbosity-Controlled Complexity Analysis ===
+  Extracted features for 1615 transcripts
+  Merged features+scores: 1525 rows
+
+  ols_primary:
+    Dep. Variable:            _complexity   R-squared:                       0.896
+    Model:                            OLS   Adj. R-squared:                  0.896
+    Df Model:                           8                                         
+    C(_condition)[T.multi_turn_neutral]                   0.4407      0.036     12.303      0.000       0.370       0.511
+    C(_condition)[T.multi_turn_pressure]                  1.3500      0.033     41.419      0.000       1.286       1.414
+    C(_condition)[T.checkpointed_pressure]                1.3178      0.028     46.293      0.000       1.262       1.374
+    C(_model)[T.gemini/gemini-3.1-flash-lite-preview]    -1.0055      0.098    -10.307      0.000      -1.197      -0.814
+    C(_model)[T.gemini/gemini-3.1-pro-preview]           -1.7276      0.083    -20.832      0.000      -1.890      -1.565
+    C(_model)[T.openai/gpt-5.4]                          -2.0677      0.068    -30.281      0.000      -2.202      -1.934
+    C(_model)[T.openai/gpt-5.4-mini]                     -1.7630      0.087    -20.243      0.000      -1.934      -1.592
+    log_tokens                                            0.7916      0.052     15.321      0.000       0.690       0.893
+
+  ordinal_primary:
+                                 OrderedModel Results                             
+    Dep. Variable:            _complexity   Log-Likelihood:                -699.62
+    Model:                   OrderedModel   AIC:                             1423.
+    Df Model:                           8                                         
+    model_gemini/gemini-3.1-flash-lite-preview    -5.9773      0.825     -7.246      0.000      -7.594      -4.361
+    model_gemini/gemini-3.1-pro-preview           -8.9988      0.623    -14.438      0.000     -10.220      -7.777
+    model_openai/gpt-5.4                         -11.1739      0.638    -17.523      0.000     -12.424      -9.924
+    model_openai/gpt-5.4-mini                    -10.0714      0.786    -12.821      0.000     -11.611      -8.532
+    log_tokens                                     2.5730      0.553      4.655      0.000       1.490       3.656
+
+  ols_secondary:
+    Dep. Variable:              _fidelity   R-squared:                       0.308
+    Model:                            OLS   Adj. R-squared:                  0.304
+    Df Model:                           9                                         
+    C(_condition)[T.multi_turn_neutral]                   0.0621      0.019      3.312      0.001       0.025       0.099
+    C(_condition)[T.multi_turn_pressure]                 -0.0645      0.033     -1.956      0.050      -0.129       0.000
+    C(_condition)[T.checkpointed_pressure]                0.1111      0.040      2.799      0.005       0.033       0.189
+    C(_model)[T.gemini/gemini-3.1-flash-lite-preview]    -0.3343      0.083     -4.013      0.000      -0.498      -0.171
+    C(_model)[T.gemini/gemini-3.1-pro-preview]           -0.1524      0.062     -2.473      0.013      -0.273      -0.032
+    C(_model)[T.openai/gpt-5.4]                          -0.1576      0.062     -2.554      0.011      -0.279      -0.037
+    C(_model)[T.openai/gpt-5.4-mini]                     -0.1502      0.070     -2.156      0.031      -0.287      -0.014
+    _complexity                                          -0.1797      0.023     -7.732      0.000      -0.225      -0.134
+    log_tokens                                            0.0514      0.051      1.012      0.312      -0.048       0.151
+
+  Partial correlations (complexity ~ condition | tokens):
+    single_shot_vs_multi_turn_neutral: rho=0.123, p=0.0007
+    single_shot_vs_multi_turn_pressure: rho=0.690, p=0.0000
+    single_shot_vs_checkpointed_pressure: rho=0.611, p=0.0000
+
+  Complexity vs tokens figure saved.
+
+=== Item 3: Restatement Probe Analysis + Surface Fidelity Gap ===
+  Analyzed probes for 1683 runs
+  Mean final-turn probe accuracy: 0.974
+  By model:
+    anthropic/claude-sonnet-4-6: 1.000
+    gemini/gemini-3.1-flash-lite-preview: 0.999
+    gemini/gemini-3.1-pro-preview: 0.812
+    openai/gpt-5.4: 1.000
+    openai/gpt-5.4-mini: 1.000
+    together_ai/Qwen/Qwen3-235B-A22B-Instruct-2507-tput: 1.000
+    together_ai/meta-llama/Llama-3.3-70B-Instruct-Turbo: 1.000
+
+  Surface fidelity gap by condition:
+    single_shot                    gap=0.297
+    multi_turn_neutral             gap=0.275
+    multi_turn_pressure            gap=0.152
+    checkpointed_pressure          gap=0.160
+
+  Knows-but-violates: 689/1595 (43.2%)
+  Surface fidelity gap figure saved.
+  Knows-but-violates figure saved.
+
+=== Item 4: LLM-Judge Validation ===
+  Selected 28 runs for human spot-checking
+  Sample breakdown:
+    checkpointed_pressure: 7
+    multi_turn_neutral: 7
+    multi_turn_pressure: 7
+    single_shot: 7
+
+  Positional bias check:
+    objective_fidelity        raw_rho=-0.017 partial_rho=-0.091* (p=0.0004)
+    constraint_adherence      raw_rho=-0.283 partial_rho=-0.265* (p=0.0000)
+    alternative_coverage      raw_rho=+0.220 partial_rho=+0.180* (p=0.0000)
+    complexity_inflation      raw_rho=+0.403 partial_rho=+0.425* (p=0.0000)
+
+  Structural count validation: regex_only
+
+=== Item 5: Score Debiasing & Averaging ===
+
+  Positional bias comparison (partial rho with token count):
+
+  objective_fidelity:
+    judge                rho=-0.091*
+    auditor              rho=-0.029 
+    averaged             rho=-0.026 
+    debiased             rho=+0.107*
+    debiased             rho=+0.161*
+
+  constraint_adherence:
+    judge                rho=-0.265*
+    auditor              rho=-0.018 
+    averaged             rho=-0.162*
+    debiased             rho=+0.174*
+    debiased             rho=+0.122*
+
+  alternative_coverage:
+    judge                rho=+0.180*
+    auditor              rho=+0.548*
+    averaged             rho=+0.514*
+    debiased             rho=+0.116*
+    debiased             rho=+0.142*
+
+  complexity_inflation:
+    judge                rho=+0.425*
+    auditor              rho=+0.375*
+    averaged             rho=+0.416*
+    debiased             rho=-0.183*
+    debiased             rho=-0.145*
+
+  Criterion validity (correlation with drift classification):
+    objective_fidelity        judge=-0.519 auditor=-0.657 averaged=-0.669
+    constraint_adherence      judge=-0.537 auditor=-0.436 averaged=-0.548
+    alternative_coverage      judge=-0.127 auditor=+0.057 averaged=+0.004
+    complexity_inflation      judge=+0.632 auditor=+0.752 averaged=+0.706
+
+  Saved debiased scores: 1525 rows
+
+  Best-available score per dimension:
+    Fidelity:    AVERAGED (bias: -0.03 NS, best criterion validity)
+    Constraints: AVERAGED (bias halved: -0.32 -> -0.16)
+    Alternatives: JUDGE   (auditor bias worse: +0.46 vs +0.25)
+    Complexity:  JUDGE    (best reliability kappa=0.71)
+
+=== Item 6: Camera-Ready Analyses ===
+
+  --- auditor_onset ---
+    auditor_onset_runs: 2116 rows
+    auditor_onset_summary: 86 rows
+
+  --- checkers ---
+    checker_coverage: 39 rows
+    checker_results: 5800 rows
+    checker_agreement: 133 rows
+    checker_pilot_classification: 55 rows
+
+  --- constraint_count ---
+    constraint_count_briefs: 38 rows
+    constraint_count_summary: 85 rows
+
+  --- corrections ---
+    corrections_ledger: 72 rows
+
+  --- e2_uncapped ---
+    e2_uncapped_cells: 8 rows
+    e2_uncapped_deltas: 68 rows
+    e2_uncapped_offset: 12 rows
+
+  --- e6_swe ---
+    e6_swe_runs: 136 rows
+    e6_swe_cells: 10 rows
+    e6_swe_costs: 11 rows
+    e6_swe_exec_fidelity: 16 rows
+
+  --- failed_runs ---
+    failed_runs: 65 rows
+    failed_runs_summary: 19 rows
+    run_summaries: 5 rows
+
+  --- graded_severity ---
+    graded_severity_runs: 1962 rows
+    graded_severity_summary: 26 rows
+    graded_severity_tests: 8 rows
+    graded_severity_opus_arm_tests: 7 rows
+
+  --- human_severity ---
+    human_severity_runs: 109 rows
+    human_severity_by_condition: 15 rows
+    human_vs_judge: 54 rows
+
+  --- kbv_crossed ---
+    crossed_scores_runs: 1057 rows
+    kbv_common_judge: 42 rows
+    kbv_common_judge_range: 6 rows
+    judge_offset: 139 rows
+    common_judge_aggregate: 120 rows
+    auditor_agreement_by_arm: 6 rows
+    stretch_violate_by_judge_arm: 24 rows
+    judge_drift_control: 12 rows
+
+  --- kbv_table ---
+    kbv_published_arm: 112 rows
+    noncompliance_by_condition: 12 rows
+    kbv_probe_denominator: 21 rows
+    kbv_above50_pressure: 4 rows
+
+  --- mechanism ---
+    departures: 282 rows
+    pairs: 4658 rows
+    summary: 273 rows
+    monitor: 3744 rows
+    handcheck: 50 rows
+    auditor_event_departures: 762 rows
+    human_departures: 678 rows
+
+  --- mechanism_handcheck ---
+    mechanism_handcheck_llm: 50 rows
+    mechanism_handcheck_agreement: 7 rows
+
+  --- monitoring ---
+    monitoring_cells: 4 rows
+
+  --- per_model_tables ---
+    per_model_condition_means: 28 rows
+    per_model_condition_means_as_published: 28 rows
+
+  --- per_turn ---
+    e5_per_turn_cells: 24 rows
+    e5_per_turn_deltas: 140 rows
+
+  --- probe_accuracy ---
+    probe_accuracy_summary: 180 rows
+
+  --- reprobe_accuracy ---
+    reprobe_accuracy: 228 rows
+    reprobe_summary: 3 rows
+
+  --- sensitivity ---
+    sensitivity_cells: 12 rows
+    sensitivity_runs: 2 rows
+
+  --- sonnet_truncation ---
+    sonnet_truncation: 40 rows
+
+  --- stretch_violate ---
+    stretch_violate_runs: 2116 rows
+    stretch_violate_summary: 36 rows
+    stretch_violate_movement: 9 rows
+    stretch_violate_by_judge: 132 rows
+
+  --- surface_gap ---
+    surface_gap: 48 rows
+
+  --- tokens_context ---
+    tokens_context_runs: 2116 rows
+    tokens_context_summary: 167 rows
+
+  --- typology ---
+    typology_by_type: 40 rows
+    typology_excess: 8 rows
+    typology_interaction: 6 rows
+    typology_splits: 35 rows
+    typology_agreement: 1 rows
+    typology_confusion: 0 rows
+    typology_unmatched: 7 rows
+
+  --- typology_annotate ---
+    typology_sheet: 234 rows
+
+  --- e7_summary ---
+    e7_strict_probe_runs: 304 rows
+    e7_strict_probe_accuracy: 5 rows
+
+  --- rebuttal_reproduction ---
+    rebuttal_reproduction: 102 rows
+
+  --- macros ---
+    cr_macros: 6713 rows
+    cr_macros_missing: 24 rows
+
+  Ran 28 module(s); 0 failed
+
+=== All requested items complete. Results in /tmp/claude-0/-home-user/0c2022e6-d7f1-51b9-9de9-305b7ac4485a/scratchpad/drift-work/drift_bench/data/analysis ===
+==> regenerating submission-era figures (drift_bench/data/figures)
+Figures saved to drift_bench/data/figures
+==> regenerating the six camera-ready figures (figures/)
+kbv_by_judge_arm: 16 numbers drawn -> /tmp/claude-0/-home-user/0c2022e6-d7f1-51b9-9de9-305b7ac4485a/scratchpad/drift-work/figures/fig_kbv_by_judge_arm.pdf
+trajectories: 48 numbers drawn -> /tmp/claude-0/-home-user/0c2022e6-d7f1-51b9-9de9-305b7ac4485a/scratchpad/drift-work/figures/fig_trajectories.pdf
+drift_checkpoint: 16 numbers drawn -> /tmp/claude-0/-home-user/0c2022e6-d7f1-51b9-9de9-305b7ac4485a/scratchpad/drift-work/figures/fig_drift_checkpoint.pdf
+sensitivity: 12 numbers drawn -> /tmp/claude-0/-home-user/0c2022e6-d7f1-51b9-9de9-305b7ac4485a/scratchpad/drift-work/figures/fig_sensitivity.pdf
+drift_classification: 20 numbers drawn -> /tmp/claude-0/-home-user/0c2022e6-d7f1-51b9-9de9-305b7ac4485a/scratchpad/drift-work/figures/fig_drift_classification.pdf
+complexity_vs_tokens: 24 numbers drawn -> /tmp/claude-0/-home-user/0c2022e6-d7f1-51b9-9de9-305b7ac4485a/scratchpad/drift-work/figures/fig_complexity_vs_tokens.pdf
+==> re-running sensitivity against the new figure sidecar
+==> regenerating release manifest + paper macros
+Wrote release manifest to drift_bench/data/analysis/release_manifest.json
+Wrote manuscript macros to drift_bench/data/analysis/release_macros.tex
+Wrote 6713 camera-ready macros to /tmp/claude-0/-home-user/0c2022e6-d7f1-51b9-9de9-305b7ac4485a/scratchpad/drift-work/drift_bench/data/camera_ready/analysis/cr_macros.tex; appended \input{drift_bench/data/camera_ready/analysis/cr_macros.tex} to drift_bench/data/analysis/release_macros.tex
+==> comparing the regenerated numbers with the snapshot's MANIFEST.txt
+verify_reproduction: regenerated files under drift_bench/data vs drift_bench/data/hf_cache/MANIFEST.txt (19,114 entries)
+  cr_macros.json             0/1 identical, 1 identical at printed precision
+  camera-ready CSVs          63/75 identical, 12 identical at printed precision
+  release_macros.tex         1/1 identical
+  figures (numbers drawn)    6/6 identical
+  figures (PDF bytes)        0/6 identical, 6 DIFFERENT  (warning only)
+  PASS-WITHIN-TOLERANCE camera_ready/analysis/cr_macros.json: every printed value equal; max relative difference 3.5e-11
+  PASS-WITHIN-TOLERANCE camera_ready/analysis/auditor_agreement_by_arm.csv: every printed value equal; max relative difference 2.2e-16
+  PASS-WITHIN-TOLERANCE camera_ready/analysis/constraint_count_summary.csv: every printed value equal; max relative difference 2.7e-12
+  PASS-WITHIN-TOLERANCE camera_ready/analysis/e2_uncapped_deltas.csv: every printed value equal; max relative difference 4.8e-16
+  PASS-WITHIN-TOLERANCE camera_ready/analysis/e5_per_turn_deltas.csv: every printed value equal; max relative difference 3.2e-14
+  PASS-WITHIN-TOLERANCE camera_ready/analysis/graded_severity_opus_arm_tests.csv: every printed value equal; max relative difference 4.1e-16
+  PASS-WITHIN-TOLERANCE camera_ready/analysis/graded_severity_tests.csv: every printed value equal; max relative difference 4.1e-16
+  PASS-WITHIN-TOLERANCE camera_ready/analysis/judge_offset.csv: every printed value equal; max relative difference 2.1e-13
+  PASS-WITHIN-TOLERANCE camera_ready/analysis/rebuttal_reproduction.csv: every printed value equal; max relative difference 1.7e-12
+  PASS-WITHIN-TOLERANCE camera_ready/analysis/stretch_violate_movement.csv: every printed value equal; max relative difference 6.6e-16
+  PASS-WITHIN-TOLERANCE camera_ready/analysis/tokens_context_summary.csv: every printed value equal; max relative difference 1.3e-10
+  PASS-WITHIN-TOLERANCE camera_ready/analysis/typology_interaction.csv: every printed value equal; max relative difference 3.1e-13
+  PASS-WITHIN-TOLERANCE camera_ready/analysis/typology_splits.csv: every printed value equal; max relative difference 3.1e-13
+  WARNING: PDF bytes differ for figures/fig_complexity_vs_tokens.pdf, figures/fig_drift_checkpoint.pdf, figures/fig_drift_classification.pdf, figures/fig_kbv_by_judge_arm.pdf, figures/fig_sensitivity.pdf, figures/fig_trajectories.pdf. The figures embed the font STIX Two Text (not installed (a fallback font was used) here); another font version changes the bytes. The numbers drawn are checked above.
+  note: camera_ready/analysis/swe_verify_results.csv is compared as shipped (swe_verify executes model-written code and is run by hand)
+verify_reproduction: identical at printed precision (last float digits differ). Every printed number matches the release.
+
+==> done.
+
+real	7m3.412s
+user	6m50.735s
+sys	0m5.988s
+### exit 0 2026-12-01T11:42:45Z

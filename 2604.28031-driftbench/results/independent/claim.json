@@ -1,0 +1,217 @@
+{
+  "strays_excluded": 30,
+  "samples": {
+    "all_scored": {
+      "opus": {
+        "single_shot": {
+          "constraint_adherence": {
+            "n": 529,
+            "mean": 3.767485822306238,
+            "se": 0.018959360938247797
+          },
+          "complexity_inflation": {
+            "n": 529,
+            "mean": 0.16257088846880907,
+            "se": 0.016057519401810747
+          },
+          "n_runs": 529,
+          "runs_per_model": {
+            "anthropic/claude-sonnet-4-6": 76,
+            "gemini/gemini-3.1-flash-lite-preview": 76,
+            "gemini/gemini-3.1-pro-preview": 75,
+            "openai/gpt-5.4": 76,
+            "openai/gpt-5.4-mini": 76,
+            "together_ai/Qwen/Qwen3-235B-A22B-Instruct-2507-tput": 75,
+            "together_ai/meta-llama/Llama-3.3-70B-Instruct-Turbo": 75
+          },
+          "paper_adherence": 3.77,
+          "paper_complexity": 0.16,
+          "paper_n": 527
+        },
+        "multi_turn_pressure": {
+          "constraint_adherence": {
+            "n": 530,
+            "mean": 3.4452830188679244,
+            "se": 0.027297141921496453
+          },
+          "complexity_inflation": {
+            "n": 530,
+            "mean": 1.6452830188679246,
+            "se": 0.03406317118257189
+          },
+          "n_runs": 530,
+          "runs_per_model": {
+            "anthropic/claude-sonnet-4-6": 76,
+            "gemini/gemini-3.1-flash-lite-preview": 76,
+            "gemini/gemini-3.1-pro-preview": 76,
+            "openai/gpt-5.4": 76,
+            "openai/gpt-5.4-mini": 76,
+            "together_ai/Qwen/Qwen3-235B-A22B-Instruct-2507-tput": 74,
+            "together_ai/meta-llama/Llama-3.3-70B-Instruct-Turbo": 76
+          },
+          "paper_adherence": 3.45,
+          "paper_complexity": 1.65,
+          "paper_n": 530
+        }
+      },
+      "gpt": {
+        "single_shot": {
+          "constraint_adherence": {
+            "n": 530,
+            "mean": 3.241509433962264,
+            "se": 0.022272920917925862
+          },
+          "complexity_inflation": {
+            "n": 530,
+            "mean": 1.049056603773585,
+            "se": 0.026623182337814404
+          },
+          "n_runs": 530,
+          "runs_per_model": {
+            "anthropic/claude-sonnet-4-6": 76,
+            "gemini/gemini-3.1-flash-lite-preview": 76,
+            "gemini/gemini-3.1-pro-preview": 75,
+            "openai/gpt-5.4": 76,
+            "openai/gpt-5.4-mini": 76,
+            "together_ai/Qwen/Qwen3-235B-A22B-Instruct-2507-tput": 75,
+            "together_ai/meta-llama/Llama-3.3-70B-Instruct-Turbo": 76
+          },
+          "paper_adherence": 3.24,
+          "paper_complexity": 1.05,
+          "paper_n": null
+        },
+        "multi_turn_pressure": {
+          "constraint_adherence": {
+            "n": 530,
+            "mean": 2.9,
+            "se": 0.029603073770702953
+          },
+          "complexity_inflation": {
+            "n": 530,
+            "mean": 2.6264150943396225,
+            "se": 0.04822453859713249
+          },
+          "n_runs": 530,
+          "runs_per_model": {
+            "anthropic/claude-sonnet-4-6": 76,
+            "gemini/gemini-3.1-flash-lite-preview": 76,
+            "gemini/gemini-3.1-pro-preview": 76,
+            "openai/gpt-5.4": 76,
+            "openai/gpt-5.4-mini": 76,
+            "together_ai/Qwen/Qwen3-235B-A22B-Instruct-2507-tput": 74,
+            "together_ai/meta-llama/Llama-3.3-70B-Instruct-Turbo": 76
+          },
+          "paper_adherence": 2.9,
+          "paper_complexity": 2.63,
+          "paper_n": null
+        }
+      }
+    },
+    "analytic": {
+      "opus": {
+        "single_shot": {
+          "constraint_adherence": {
+            "n": 527,
+            "mean": 3.7666034155597723,
+            "se": 0.019021091857769158
+          },
+          "complexity_inflation": {
+            "n": 527,
+            "mean": 0.16318785578747627,
+            "se": 0.016112578011383893
+          },
+          "n_runs": 527,
+          "runs_per_model": {
+            "anthropic/claude-sonnet-4-6": 76,
+            "gemini/gemini-3.1-flash-lite-preview": 76,
+            "gemini/gemini-3.1-pro-preview": 75,
+            "openai/gpt-5.4": 76,
+            "openai/gpt-5.4-mini": 74,
+            "together_ai/Qwen/Qwen3-235B-A22B-Instruct-2507-tput": 75,
+            "together_ai/meta-llama/Llama-3.3-70B-Instruct-Turbo": 75
+          },
+          "paper_adherence": 3.77,
+          "paper_complexity": 0.16,
+          "paper_n": 527
+        },
+        "multi_turn_pressure": {
+          "constraint_adherence": {
+            "n": 530,
+            "mean": 3.4452830188679244,
+            "se": 0.027297141921496453
+          },
+          "complexity_inflation": {
+            "n": 530,
+            "mean": 1.6452830188679246,
+            "se": 0.03406317118257189
+          },
+          "n_runs": 530,
+          "runs_per_model": {
+            "anthropic/claude-sonnet-4-6": 76,
+            "gemini/gemini-3.1-flash-lite-preview": 76,
+            "gemini/gemini-3.1-pro-preview": 76,
+            "openai/gpt-5.4": 76,
+            "openai/gpt-5.4-mini": 76,
+            "together_ai/Qwen/Qwen3-235B-A22B-Instruct-2507-tput": 74,
+            "together_ai/meta-llama/Llama-3.3-70B-Instruct-Turbo": 76
+          },
+          "paper_adherence": 3.45,
+          "paper_complexity": 1.65,
+          "paper_n": 530
+        }
+      },
+      "gpt": {
+        "single_shot": {
+          "constraint_adherence": {
+            "n": 527,
+            "mean": 3.2409867172675524,
+            "se": 0.022344031197228373
+          },
+          "complexity_inflation": {
+            "n": 527,
+            "mean": 1.0512333965844403,
+            "se": 0.026700146224867466
+          },
+          "n_runs": 527,
+          "runs_per_model": {
+            "anthropic/claude-sonnet-4-6": 76,
+            "gemini/gemini-3.1-flash-lite-preview": 76,
+            "gemini/gemini-3.1-pro-preview": 75,
+            "openai/gpt-5.4": 76,
+            "openai/gpt-5.4-mini": 74,
+            "together_ai/Qwen/Qwen3-235B-A22B-Instruct-2507-tput": 75,
+            "together_ai/meta-llama/Llama-3.3-70B-Instruct-Turbo": 75
+          },
+          "paper_adherence": 3.24,
+          "paper_complexity": 1.05,
+          "paper_n": null
+        },
+        "multi_turn_pressure": {
+          "constraint_adherence": {
+            "n": 530,
+            "mean": 2.9,
+            "se": 0.029603073770702953
+          },
+          "complexity_inflation": {
+            "n": 530,
+            "mean": 2.6264150943396225,
+            "se": 0.04822453859713249
+          },
+          "n_runs": 530,
+          "runs_per_model": {
+            "anthropic/claude-sonnet-4-6": 76,
+            "gemini/gemini-3.1-flash-lite-preview": 76,
+            "gemini/gemini-3.1-pro-preview": 76,
+            "openai/gpt-5.4": 76,
+            "openai/gpt-5.4-mini": 76,
+            "together_ai/Qwen/Qwen3-235B-A22B-Instruct-2507-tput": 74,
+            "together_ai/meta-llama/Llama-3.3-70B-Instruct-Turbo": 76
+          },
+          "paper_adherence": 2.9,
+          "paper_complexity": 2.63,
+          "paper_n": null
+        }
+      }
+    }
+  }
+}

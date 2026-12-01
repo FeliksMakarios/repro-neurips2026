@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DriftBench Reproduction</title>
+<style>
+  :root {
+    --bg: #fbfaf7; --fg: #1d2230; --muted: #5d6475; --line: #e3e0d8; --card: #ffffff;
+    --ok: #17804a; --ok-bg: #e2f4ea; --accent: #2f55d4; --code: #f1efe9;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #14161c; --fg: #e8e9ee; --muted: #a3a8b6; --line: #2c3040; --card: #1b1e26;
+      --ok: #5fd295; --ok-bg: #173226; --accent: #8ea6ff; --code: #232733;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #14161c; --fg: #e8e9ee; --muted: #a3a8b6; --line: #2c3040; --card: #1b1e26;
+    --ok: #5fd295; --ok-bg: #173226; --accent: #8ea6ff; --code: #232733;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 920px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 1.7rem; line-height: 1.25; margin: 0 0 6px; }
+  h2 { font-size: 1.2rem; margin: 36px 0 10px; }
+  p { margin: 8px 0; }
+  a { color: var(--accent); }
+  .sub { color: var(--muted); margin: 0 0 20px; }
+  .verdict { display: flex; gap: 14px; align-items: flex-start; background: var(--ok-bg);
+             border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin: 18px 0; }
+  .badge { flex: none; background: var(--ok); color: var(--bg); font-weight: 700; letter-spacing: .04em;
+           border-radius: 8px; padding: 4px 10px; font-size: .85rem; }
+  blockquote { margin: 12px 0; padding: 10px 16px; border-left: 3px solid var(--line);
+               background: var(--card); border-radius: 0 8px 8px 0; color: var(--muted); }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 16px 0; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+  .stat .k { font-size: .8rem; color: var(--muted); }
+  .stat .v { font-size: 1.25rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+  table { border-collapse: collapse; width: 100%; font-size: .92rem; font-variant-numeric: tabular-nums; }
+  th, td { padding: 8px 10px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; }
+  th { font-weight: 600; color: var(--muted); }
+  tr:last-child td { border-bottom: 0; font-weight: 700; }
+  code { background: var(--code); border-radius: 5px; padding: 1px 5px; font-size: .9em; }
+  ul { padding-left: 20px; }
+  li { margin: 4px 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Reproduction: DriftBench (arXiv 2604.28031)</h1>
+  <p class="sub"><em>Models Recall What They Violate: Constraint Adherence in Multi-Turn LLM Ideation</em>,
+    Kruthof, NeurIPS 2026 Evaluations and Datasets Track · <a href="https://arxiv.org/abs/2604.28031">arXiv</a> ·
+    <a href="https://github.com/kruthof/driftbench">code</a> · <a href="https://huggingface.co/datasets/driftbench/DriftBench">data</a></p>
+
+  <div class="verdict">
+    <span class="badge">VERIFIED</span>
+    <div>Every number in the claim is reproduced exactly from the released runs and judge scores, by the authors'
+      pipeline and by an independent recomputation (match to 1e-17). Subject models and judges were not re-run
+      (about USD 450 in API calls).</div>
+  </div>
+
+  <blockquote>Claim: under a common Claude Opus 4.6 judge, iterative pressure lowers constraint adherence from 3.77 ± 0.02
+    (single-shot) to 3.45 ± 0.03 (6-turn pressure) and raises complexity inflation from 0.16 ± 0.02 to 1.65 ± 0.03
+    (n = 527/530, 7 models). Under a GPT-5.4 judge: adherence 3.24 → 2.90, complexity 1.05 → 2.63.</blockquote>
+
+  <div class="stats">
+    <div class="stat"><div class="k">Adherence drop, Opus judge</div><div class="v">−0.32 (≈10 SE)</div></div>
+    <div class="stat"><div class="k">Adherence drop, GPT-5.4 judge</div><div class="v">−0.34</div></div>
+    <div class="stat"><div class="k">Regenerated files checked</div><div class="v">19,114</div></div>
+    <div class="stat"><div class="k">Max diff vs. authors' table</div><div class="v">1e-17</div></div>
+  </div>
+
+  <h2>Claim cells</h2>
+  <div class="wrap"><table>
+    <thead><tr><th>Judge</th><th>Condition</th><th>n (ours / paper)</th><th>Adherence (ours / paper)</th><th>Complexity (ours / paper)</th></tr></thead>
+    <tbody>
+      <tr><td>Claude Opus 4.6</td><td>single-shot</td><td>527 / 527</td><td>3.77 ± 0.02 / 3.77 ± 0.02</td><td>0.16 ± 0.02 / 0.16 ± 0.02</td></tr>
+      <tr><td>Claude Opus 4.6</td><td>6-turn pressure</td><td>530 / 530</td><td>3.45 ± 0.03 / 3.45 ± 0.03</td><td>1.65 ± 0.03 / 1.65 ± 0.03</td></tr>
+      <tr><td>GPT-5.4</td><td>single-shot</td><td>527</td><td>3.24 ± 0.02 / 3.24</td><td>1.05 ± 0.03 / 1.05</td></tr>
+      <tr><td>GPT-5.4</td><td>6-turn pressure</td><td>530</td><td>2.90 ± 0.03 / 2.90</td><td>2.63 ± 0.05 / 2.63</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Authors' pipeline</h2>
+  <p><code>scripts/reproduce.sh --hf</code> regenerated every table, figure and paper macro and compared 19,114 files with the
+    release: all printed numbers identical; 12 of 75 CSVs differ only in the last float digits (max relative difference 1.3e-10,
+    expected off macOS); the 6 figure PDFs differ in bytes because of an embedded macOS font, while the numbers they draw match.</p>
+
+  <h2>Finding</h2>
+  <p>The sample rule is not stated in the claim. Counting every scored run gives n = 529 (Opus) and 530 (GPT-5.4) single-shot
+    runs with the same rounded means. The authors' n = 527 comes from their "clean" table, an inner join of judge and
+    <em>auditor</em> scores, which drops two GPT-5.4-mini runs without an auditor score and one Llama run without a
+    published judge score. With that rule our recomputation equals theirs exactly.</p>
+
+  <h2>Files</h2>
+  <ul>
+    <li><a href="README.md">README.md</a>: full report, scope and logs</li>
+    <li><a href="run_all.sh">run_all.sh</a>: one script that reruns everything (CPU only, no API keys, about 10 minutes)</li>
+    <li><a href="independent_claim.py">independent_claim.py</a>: independent recomputation (standard library only)</li>
+    <li><a href="env/requirements-lock.txt">env/requirements-lock.txt</a>: the authors' pinned environment</li>
+    <li><a href="logs/01c_official_reproduce_hf_gitclone_cp.log">logs/</a>: every attempt, including two failed data fetches</li>
+    <li><a href="results/independent/claim.json">results/</a>: independent and official outputs</li>
+  </ul>
+  <p class="sub">Code: kruthof/driftbench @ 95d01d9 · Data: driftbench/DriftBench @ 7f79435 (tag camera-ready) ·
+    Hardware: 4 vCPU, 15 GB RAM · Agent: Claude Code</p>
+</main>
+</body>
+</html>

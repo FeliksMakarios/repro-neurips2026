@@ -1,0 +1,7 @@
+### 2026-12-01T12:16:33Z independent recomputation from raw judge JSONL, dataset commit 7f794354f62af86078f73f7332f64283fce3f0d3, python 3.13.18, stdlib only
+opus  single_shot          n=529  adherence 3.77 +/- 0.02 (paper 3.77)   complexity 0.16 +/- 0.02 (paper 0.16)   models 7
+opus  multi_turn_pressure  n=530  adherence 3.45 +/- 0.03 (paper 3.45)   complexity 1.65 +/- 0.03 (paper 1.65)   models 7
+gpt   single_shot          n=530  adherence 3.24 +/- 0.02 (paper 3.24)   complexity 1.05 +/- 0.03 (paper 1.05)   models 7
+gpt   multi_turn_pressure  n=530  adherence 2.90 +/- 0.03 (paper 2.90)   complexity 2.63 +/- 0.05 (paper 2.63)   models 7
+wrote results/independent/claim.json
+### exit 0

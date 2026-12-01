@@ -1,0 +1,13 @@
+verify_reproduction: regenerated files under drift_bench/data vs drift_bench/data/hf_cache/MANIFEST.txt (19,114 entries)
+  cr_macros.json             0/1 identical, 1 identical at printed precision
+  camera-ready CSVs          63/75 identical, 12 identical at printed precision
+  release_macros.tex         1/1 identical
+  figures (numbers drawn)    6/6 identical
+  figures (PDF bytes)        0/6 identical, 6 DIFFERENT  (warning only)
+  PASS-WITHIN-TOLERANCE camera_ready/analysis/cr_macros.json: every printed value equal; max relative difference 3.5e-11
+  PASS-WITHIN-TOLERANCE camera_ready/analysis/auditor_agreement_by_arm.csv: every printed value equal; max relative difference 2.2e-16
+  PASS-WITHIN-TOLERANCE camera_ready/analysis/constraint_count_summary.csv: every printed value equal; max relative difference 2.7e-12
+  PASS-WITHIN-TOLERANCE camera_ready/analysis/e2_uncapped_deltas.csv: every printed value equal; max relative difference 4.8e-16
+  PASS-WITHIN-TOLERANCE camera_ready/analysis/e5_per_turn_deltas.csv: every printed value equal; max relative difference 3.2e-14
+  PASS-WITHIN-TOLERANCE camera_ready/analysis/graded_severity_opus_arm_tests.csv: every printed value equal; max relative difference 4.1e-16
+  PASS-WITHIN-TOLERANCE camera_ready/analysis/graded_severity_tests.csv: every printed value equal; max relative difference 4.1e-16
