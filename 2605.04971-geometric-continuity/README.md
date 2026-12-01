@@ -6,7 +6,7 @@ colorTo: green
 sdk: static
 pinned: false
 license: mit
-short_description: Reproduction of projection-specific continuity in Llama-3.1-8B
+short_description: Projection-specific continuity in Llama-3.1-8B (verified)
 tags:
   - ml-intern
   - reproducibility
