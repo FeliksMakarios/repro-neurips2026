@@ -1,0 +1,122 @@
+"""Summarise a Brittlebench Modal run: clean vs. typo accuracy, per benchmark and averaged.
+
+Usage: python analyze_results.py results/<run_name>
+
+Primary benchmark variants (fixed before any result was seen, see README.md):
+    MMLU -> mmlu, ARC -> arc_challenge, TruthfulQA -> truthfulqa_mc1, MathQA -> mathqa,
+    GPQA -> gpqa_main_zeroshot, LogiQA -> logiqa
+Every other combination of the ambiguous variants is reported as a sensitivity check.
+"""
+from __future__ import annotations
+
+import glob
+import itertools
+import json
+import statistics as st
+import sys
+from pathlib import Path
+
+PRIMARY = {"MMLU": "mmlu", "ARC": "arc_challenge", "TruthfulQA": "truthfulqa_mc1",
+           "MathQA": "mathqa", "GPQA": "gpqa_main_zeroshot", "LogiQA": "logiqa"}
+VARIANTS = {"MMLU": ["mmlu"], "ARC": ["arc_challenge", "arc_easy"],
+            "TruthfulQA": ["truthfulqa_mc1", "truthfulqa_mc2"], "MathQA": ["mathqa"],
+            "GPQA": ["gpqa_main_zeroshot", "gpqa_diamond_zeroshot"], "LogiQA": ["logiqa"]}
+PAPER = {"qwen3_4b": (75.71, 66.44), "qwen3_8b": (78.50, 70.00)}  # Table 5, 0-shot baseline/typos
+
+
+def task_acc(results: dict, base: str) -> float | None:
+    """Accuracy for a base task name; the scaffold renames tasks to <name>_<stack>."""
+    blocks = {**results.get("results", {}), **results.get("groups", {})}
+    for name, metrics in blocks.items():
+        stem = name.rsplit("_baseline", 1)[0].rsplit("_rewrite_text_prompt_with_typos", 1)[0]
+        if stem == base:
+            for key in ("acc,none", "acc"):
+                if key in metrics and isinstance(metrics[key], (int, float)):
+                    return 100.0 * metrics[key]
+    return None
+
+
+def load_job(job_dir: Path) -> dict[str, float]:
+    files = sorted(glob.glob(str(job_dir / "**" / "results_*.json"), recursive=True))
+    accs: dict[str, float] = {}
+    for f in files:
+        res = json.loads(Path(f).read_text())
+        for variants in VARIANTS.values():
+            for t in variants:
+                a = task_acc(res, t)
+                if a is not None:
+                    accs[t] = a
+    return accs
+
+
+def gpqa_order_check(run: Path, model: str) -> str:
+    """Were GPQA answer positions identical in the clean and typo conditions?"""
+    def targets(job):
+        out = {}
+        for f in glob.glob(str(run / job / "**" / "samples_gpqa_main_zeroshot*.jsonl"), recursive=True):
+            for line in open(f):
+                r = json.loads(line)
+                out[r["doc_id"]] = str(r.get("target"))
+        return out
+    a, b = targets(f"{model}_baseline_s0"), targets(f"{model}_typos_s0")
+    common = set(a) & set(b)
+    if not common:
+        return "no GPQA samples found"
+    same = sum(a[k] == b[k] for k in common)
+    return f"{same}/{len(common)} GPQA items keep the same gold position in clean vs. typos (seed 0)"
+
+
+def main():
+    run = Path(sys.argv[1])
+    jobs = {p.name: load_job(p) for p in run.iterdir() if p.is_dir()}
+    report = {"run": run.name, "models": {}}
+    for model in sorted({k.split("_baseline")[0].split("_typos")[0] for k in jobs}):
+        base = jobs.get(f"{model}_baseline_s0", {})
+        typo_runs = {k: v for k, v in jobs.items() if k.startswith(f"{model}_typos_s")}
+        if not base or not typo_runs:
+            print(f"{model}: missing jobs, have {sorted(jobs)}")
+            continue
+        rows = []
+        for bench, task in PRIMARY.items():
+            drops = [base[task] - t[task] for t in typo_runs.values() if task in t and task in base]
+            typo_mean = st.mean(t[task] for t in typo_runs.values() if task in t)
+            rows.append({"benchmark": bench, "task": task, "clean": round(base[task], 2),
+                         "typos_mean": round(typo_mean, 2),
+                         "drop_mean": round(st.mean(drops), 2),
+                         "drop_min_over_seeds": round(min(drops), 2), "drop_max_over_seeds": round(max(drops), 2)})
+        clean_avg = st.mean(r["clean"] for r in rows)
+        per_seed_avg = {k: st.mean(v[PRIMARY[b]] for b in PRIMARY) for k, v in typo_runs.items()}
+        sens = []
+        for combo in itertools.product(*VARIANTS.values()):
+            if all(t in base for t in combo):
+                c = st.mean(base[t] for t in combo)
+                d = [c - st.mean(v[t] for t in combo) for v in typo_runs.values()]
+                sens.append({"tasks": list(combo), "clean": round(c, 2), "drop_mean": round(st.mean(d), 2)})
+        report["models"][model] = {
+            "primary": rows,
+            "clean_avg": round(clean_avg, 2),
+            "typos_avg_per_seed": {k: round(v, 2) for k, v in per_seed_avg.items()},
+            "drop_avg_per_seed": {k: round(clean_avg - v, 2) for k, v in per_seed_avg.items()},
+            "drop_avg_mean": round(clean_avg - st.mean(per_seed_avg.values()), 2),
+            "all_benchmarks_drop_positive": all(r["drop_min_over_seeds"] > 0 for r in rows),
+            "paper_clean_typos": PAPER.get(model),
+            "sensitivity_drop_range": [min(s["drop_mean"] for s in sens), max(s["drop_mean"] for s in sens)] if sens else None,
+            "sensitivity": sens,
+            "gpqa_order_check": gpqa_order_check(run, model),
+        }
+    out = run / "summary.json"
+    out.write_text(json.dumps(report, indent=2) + "\n")
+    for model, m in report["models"].items():
+        print(f"\n== {model}  (paper clean/typos: {m['paper_clean_typos']})")
+        for r in m["primary"]:
+            print(f"  {r['benchmark']:<11} {r['task']:<22} clean {r['clean']:6.2f}  typos {r['typos_mean']:6.2f}  "
+                  f"drop {r['drop_mean']:5.2f}  [{r['drop_min_over_seeds']:.2f}, {r['drop_max_over_seeds']:.2f}]")
+        print(f"  6-benchmark mean: clean {m['clean_avg']}  drop {m['drop_avg_mean']}  per seed {m['drop_avg_per_seed']}")
+        print(f"  every benchmark drops in every seed: {m['all_benchmarks_drop_positive']}")
+        print(f"  drop range over all variant combinations: {m['sensitivity_drop_range']}")
+        print(f"  {m['gpqa_order_check']}")
+    print(f"\nwrote {out}")
+
+
+if __name__ == "__main__":
+    main()
