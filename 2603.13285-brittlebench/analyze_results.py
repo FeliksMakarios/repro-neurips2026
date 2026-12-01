@@ -69,8 +69,12 @@ def load_job(job_dir: Path) -> dict[str, float]:
     return accs
 
 
-def gpqa_order_check(run: Path, model: str) -> str:
-    """Were GPQA answer positions identical in the clean and typo conditions?"""
+def gpqa_order_check(run: Path, model: str) -> dict:
+    """Were GPQA answer positions identical in the clean and each typo run?
+
+    lm-eval's GPQA process_docs shuffles the options with Python's `random`, before the typo
+    rewrite; if the shuffles differ, part of the GPQA change is reshuffling, not typos.
+    With 4 options, independent shuffles keep the gold position for ~25% of items."""
     def targets(job):
         out = {}
         for f in glob.glob(str(run / job / "**" / "samples_gpqa_main_zeroshot*.jsonl"), recursive=True):
@@ -78,12 +82,15 @@ def gpqa_order_check(run: Path, model: str) -> str:
                 r = json.loads(line)
                 out[r["doc_id"]] = str(r.get("target"))
         return out
-    a, b = targets(f"{model}_baseline_s0"), targets(f"{model}_typos_s0")
-    common = set(a) & set(b)
-    if not common:
-        return "no GPQA samples found"
-    same = sum(a[k] == b[k] for k in common)
-    return f"{same}/{len(common)} GPQA items keep the same gold position in clean vs. typos (seed 0)"
+    base = targets(f"{model}_baseline_s0")
+    res = {}
+    for job in sorted(p.name for p in run.iterdir() if p.is_dir() and p.name.startswith(f"{model}_typos_s")):
+        typo = targets(job)
+        common = set(base) & set(typo)
+        if common:
+            same = sum(base[k] == typo[k] for k in common)
+            res[job] = {"same_gold_position": same, "items": len(common), "share": round(same / len(common), 3)}
+    return res
 
 
 def main():
@@ -118,7 +125,14 @@ def main():
                     c = st.mean(base[t] for t in combo)
                     d = [c - st.mean(v[t] for t in combo) for v in typo_runs.values()]
                     sens.append({"tasks": list(combo), "clean": round(c, 2), "drop_mean": round(st.mean(d), 2)})
+            no_gpqa = [b for b in PRIMARY if b != "GPQA"]
+            clean5 = st.mean(base[PRIMARY[b]] for b in no_gpqa)
+            drop5 = {k: round(clean5 - st.mean(v[PRIMARY[b]] for b in no_gpqa), 2) for k, v in typo_runs.items()}
             entry.update({
+                "excluding_gpqa": {"clean_avg": round(clean5, 2), "drop_avg_per_seed": drop5,
+                                   "drop_avg_mean": round(st.mean(drop5.values()), 2),
+                                   "all_benchmarks_drop_positive": all(r["drop_min_over_seeds"] > 0 for r in rows
+                                                                       if r["benchmark"] != "GPQA")},
                 "clean_avg": round(clean_avg, 2),
                 "typos_avg_per_seed": {k: round(v, 2) for k, v in per_seed_avg.items()},
                 "drop_avg_per_seed": {k: round(clean_avg - v, 2) for k, v in per_seed_avg.items()},
@@ -141,7 +155,11 @@ def main():
             print(f"  6-benchmark mean: clean {m['clean_avg']}  drop {m['drop_avg_mean']}  per seed {m['drop_avg_per_seed']}")
             print(f"  every benchmark drops in every seed: {m['all_benchmarks_drop_positive']}")
             print(f"  drop range over all variant combinations: {m['sensitivity_drop_range']}")
-        print(f"  {m['gpqa_order_check']}")
+            e = m["excluding_gpqa"]
+            print(f"  without GPQA (5 benchmarks): clean {e['clean_avg']}  drop {e['drop_avg_mean']}  per seed "
+                  f"{e['drop_avg_per_seed']}  every benchmark drops: {e['all_benchmarks_drop_positive']}")
+        for job, c in (m["gpqa_order_check"] or {}).items():
+            print(f"  GPQA gold position unchanged clean vs. {job}: {c['same_gold_position']}/{c['items']} ({c['share']:.0%})")
     print(f"\nwrote {out}")
 
 

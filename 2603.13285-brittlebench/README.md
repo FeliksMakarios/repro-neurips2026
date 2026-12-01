@@ -60,6 +60,8 @@ Found while getting the pipeline to run (each was confirmed on CPU in this sandb
 * **Decision rule** (from the claim card): the claim is *verified* for a model if the 6-benchmark mean drop (averaged over seeds) is at least 3 points **and** every benchmark's drop is positive in every seed. *Falsified* if the mean drop is under 3 points or some benchmark does not drop. Matching the paper's absolute accuracies is not required, because the scoring method differs (point 1).
 * Extra check: GPQA shuffles answer options with Python's `random` inside `process_docs`, before the typo rewrite runs. We check from the per-sample logs whether the gold position is the same in the clean and typo runs (if not, part of the GPQA drop could come from reshuffled options rather than typos).
 
+  *Result of this check in the smoke run (Qwen3-4B, 20 items, seed 0), added after the smoke run and before any full-run result:* only 5 of 20 GPQA items kept their gold position between the clean and the typo run, which is what independent shuffles of 4 options give (25%). So in the authors' pipeline the GPQA change mixes typos with reshuffled options. The decision rule above is unchanged (it uses all six benchmarks, as the claim does); `analyze_results.py` additionally reports the 5-benchmark mean without GPQA and the gold-position agreement for every typo seed.
+
 ## Running
 
 ```bash
