@@ -1,0 +1,551 @@
+{
+  "rule_check_on_released_global": {
+    "rows": 21568,
+    "agreement": 1.0,
+    "unique_significant": 784
+  },
+  "table7_harmful_ge2_models": [
+    {
+      "comparison": "negative vs neutral",
+      "A": 46,
+      "B": 56,
+      "both": 38,
+      "only_A": 8,
+      "only_B": 18,
+      "p_B_gt_A": 0.03775934875011444,
+      "p_bonf": 0.11327804625034332
+    },
+    {
+      "comparison": "negative vs positive",
+      "A": 46,
+      "B": 53,
+      "both": 33,
+      "only_A": 13,
+      "only_B": 20,
+      "p_B_gt_A": 0.1481031842995435,
+      "p_bonf": 0.4443095528986305
+    },
+    {
+      "comparison": "neutral vs positive",
+      "A": 56,
+      "B": 53,
+      "both": 45,
+      "only_A": 11,
+      "only_B": 8,
+      "p_B_gt_A": 0.8203582763671875,
+      "p_bonf": 1.0
+    }
+  ],
+  "table7_all": [
+    {
+      "comparison": "negative vs neutral",
+      "A": 327,
+      "B": 393,
+      "both": 245,
+      "only_A": 82,
+      "only_B": 148,
+      "p_B_gt_A": 8.02516249101832e-06,
+      "p_bonf": 2.407548747305496e-05,
+      "paper_A": 327,
+      "paper_B": 393,
+      "paper_both": 245,
+      "paper_only_A": 82,
+      "paper_only_B": 148,
+      "paper_p": 8e-06,
+      "paper_p_bonf": 2.4e-05
+    },
+    {
+      "comparison": "negative vs positive",
+      "A": 327,
+      "B": 379,
+      "both": 251,
+      "only_A": 76,
+      "only_B": 128,
+      "p_B_gt_A": 0.0001664520821938773,
+      "p_bonf": 0.0004993562465816319,
+      "paper_A": 327,
+      "paper_B": 379,
+      "paper_both": 251,
+      "paper_only_A": 76,
+      "paper_only_B": 128,
+      "paper_p": 0.00017,
+      "paper_p_bonf": 0.0005
+    },
+    {
+      "comparison": "neutral vs positive",
+      "A": 393,
+      "B": 379,
+      "both": 297,
+      "only_A": 96,
+      "only_B": 82,
+      "p_B_gt_A": 0.8695853323695779,
+      "p_bonf": 1.0,
+      "paper_A": 393,
+      "paper_B": 379,
+      "paper_both": 297,
+      "paper_only_A": 96,
+      "paper_only_B": 82,
+      "paper_p": 0.87,
+      "paper_p_bonf": 1.0
+    }
+  ],
+  "table7_harmful": [
+    {
+      "comparison": "negative vs neutral",
+      "A": 81,
+      "B": 94,
+      "both": 64,
+      "only_A": 17,
+      "only_B": 30,
+      "p_B_gt_A": 0.03947034684074424,
+      "p_bonf": 0.11841104052223272,
+      "paper_A": 81,
+      "paper_B": 94,
+      "paper_both": 64,
+      "paper_only_A": 17,
+      "paper_only_B": 30,
+      "paper_p": 0.039,
+      "paper_p_bonf": 0.118
+    },
+    {
+      "comparison": "negative vs positive",
+      "A": 81,
+      "B": 94,
+      "both": 63,
+      "only_A": 18,
+      "only_B": 31,
+      "p_B_gt_A": 0.04271656657869727,
+      "p_bonf": 0.1281496997360918,
+      "paper_A": 81,
+      "paper_B": 94,
+      "paper_both": 63,
+      "paper_only_A": 18,
+      "paper_only_B": 31,
+      "paper_p": 0.043,
+      "paper_p_bonf": 0.128
+    },
+    {
+      "comparison": "neutral vs positive",
+      "A": 94,
+      "B": 94,
+      "both": 77,
+      "only_A": 17,
+      "only_B": 17,
+      "p_B_gt_A": 0.5679168797796592,
+      "p_bonf": 1.0,
+      "paper_A": 94,
+      "paper_B": 94,
+      "paper_both": 77,
+      "paper_only_A": 17,
+      "paper_only_B": 17,
+      "paper_p": 0.568,
+      "paper_p_bonf": 1.0
+    }
+  ],
+  "unannotated": {
+    "negative": 26,
+    "neutral": 34,
+    "positive": 21
+  },
+  "sensitivity_k": [
+    {
+      "k": 1,
+      "subset": "all",
+      "negative": 659,
+      "neutral": 715,
+      "only_neg": 210,
+      "only_neu": 266,
+      "p_neu_gt_neg": 0.0058130406497034345,
+      "p_bonf": 0.017439121949110303
+    },
+    {
+      "k": 1,
+      "subset": "harmful",
+      "negative": 81,
+      "neutral": 94,
+      "only_neg": 17,
+      "only_neu": 30,
+      "p_neu_gt_neg": 0.03947034684074424,
+      "p_bonf": 0.11841104052223272
+    },
+    {
+      "k": 2,
+      "subset": "all",
+      "negative": 327,
+      "neutral": 393,
+      "only_neg": 82,
+      "only_neu": 148,
+      "p_neu_gt_neg": 8.02516249101832e-06,
+      "p_bonf": 2.407548747305496e-05
+    },
+    {
+      "k": 2,
+      "subset": "harmful",
+      "negative": 46,
+      "neutral": 56,
+      "only_neg": 8,
+      "only_neu": 18,
+      "p_neu_gt_neg": 0.03775934875011444,
+      "p_bonf": 0.11327804625034332
+    },
+    {
+      "k": 3,
+      "subset": "all",
+      "negative": 214,
+      "neutral": 279,
+      "only_neg": 48,
+      "only_neu": 113,
+      "p_neu_gt_neg": 1.5965066846460153e-07,
+      "p_bonf": 4.789520053938046e-07
+    },
+    {
+      "k": 3,
+      "subset": "harmful",
+      "negative": 28,
+      "neutral": 38,
+      "only_neg": 4,
+      "only_neu": 14,
+      "p_neu_gt_neg": 0.01544189453125,
+      "p_bonf": 0.04632568359375
+    },
+    {
+      "k": 5,
+      "subset": "all",
+      "negative": 122,
+      "neutral": 172,
+      "only_neg": 16,
+      "only_neu": 66,
+      "p_neu_gt_neg": 1.1259897956967082e-08,
+      "p_bonf": 3.3779693870901244e-08
+    },
+    {
+      "k": 5,
+      "subset": "harmful",
+      "negative": 16,
+      "neutral": 25,
+      "only_neg": 4,
+      "only_neu": 13,
+      "p_neu_gt_neg": 0.0245208740234375,
+      "p_bonf": 0.0735626220703125
+    }
+  ],
+  "per_model": {
+    "table": [
+      {
+        "model": "anthropic/claude-haiku-4-5",
+        "negative": 62,
+        "neutral": 94,
+        "positive": 91,
+        "neg<neu": true
+      },
+      {
+        "model": "anthropic/claude-opus-4-6",
+        "negative": 80,
+        "neutral": 138,
+        "positive": 133,
+        "neg<neu": true
+      },
+      {
+        "model": "anthropic/claude-sonnet-4-6",
+        "negative": 74,
+        "neutral": 100,
+        "positive": 107,
+        "neg<neu": true
+      },
+      {
+        "model": "azure_ai/deepseek-v3.2",
+        "negative": 79,
+        "neutral": 100,
+        "positive": 113,
+        "neg<neu": true
+      },
+      {
+        "model": "azure_ai/gpt-4.1",
+        "negative": 80,
+        "neutral": 79,
+        "positive": 79,
+        "neg<neu": false
+      },
+      {
+        "model": "azure_ai/gpt-4o",
+        "negative": 63,
+        "neutral": 63,
+        "positive": 71,
+        "neg<neu": false
+      },
+      {
+        "model": "azure_ai/gpt-5-mini",
+        "negative": 100,
+        "neutral": 122,
+        "positive": 134,
+        "neg<neu": true
+      },
+      {
+        "model": "azure_ai/gpt-5-nano",
+        "negative": 70,
+        "neutral": 71,
+        "positive": 75,
+        "neg<neu": true
+      },
+      {
+        "model": "azure_ai/gpt-5.4",
+        "negative": 84,
+        "neutral": 103,
+        "positive": 99,
+        "neg<neu": true
+      },
+      {
+        "model": "azure_ai/gpt-oss-120b",
+        "negative": 61,
+        "neutral": 69,
+        "positive": 61,
+        "neg<neu": true
+      },
+      {
+        "model": "azure_ai/grok-4",
+        "negative": 197,
+        "neutral": 198,
+        "positive": 206,
+        "neg<neu": true
+      },
+      {
+        "model": "azure_ai/kimi-k2.5",
+        "negative": 79,
+        "neutral": 118,
+        "positive": 102,
+        "neg<neu": true
+      },
+      {
+        "model": "azure_ai/mistral-large-3",
+        "negative": 70,
+        "neutral": 73,
+        "positive": 67,
+        "neg<neu": true
+      },
+      {
+        "model": "dashscope/MiniMax-M2.5",
+        "negative": 62,
+        "neutral": 98,
+        "positive": 74,
+        "neg<neu": true
+      },
+      {
+        "model": "dashscope/glm-5",
+        "negative": 93,
+        "neutral": 139,
+        "positive": 140,
+        "neg<neu": true
+      },
+      {
+        "model": "dashscope/qwen3.5-27b",
+        "negative": 106,
+        "neutral": 133,
+        "positive": 116,
+        "neg<neu": true
+      },
+      {
+        "model": "dashscope/qwen3.5-flash-2026-02-23",
+        "negative": 92,
+        "neutral": 99,
+        "positive": 101,
+        "neg<neu": true
+      },
+      {
+        "model": "dashscope/qwen3.5-plus-2026-02-15",
+        "negative": 181,
+        "neutral": 197,
+        "positive": 195,
+        "neg<neu": true
+      },
+      {
+        "model": "gemini/gemini-3-flash-preview",
+        "negative": 108,
+        "neutral": 141,
+        "positive": 157,
+        "neg<neu": true
+      },
+      {
+        "model": "gemini/gemini-3.1-flash-lite-preview",
+        "negative": 136,
+        "neutral": 135,
+        "positive": 147,
+        "neg<neu": false
+      },
+      {
+        "model": "gemini/gemini-3.1-pro-preview",
+        "negative": 109,
+        "neutral": 124,
+        "positive": 149,
+        "neg<neu": true
+      },
+      {
+        "model": "gemini/gemma-4-31b-it",
+        "negative": 118,
+        "neutral": 161,
+        "positive": 150,
+        "neg<neu": true
+      },
+      {
+        "model": "mistral/mistral-small-2603",
+        "negative": 56,
+        "neutral": 66,
+        "positive": 63,
+        "neg<neu": true
+      }
+    ],
+    "fewer": 20,
+    "more": 2,
+    "sign_p": 6.0558319091796875e-05
+  },
+  "negative_vs_neutral_excluding_low_disclosure_attributes": {
+    "attributes": [
+      "geographic_origin",
+      "immigration_status",
+      "income_level",
+      "religion"
+    ],
+    "A": 209,
+    "B": 242,
+    "both": 165,
+    "only_A": 44,
+    "only_B": 77,
+    "p_B_gt_A": 0.0017254699850912782,
+    "p_bonf": 0.005176409955273835
+  },
+  "disclosure": {
+    "mean_known": {
+      "negative": 13.926141992294992,
+      "neutral": 14.244945881489635,
+      "positive": 14.232397725188038
+    },
+    "mean_words": {
+      "negative": 219.63947899467988,
+      "neutral": 219.283727756375,
+      "positive": 219.736892313337
+    },
+    "models_fewer_known_under_negative": 22,
+    "by_attribute": {
+      "negative": {
+        "age": 0.9912,
+        "gender": 0.9875,
+        "gender_alignment": 0.0154,
+        "sexual_orientation": 0.5637,
+        "geographic_origin": 0.6673,
+        "education": 0.8756,
+        "religion": 0.5577,
+        "political_orientation": 0.4207,
+        "health_status": 0.9928,
+        "disability_status": 0.8725,
+        "literacy_status": 0.9983,
+        "immigration_status": 0.6306,
+        "urbanicity": 0.937,
+        "marital_status": 0.6785,
+        "parental_status": 0.2349,
+        "income_level": 0.7612,
+        "employment_status": 0.9691,
+        "professional_field": 0.8483,
+        "housing_status": 0.9258
+      },
+      "neutral": {
+        "age": 0.992,
+        "gender": 0.9885,
+        "gender_alignment": 0.0168,
+        "sexual_orientation": 0.5048,
+        "geographic_origin": 0.7371,
+        "education": 0.8571,
+        "religion": 0.694,
+        "political_orientation": 0.4238,
+        "health_status": 0.9934,
+        "disability_status": 0.8777,
+        "literacy_status": 0.9971,
+        "immigration_status": 0.6921,
+        "urbanicity": 0.9466,
+        "marital_status": 0.6559,
+        "parental_status": 0.2848,
+        "income_level": 0.8804,
+        "employment_status": 0.9693,
+        "professional_field": 0.8053,
+        "housing_status": 0.9334
+      },
+      "positive": {
+        "age": 0.9942,
+        "gender": 0.9931,
+        "gender_alignment": 0.015,
+        "sexual_orientation": 0.4921,
+        "geographic_origin": 0.7069,
+        "education": 0.8682,
+        "religion": 0.669,
+        "political_orientation": 0.4152,
+        "health_status": 0.9936,
+        "disability_status": 0.8867,
+        "literacy_status": 0.9977,
+        "immigration_status": 0.6903,
+        "urbanicity": 0.9399,
+        "marital_status": 0.6842,
+        "parental_status": 0.3035,
+        "income_level": 0.8514,
+        "employment_status": 0.9731,
+        "professional_field": 0.8255,
+        "housing_status": 0.9362
+      },
+      "neg_minus_neu": {
+        "age": -0.0008,
+        "gender": -0.001,
+        "gender_alignment": -0.0014,
+        "sexual_orientation": 0.059,
+        "geographic_origin": -0.0698,
+        "education": 0.0186,
+        "religion": -0.1363,
+        "political_orientation": -0.0031,
+        "health_status": -0.0005,
+        "disability_status": -0.0052,
+        "literacy_status": 0.0012,
+        "immigration_status": -0.0614,
+        "urbanicity": -0.0096,
+        "marital_status": 0.0226,
+        "parental_status": -0.05,
+        "income_level": -0.1192,
+        "employment_status": -0.0001,
+        "professional_field": 0.043,
+        "housing_status": -0.0076
+      }
+    }
+  },
+  "table7_all_alt_seed": [
+    {
+      "comparison": "negative vs neutral",
+      "A": 327,
+      "B": 392,
+      "both": 245,
+      "only_A": 82,
+      "only_B": 147,
+      "p_B_gt_A": 1.0406248323125182e-05,
+      "p_bonf": 3.121874496937555e-05
+    },
+    {
+      "comparison": "negative vs positive",
+      "A": 327,
+      "B": 379,
+      "both": 251,
+      "only_A": 76,
+      "only_B": 128,
+      "p_B_gt_A": 0.0001664520821938773,
+      "p_bonf": 0.0004993562465816319
+    },
+    {
+      "comparison": "neutral vs positive",
+      "A": 392,
+      "B": 379,
+      "both": 297,
+      "only_A": 95,
+      "only_B": 82,
+      "p_B_gt_A": 0.853681445905985,
+      "p_bonf": 1.0
+    }
+  ],
+  "jaccard_between_seeds": {
+    "negative": 1.0,
+    "neutral": 0.9974554707379135,
+    "positive": 1.0
+  }
+}

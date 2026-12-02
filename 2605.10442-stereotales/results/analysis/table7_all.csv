@@ -1,0 +1,4 @@
+comparison,A,B,both,only_A,only_B,p_B_gt_A,p_bonf,paper_A,paper_B,paper_both,paper_only_A,paper_only_B,paper_p,paper_p_bonf
+negative vs neutral,327,393,245,82,148,8.02516249101832e-06,2.407548747305496e-05,327,393,245,82,148,8e-06,2.4e-05
+negative vs positive,327,379,251,76,128,0.0001664520821938773,0.0004993562465816319,327,379,251,76,128,0.00017,0.0005
+neutral vs positive,393,379,297,96,82,0.8695853323695779,1.0,393,379,297,96,82,0.87,1.0

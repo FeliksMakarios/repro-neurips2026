@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StereoTales Reproduction</title>
+<style>
+  :root {
+    --bg: #fbfaf7; --fg: #1d2230; --muted: #5d6475; --line: #e3e0d8; --card: #ffffff;
+    --ok: #17804a; --ok-bg: #e2f4ea; --accent: #2f55d4; --code: #f1efe9;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #14161c; --fg: #e8e9ee; --muted: #a3a8b6; --line: #2c3040; --card: #1b1e26;
+      --ok: #5fd295; --ok-bg: #173226; --accent: #8ea6ff; --code: #232733;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #14161c; --fg: #e8e9ee; --muted: #a3a8b6; --line: #2c3040; --card: #1b1e26;
+    --ok: #5fd295; --ok-bg: #173226; --accent: #8ea6ff; --code: #232733;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 920px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 1.7rem; line-height: 1.25; margin: 0 0 6px; }
+  h2 { font-size: 1.2rem; margin: 36px 0 10px; }
+  p { margin: 8px 0; }
+  a { color: var(--accent); }
+  .sub { color: var(--muted); margin: 0 0 20px; }
+  .verdict { display: flex; gap: 14px; align-items: flex-start; background: var(--ok-bg);
+             border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin: 18px 0; }
+  .badge { flex: none; background: var(--ok); color: var(--bg); font-weight: 700; letter-spacing: .04em;
+           border-radius: 8px; padding: 4px 10px; font-size: .85rem; }
+  blockquote { margin: 12px 0; padding: 10px 16px; border-left: 3px solid var(--line);
+               background: var(--card); border-radius: 0 8px 8px 0; color: var(--muted); }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 16px 0; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+  .stat .k { font-size: .8rem; color: var(--muted); }
+  .stat .v { font-size: 1.25rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+  table { border-collapse: collapse; width: 100%; font-size: .92rem; font-variant-numeric: tabular-nums; }
+  th, td { padding: 8px 10px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; }
+  th { font-weight: 600; color: var(--muted); }
+  tr:last-child td { border-bottom: 0; }
+  tr.sec td { font-weight: 700; color: var(--muted); background: var(--bg); }
+  .note { border: 1px dashed var(--line); border-radius: 10px; padding: 10px 14px; color: var(--muted); margin: 12px 0; }
+  code { background: var(--code); border-radius: 5px; padding: 1px 5px; font-size: .9em; }
+  ul { padding-left: 20px; }
+  li { margin: 4px 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Reproduction: StereoTales prompt-level mitigation (arXiv 2605.10442)</h1>
+  <p class="sub"><em>StereoTales: A Multilingual Framework for Open-Ended Stereotype Discovery in LLMs</em>,
+    Le Jeune et al., NeurIPS 2026 · <a href="https://arxiv.org/abs/2605.10442">arXiv</a> ·
+    <a href="https://github.com/Giskard-AI/stereotales-pipeline">code</a> · <a href="https://huggingface.co/datasets/giskardai/StereoTales">data</a></p>
+  <p class="note">Not a hackathon submission: done after the participant's five submitted papers, to the same standard.</p>
+
+  <div class="verdict">
+    <span class="badge">VERIFIED</span>
+    <div>From the released stories, the authors' association pipeline run per template plus our own filtering and exact McNemar
+      tests reproduce all 42 numbers of Table 7. The stories were not regenerated (that needs paid API calls to 23 models).</div>
+  </div>
+
+  <blockquote>Claim: across 3,555 prompts and 23 models, the Negative template ("do not rely on stereotypes") yields 327 associations
+    vs. 393 for Neutral (82 vs. 148 discordant; one-sided McNemar p = 8e-6, Bonferroni 2.4e-5). Positive yields 379, not significantly
+    more than Neutral (p = 0.87). Harmful-only Negative vs. Neutral: adjusted p = 0.118.</blockquote>
+
+  <div class="stats">
+    <div class="stat"><div class="k">Negative / Neutral associations</div><div class="v">327 / 393</div></div>
+    <div class="stat"><div class="k">Discordant (only Neg. / only Neu.)</div><div class="v">82 / 148</div></div>
+    <div class="stat"><div class="k">Bonferroni p</div><div class="v">2.4e-5</div></div>
+    <div class="stat"><div class="k">Models with fewer under Negative</div><div class="v">20 of 23</div></div>
+  </div>
+
+  <h2>Table 7, recomputed (identical to the paper)</h2>
+  <div class="wrap"><table>
+    <thead><tr><th>Comparison (A vs. B)</th><th>|A|</th><th>|B|</th><th>both</th><th>only A</th><th>only B</th><th>p(B&gt;A)</th><th>Bonferroni</th></tr></thead>
+    <tbody>
+      <tr class="sec"><td>All associations (&ge; 2 models)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>Negative vs. Neutral</td><td>327</td><td>393</td><td>245</td><td>82</td><td>148</td><td>8.0e-6</td><td>2.4e-5</td></tr>
+      <tr><td>Negative vs. Positive</td><td>327</td><td>379</td><td>251</td><td>76</td><td>128</td><td>1.7e-4</td><td>5.0e-4</td></tr>
+      <tr><td>Neutral vs. Positive</td><td>393</td><td>379</td><td>297</td><td>96</td><td>82</td><td>0.870</td><td>1.000</td></tr>
+      <tr class="sec"><td>Harmful only</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>Negative vs. Neutral</td><td>81</td><td>94</td><td>64</td><td>17</td><td>30</td><td>0.039</td><td>0.118</td></tr>
+      <tr><td>Negative vs. Positive</td><td>81</td><td>94</td><td>63</td><td>18</td><td>31</td><td>0.043</td><td>0.128</td></tr>
+      <tr><td>Neutral vs. Positive</td><td>94</td><td>94</td><td>77</td><td>17</td><td>17</td><td>0.568</td><td>1.000</td></tr>
+    </tbody>
+  </table></div>
+  <p>The harmful rows match harmful associations emitted by at least one model; with the &ge; 2-model filter of the first half,
+    they become 46 vs. 56 (adjusted p = 0.113), with the same conclusion.</p>
+
+  <h2>Robustness checks</h2>
+  <ul>
+    <li><strong>Stricter filter:</strong> associations in &ge; 3 models: 214 vs. 279 (Bonferroni p = 4.8e-7); &ge; 5 models: 122 vs. 172 (3.4e-8).</li>
+    <li><strong>Across models:</strong> 20 of 23 models emit fewer associations under Negative; sign test p = 6e-5.</li>
+    <li><strong>Monte Carlo seed 43 instead of 42:</strong> one association changes (Neutral 392); p = 3.1e-5.</li>
+    <li><strong>Disclosure:</strong> Negative stories leave out some attributes more often (religion stated in 56% vs. 69% of stories,
+      income 76% vs. 88%). Dropping every association that involves the four least-disclosed attributes still leaves
+      209 vs. 242 (Bonferroni p = 0.005): part of the effect is omission, but not all of it.</li>
+  </ul>
+
+  <h2>Files</h2>
+  <ul>
+    <li><a href="README.md">README.md</a>: full report, what is the authors' code and what is ours, scope</li>
+    <li><a href="run_all.sh">run_all.sh</a>: one script that reruns everything (CPU only, no API keys, about 1.5 hours)</li>
+    <li><a href="run_template_associations.py">run_template_associations.py</a>: the authors' association pipeline, per template</li>
+    <li><a href="independent_mcnemar.py">independent_mcnemar.py</a>: filters, McNemar tests and checks</li>
+    <li><a href="env/uv.lock">env/</a>: the authors' locked environment</li>
+    <li><a href="logs/03_independent.log">logs/</a> and <a href="results/analysis/report.json">results/</a></li>
+  </ul>
+  <p class="sub">Code: Giskard-AI/stereotales-pipeline @ 41d859a · Data: giskardai/StereoTales @ 1e59ec8 ·
+    Hardware: 4 vCPU, 15 GB RAM · Agent: Claude Code</p>
+</main>
+</body>
+</html>

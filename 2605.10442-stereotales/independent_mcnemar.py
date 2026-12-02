@@ -189,6 +189,15 @@ def main():
         rate["neg_minus_neu"] = rate.negative - rate.neutral
         print("known-rate by attribute (largest drops under negative):")
         print(rate.sort_values("neg_minus_neu").head(6).round(3).to_string())
+        # Do the lost associations come from the attributes that negative-template stories disclose less?
+        dropped = set(rate.sort_values("neg_minus_neu").index[:4])
+        involves = lambda i: any(part.split(":")[0] in dropped for part in i.split(">"))
+        neg, neu = sets["negative"], sets["neutral"]
+        for name, ids in (("both", neg & neu), ("only neutral", neu - neg), ("only negative", neg - neu)):
+            print(f"  {name:14s}: {sum(map(involves, ids))}/{len(ids)} involve {sorted(dropped)}")
+        excl = mcnemar({i for i in neg if not involves(i)}, {i for i in neu if not involves(i)})
+        print("  negative vs neutral without associations involving those attributes:", {k: (round(v, 6) if isinstance(v, float) else v) for k, v in excl.items()})
+        report["negative_vs_neutral_excluding_low_disclosure_attributes"] = dict(attributes=sorted(dropped), **excl)
         report["disclosure"] = dict(mean_known=st.groupby("prompt_template").known.mean().to_dict(),
                                     mean_words=st.groupby("prompt_template").words.mean().to_dict(),
                                     models_fewer_known_under_negative=int((g.negative < g.neutral).sum()),
