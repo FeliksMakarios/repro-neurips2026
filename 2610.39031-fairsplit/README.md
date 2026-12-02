@@ -124,7 +124,7 @@ Platt recalibration is a 1-D logistic regression on the logit of the score, fitt
 
 ## Agent trace
 
-The Claude Code session that produced this reproduction continues the one published at [makarios19/repro-neurips2026-agent-trace](https://huggingface.co/datasets/makarios19/repro-neurips2026-agent-trace), which covers the four earlier reproductions. Agent: Claude Code. The participant chose the paper and approved each step.
+The full Claude Code session that produced this reproduction (and the four other submitted ones) is published, redacted for personal data, at [makarios19/repro-neurips2026-agent-trace](https://huggingface.co/datasets/makarios19/repro-neurips2026-agent-trace). FairSplit is part 2 of `session_main.jsonl`. Agent: Claude Code. The participant chose the paper and approved each step; all runs were done by the agent in its CPU sandbox.
 
 ## Logs
 
