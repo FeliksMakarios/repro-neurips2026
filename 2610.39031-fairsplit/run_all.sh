@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Reproduce the FairSplit COMPAS claim (arXiv 2610.39031, Table 3) end to end. CPU only.
-# Needs git and uv. About 1 hour on 4 CPU cores; everything lands in ./rerun/.
+# Needs git and uv. About 1.5 hours on 4 CPU cores; everything lands in ./rerun/.
 set -euo pipefail
 cd "$(dirname "$0")"
 HERE=$PWD
@@ -44,6 +44,8 @@ PY
 # 5. Hyperparameter sweep (selection-rule check) and five extra seeds
 "$PY" "$HERE/run_predictions.py" sweep --code code --out preds 2>&1 | tee 03_predictions_sweep.log
 "$PY" "$HERE/run_predictions.py" main --code code --out preds_seeds5-9 --seeds 5 6 7 8 9 2>&1 | tee 04_predictions_seeds5-9.log
+"$PY" "$HERE/run_predictions.py" extra --code code --out preds 2>&1 | tee 07_predictions_extra.log
+"$PY" "$HERE/run_predictions.py" check --code code --out preds_seeds5-9 --seeds 5 6 7 8 9 2>&1 | tee 08_predictions_check_seeds5-9.log
 
 # 6. Independent analysis (numpy + pandas only; does not import the authors' code)
 CSV=code/data/compas/raw/compas-scores-two-years.csv

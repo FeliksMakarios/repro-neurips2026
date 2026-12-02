@@ -209,7 +209,7 @@ def main():
             g = aggregate(runs)
             rows.append(dict(method=m, config=t, passes=g["val_ap"][0] >= gate,
                              **{k: g[k][0] for k in ("val_ap", "val_dp", "val_abcc", "ap", "dp", "abcc",
-                                                     "abcc_platt", "abcc_rank")},
+                                                     "abcc_platt", "abcc_rank", "score_std")},
                              abcc_std=g["abcc"][1]))
         sw = pd.DataFrame(rows)
         sw.to_csv(os.path.join(a.out, "sweep.csv"), index=False)

@@ -11,6 +11,8 @@ Usage:
 
 `main` runs the four COMPAS configs the authors ship (the Table 10/11 hyperparameters).
 `sweep` runs a grid around each fairness method's selected value, for the selection-rule check.
+`extra` widens FairSplit's search (its other four hyperparameters) and adds HSIC lam=6400.
+`check` runs the HSIC configurations favoured by the selection rule (use with --seeds 5 6 7 8 9).
 """
 import argparse
 import json
@@ -31,6 +33,19 @@ SWEEP = {
     "fairsplit": [dict(rho_f=r) for r in (0.1, 0.2, 0.3, 0.5, 1.0)],
 }
 
+# Added after reading the sweep above, in which the paper's selection rule picks HSIC lam=3200:
+# FairSplit's other four hyperparameters, one at a time around Table 11 (as in the paper's
+# Sec. 4.5 sensitivity study), so that FairSplit gets a comparable search, and one larger HSIC lam.
+EXTRA = {
+    "fairsplit": ([dict(lambda_f=v) for v in (0.0025, 0.03, 0.1)]
+                  + [dict(lambda_s=v) for v in (0.05, 0.5, 1.0)]
+                  + [dict(rho_s=v) for v in (0.0, 0.05, 0.2)]
+                  + [dict(sigma=v) for v in (1.0, 5.0)]),
+    "hsic_ys": [dict(lam=6400, sigma=1.0)],
+}
+# Seeds 5-9 for the HSIC configurations that the selection rule favours.
+CHECK = {"hsic_ys": [dict(lam=l, sigma=1.0) for l in (1600, 3200)]}
+
 
 def tag(over):
     return "_".join(f"{k}{v:g}" for k, v in sorted(over.items())) or "default"
@@ -38,7 +53,7 @@ def tag(over):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("mode", choices=["main", "sweep"])
+    p.add_argument("mode", choices=["main", "sweep", "extra", "check"])
     p.add_argument("--code", required=True)
     p.add_argument("--out", required=True)
     p.add_argument("--seeds", type=int, nargs="*", default=SEEDS)
@@ -65,7 +80,8 @@ def main():
     if a.mode == "main":
         jobs = [(m, {}) for m in ("erm", "advdebias", "hsic_ys", "fairsplit")]
     else:
-        jobs = [(m, over) for m, grid in SWEEP.items() for over in grid]
+        grids = {"sweep": SWEEP, "extra": EXTRA, "check": CHECK}[a.mode]
+        jobs = [(m, over) for m, grid in grids.items() for over in grid]
 
     for method, over in jobs:
         raw = yaml.safe_load(open(os.path.join(code, "configs", "compas", f"{method}.yaml")))
