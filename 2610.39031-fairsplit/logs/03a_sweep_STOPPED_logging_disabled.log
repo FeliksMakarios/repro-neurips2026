@@ -1,0 +1,2 @@
+hsic_ys lam50_sigma1 seed 0 7s | test ap=69.31 abcc=7.43 dp=18.37 | val ap=68.59 dp=21.47
+hsic_ys lam50_sigma1 seed 1 6s | test ap=70.27 abcc=8.63 dp=23.93 | val ap=69.30 dp=16.40

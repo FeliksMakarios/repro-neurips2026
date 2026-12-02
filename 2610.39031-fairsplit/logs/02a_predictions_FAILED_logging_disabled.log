@@ -1,0 +1,21 @@
+erm default seed 0 4s | test ap=70.33 abcc=15.44 dp=32.47 | val ap=69.14 dp=35.58
+erm default seed 1 4s | test ap=71.81 abcc=16.85 dp=34.16 | val ap=70.11 dp=35.26
+erm default seed 2 4s | test ap=68.37 abcc=19.86 dp=36.64 | val ap=71.42 dp=37.87
+erm default seed 3 4s | test ap=70.21 abcc=17.98 dp=34.27 | val ap=71.18 dp=28.61
+erm default seed 4 4s | test ap=64.71 abcc=19.28 dp=40.60 | val ap=73.67 dp=37.35
+advdebias default seed 0 2s | test ap=69.90 abcc=15.07 dp=29.16 | val ap=69.09 dp=29.08
+advdebias default seed 1 2s | test ap=71.46 abcc=17.41 dp=34.27 | val ap=69.43 dp=36.84
+advdebias default seed 2 2s | test ap=69.04 abcc=12.76 dp=23.46 | val ap=69.46 dp=16.90
+advdebias default seed 3 2s | test ap=68.95 abcc=9.90 dp=16.65 | val ap=70.06 dp=12.39
+advdebias default seed 4 2s | test ap=64.02 abcc=14.17 dp=33.04 | val ap=73.66 dp=25.53
+hsic_ys default seed 0 8s | test ap=68.88 abcc=6.02 dp=15.33 | val ap=67.84 dp=21.49
+hsic_ys default seed 1 7s | test ap=69.91 abcc=6.94 dp=23.51 | val ap=69.25 dp=13.82
+hsic_ys default seed 2 6s | test ap=68.24 abcc=6.60 dp=25.43 | val ap=70.48 dp=18.95
+hsic_ys default seed 3 6s | test ap=69.16 abcc=6.31 dp=12.90 | val ap=69.72 dp=12.47
+hsic_ys default seed 4 7s | test ap=63.31 abcc=7.55 dp=21.59 | val ap=72.62 dp=18.27
+fairsplit default seed 0 17s | test ap=68.42 abcc=1.66 dp=22.07 | val ap=67.52 dp=23.73
+fairsplit default seed 1 17s | test ap=63.45 abcc=5.75 dp=29.36 | val ap=63.36 dp=24.50
+fairsplit default seed 2 16s | test ap=66.31 abcc=1.62 dp=30.64 | val ap=66.72 dp=23.43
+fairsplit default seed 3 17s | test ap=68.34 abcc=2.24 dp=20.81 | val ap=70.53 dp=15.94
+fairsplit default seed 4 18s | test ap=60.90 abcc=1.99 dp=12.02 | val ap=70.30 dp=16.66
+torch 2.9.1+cu128 threads 4

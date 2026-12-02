@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FairSplit Reproduction</title>
+<style>
+  :root {
+    --bg: #fbfaf7; --fg: #1d2230; --muted: #5d6475; --line: #e3e0d8; --card: #ffffff;
+    --bad: #b42318; --bad-bg: #fdecea; --accent: #2f55d4; --code: #f1efe9; --hi: #fff4cc;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #14161c; --fg: #e8e9ee; --muted: #a3a8b6; --line: #2c3040; --card: #1b1e26;
+      --bad: #f2867a; --bad-bg: #3a1a18; --accent: #8ea6ff; --code: #232733; --hi: #3a3215;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #14161c; --fg: #e8e9ee; --muted: #a3a8b6; --line: #2c3040; --card: #1b1e26;
+    --bad: #f2867a; --bad-bg: #3a1a18; --accent: #8ea6ff; --code: #232733; --hi: #3a3215;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 920px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 1.7rem; line-height: 1.25; margin: 0 0 6px; }
+  h2 { font-size: 1.2rem; margin: 36px 0 10px; }
+  p { margin: 8px 0; }
+  a { color: var(--accent); }
+  .sub { color: var(--muted); margin: 0 0 20px; }
+  .verdict { display: flex; gap: 14px; align-items: flex-start; background: var(--bad-bg);
+             border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin: 18px 0; }
+  .badge { flex: none; background: var(--bad); color: var(--bg); font-weight: 700; letter-spacing: .04em;
+           border-radius: 8px; padding: 4px 10px; font-size: .85rem; }
+  blockquote { margin: 12px 0; padding: 10px 16px; border-left: 3px solid var(--line);
+               background: var(--card); border-radius: 0 8px 8px 0; color: var(--muted); }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 16px 0; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+  .stat .k { font-size: .8rem; color: var(--muted); }
+  .stat .v { font-size: 1.25rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+  table { border-collapse: collapse; width: 100%; font-size: .92rem; font-variant-numeric: tabular-nums; }
+  th, td { padding: 8px 10px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  th:first-child, td:first-child, th:nth-child(2), td:nth-child(2) { text-align: left; }
+  th { font-weight: 600; color: var(--muted); }
+  tr:last-child td { border-bottom: 0; }
+  tr.pick td { background: var(--hi); font-weight: 600; }
+  code { background: var(--code); border-radius: 5px; padding: 1px 5px; font-size: .9em; }
+  ul, ol { padding-left: 20px; }
+  li { margin: 4px 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Reproduction: FairSplit on COMPAS (arXiv 2610.39031)</h1>
+  <p class="sub"><em>FairSplit: Decomposing the Embedding Space for Fair Classification</em>,
+    Shkabrii, Beer, Sadikaj and Plant, NeurIPS 2026 · <a href="https://arxiv.org/abs/2610.39031">arXiv</a> ·
+    <a href="https://github.com/shkabrii/fairsplit">code</a> · <a href="https://github.com/propublica/compas-analysis">data</a></p>
+
+  <div class="verdict">
+    <span class="badge">FALSIFIED</span>
+    <div>Table 3 reproduces with the shipped configurations, but under the paper's own selection rule
+      (val AP ≥ 95% of ERM's, lowest val ΔDP), a wider search over HSIC's λ selects a baseline with
+      <strong>lower</strong> ABCC than FairSplit, on two independent sets of 5 seeds.</div>
+  </div>
+
+  <blockquote>Claim: on COMPAS with a 4-group (gender × age) sensitive attribute, FairSplit attains ABCC 1.2 ± 0.4,
+    below HSIC(Y, S) 6.7 ± 0.7, AdvDebias 13.9 ± 3.1 and ERM 17.9 ± 1.8, with all methods at ≥95% of ERM's validation AP.</blockquote>
+
+  <div class="stats">
+    <div class="stat"><div class="k">ABCC, shipped configs: FairSplit / HSIC</div><div class="v">2.1 / 6.7</div></div>
+    <div class="stat"><div class="k">ABCC, paper's rule on wider search</div><div class="v">1.07 / 0.57</div></div>
+    <div class="stat"><div class="k">Same, seeds 5–9</div><div class="v">1.32 / 0.50</div></div>
+    <div class="stat"><div class="k">Score std: FairSplit / HSIC (shipped)</div><div class="v">4.7 / 14.1</div></div>
+  </div>
+
+  <h2>1. Shipped configurations reproduce Table 3</h2>
+  <div class="wrap"><table>
+    <thead><tr><th>Method</th><th></th><th>ABCC (ours / paper)</th><th>AP (ours / paper)</th><th>val AP</th><th>ABCC, seeds 5–9</th></tr></thead>
+    <tbody>
+      <tr><td>ERM</td><td></td><td>18.0 ± 1.6 / 17.9 ± 1.8</td><td>69.1 / 69.1</td><td>71.14</td><td>18.6 ± 2.0</td></tr>
+      <tr><td>AdvDebias</td><td></td><td>13.5 ± 3.2 / 13.9 ± 3.1</td><td>68.4 / 68.4</td><td>70.35</td><td>15.6 ± 3.0</td></tr>
+      <tr><td>HSIC(Y, S)</td><td></td><td>6.7 ± 0.4 / 6.7 ± 0.7</td><td>68.0 / 67.9</td><td>69.97</td><td>7.2 ± 1.3</td></tr>
+      <tr><td>FairSplit</td><td></td><td>2.1 ± 0.9 / 1.2 ± 0.4</td><td>67.1 / 66.8</td><td>68.83</td><td>2.0 ± 0.5</td></tr>
+    </tbody>
+  </table></div>
+  <p>Authors' code, configs and <code>uv.lock</code>, CPU, seeds 0–4. AP gate (95% of ERM's val AP): 67.59; all pass.
+    Our wrapper that saves predictions reproduces <code>train.py</code> bit for bit, and our own metric code agrees with
+    theirs to 0.001 points.</p>
+
+  <h2>2. The paper's selection rule on a wider search</h2>
+  <div class="wrap"><table>
+    <thead><tr><th>Method</th><th>Config</th><th>val AP</th><th>val ΔDP</th><th>test ABCC</th><th>test AP</th><th>ABCC, seeds 5–9</th></tr></thead>
+    <tbody>
+      <tr><td>HSIC(Y, S)</td><td>λ = 200 (paper's pick)</td><td>69.97</td><td>17.14</td><td>6.68 ± 0.42</td><td>68.03</td><td>7.21 ± 1.29</td></tr>
+      <tr><td>HSIC(Y, S)</td><td>λ = 1600</td><td>69.48</td><td>15.10</td><td>1.23 ± 0.19</td><td>67.20</td><td>1.14 ± 0.35</td></tr>
+      <tr class="pick"><td>HSIC(Y, S)</td><td>λ = 3200 (rule's pick)</td><td>67.78</td><td>11.00</td><td>0.57 ± 0.15</td><td>65.79</td><td>0.50 ± 0.18</td></tr>
+      <tr><td>FairSplit</td><td>Table 11 (paper's pick)</td><td>68.83</td><td>25.84</td><td>2.11 ± 0.94</td><td>67.13</td><td>2.00 ± 0.48</td></tr>
+      <tr class="pick"><td>FairSplit</td><td>σ = 1 (rule's pick)</td><td>68.01</td><td>15.89</td><td>1.07 ± 0.50</td><td>66.23</td><td>1.32 ± 0.44</td></tr>
+    </tbody>
+  </table></div>
+  <p>15 HSIC and 16 FairSplit settings, 5 seeds each. The paper lists only its selected values, not its grids.
+    HSIC λ = 3200 clears the gate narrowly (67.78 vs 67.59); λ = 1600 clears it with room and still beats FairSplit.</p>
+
+  <h2>3. Much of the gap is score spread</h2>
+  <div class="wrap"><table>
+    <thead><tr><th>Method</th><th></th><th>ABCC</th><th>after Platt recalibration</th><th>on pooled ranks</th><th>score std</th></tr></thead>
+    <tbody>
+      <tr><td>ERM</td><td></td><td>18.0</td><td>18.9</td><td>30.0</td><td>19.4</td></tr>
+      <tr><td>AdvDebias</td><td></td><td>13.5</td><td>13.1</td><td>22.9</td><td>19.9</td></tr>
+      <tr><td>HSIC(Y, S)</td><td></td><td>6.7</td><td>9.0</td><td>16.5</td><td>14.1</td></tr>
+      <tr><td>FairSplit</td><td></td><td>2.1</td><td>7.1</td><td>21.6</td><td>4.7</td></tr>
+    </tbody>
+  </table></div>
+  <p>ABCC is measured in probability units, so squeezing scores towards their mean lowers it while AP (the utility gate)
+    is unchanged. FairSplit's scores are compressed; after recalibration its lead over HSIC shrinks to 1.9 points, and on
+    ranks it is behind.</p>
+
+  <h2>Files</h2>
+  <ul>
+    <li><a href="README.md">README.md</a>: full report, scope and other observations</li>
+    <li><a href="run_all.sh">run_all.sh</a>: one script that reruns everything (CPU only, about 1.5 hours)</li>
+    <li><a href="run_predictions.py">run_predictions.py</a>: runs the authors' training and saves predictions</li>
+    <li><a href="independent_analysis.py">independent_analysis.py</a>: data check, own metrics, selection rule, scale checks</li>
+    <li><a href="env/uv.lock">env/</a>: the authors' locked environment</li>
+    <li><a href="logs/01_official_train.log">logs/</a>: every run, including our failed first wrapper run</li>
+    <li><a href="results/analysis_seeds0-4/sweep.csv">results/</a>: per-seed outputs, sweep tables, all predictions</li>
+    <li><a href="https://huggingface.co/datasets/makarios19/repro-neurips2026-agent-trace">Agent trace</a> (Claude Code session)</li>
+  </ul>
+  <p class="sub">Code: shkabrii/fairsplit @ 77ba88b · Data: propublica/compas-analysis @ bafff5d ·
+    Hardware: 4 vCPU, 15 GB RAM, no GPU · Agent: Claude Code</p>
+</main>
+</body>
+</html>

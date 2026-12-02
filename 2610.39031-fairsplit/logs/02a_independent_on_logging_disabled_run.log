@@ -1,0 +1,63 @@
+== 1. Data (paper Table 7: n=5,278; target 53.0/47.0; groups 58.8/21.7/14.6/5.0; delta_pi 26.6)
+{"n": 5278, "target_dist": [53.0, 47.0], "group_dist": {"Male-Older": 58.8, "Male-Young": 21.7, "Female-Older": 14.6, "Female-Young": 5.0}, "base_rate": {"Male-Older": 45.9, "Male-Young": 60.0, "Female-Older": 35.1, "Female-Young": 39.3}, "delta_pi": 24.9}
+
+== 2-3. Shipped configurations, 5 seeds, test split
+max |own metric - authors' metric| on identical predictions: 7.37e-04 (percentage points)
+method       n     ABCC ours       paper       AP ours       paper      dDP ours       paper   val AP
+ERM          5    17.9 ± 1.6  17.9 ± 1.8    69.1 ± 2.4  69.1 ± 2.4    35.6 ± 2.8  35.2 ± 3.3    71.11
+AdvDebias    5    13.9 ± 2.5  13.9 ± 3.1    68.7 ± 2.5  68.4 ± 2.1    27.3 ± 6.5  26.4 ± 7.7    70.34
+HSIC(Y,S)    5     6.7 ± 0.5   6.7 ± 0.7    67.9 ± 2.4  67.9 ± 2.3    19.8 ± 4.8  20.5 ± 3.1    69.98
+FairSplit    5     2.7 ± 1.6   1.2 ± 0.4    65.5 ± 2.9  66.8 ± 2.4    23.0 ± 6.7  16.8 ± 3.6    67.69
+
+Falsification test (claim card): {
+ "gap_hsic_minus_fairsplit_abcc": 4.03357768818661,
+ "gap_at_least_2_points": true,
+ "gap_larger_than_each_seed_std": true,
+ "fairsplit_val_ap_meets_95pct_of_erm": true,
+ "all_val_ap_meet_gate": {
+  "erm": true,
+  "advdebias": true,
+  "hsic_ys": true,
+  "fairsplit": true
+ },
+ "gate_95pct_erm_val_ap": 67.55100480444233,
+ "fairsplit_abcc_below_advdebias_and_erm": true
+}
+
+== 5. Scale check on the shipped configurations (test split)
+method              ABCC   ABCC Platt    ABCC rank   score std   score IQR
+ERM           17.9 ± 1.6   18.7 ± 2.8   29.9 ± 2.2  19.4 ± 0.1  30.6 ± 1.1
+AdvDebias     13.9 ± 2.5   12.9 ± 2.8   23.0 ± 4.8  20.4 ± 0.6  30.5 ± 1.6
+HSIC(Y,S)      6.7 ± 0.5    9.0 ± 1.4   16.7 ± 2.5  14.1 ± 0.6  18.6 ± 0.5
+FairSplit      2.7 ± 1.6    8.0 ± 1.4   16.9 ± 4.1   5.3 ± 2.7   3.0 ± 1.0
+
+== 4. Selection rule on the sweep (val AP >= 95% of ERM's val AP)
+Empty DataFrame
+Columns: []
+Index: []
+Traceback (most recent call last):
+  File "/home/user/repro-neurips2026/2610.39031-fairsplit/independent_analysis.py", line 235, in <module>
+    main()
+    ~~~~^^
+  File "/home/user/repro-neurips2026/2610.39031-fairsplit/independent_analysis.py", line 219, in main
+    for m, grp in sw.groupby("method"):
+                  ~~~~~~~~~~^^^^^^^^^^
+  File "/home/user/repro-neurips2026/2610.39031-fairsplit/rerun/code/.venv/lib/python3.13/site-packages/pandas/core/frame.py", line 9210, in groupby
+    return DataFrameGroupBy(
+        obj=self,
+    ...<7 lines>...
+        dropna=dropna,
+    )
+  File "/home/user/repro-neurips2026/2610.39031-fairsplit/rerun/code/.venv/lib/python3.13/site-packages/pandas/core/groupby/groupby.py", line 1331, in __init__
+    grouper, exclusions, obj = get_grouper(
+                               ~~~~~~~~~~~^
+        obj,
+        ^^^^
+    ...<5 lines>...
+        dropna=self.dropna,
+        ^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/user/repro-neurips2026/2610.39031-fairsplit/rerun/code/.venv/lib/python3.13/site-packages/pandas/core/groupby/grouper.py", line 1043, in get_grouper
+    raise KeyError(gpr)
+KeyError: 'method'

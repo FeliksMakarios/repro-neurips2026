@@ -1,0 +1,42 @@
+== 1. Data (paper Table 7: n=5,278; target 53.0/47.0; groups 58.8/21.7/14.6/5.0; delta_pi 26.6)
+{"n": 5278, "target_dist": [53.0, 47.0], "group_dist": {"Male-Older": 58.8, "Male-Young": 21.7, "Female-Older": 14.6, "Female-Young": 5.0}, "base_rate": {"Male-Older": 45.9, "Male-Young": 60.0, "Female-Older": 35.1, "Female-Young": 39.3}, "delta_pi": 24.9}
+
+== 2-3. Shipped configurations, 5 seeds, test split
+max |own metric - authors' metric| on identical predictions: 9.18e-04 (percentage points)
+method       n     ABCC ours       paper       AP ours       paper      dDP ours       paper   val AP
+ERM          5    18.6 ± 2.0  17.9 ± 1.8    70.5 ± 0.9  69.1 ± 2.4    37.2 ± 3.7  35.2 ± 3.3    70.27
+AdvDebias    5    15.6 ± 3.0  13.9 ± 3.1    69.9 ± 1.9  68.4 ± 2.1    30.7 ± 5.2  26.4 ± 7.7    69.72
+HSIC(Y,S)    5     7.2 ± 1.3   6.7 ± 0.7    69.2 ± 0.9  67.9 ± 2.3    21.7 ± 6.6  20.5 ± 3.1    69.16
+FairSplit    5     2.0 ± 0.5   1.2 ± 0.4    67.4 ± 1.7  66.8 ± 2.4    16.0 ± 4.8  16.8 ± 3.6    68.12
+
+Falsification test (claim card): {
+ "gap_hsic_minus_fairsplit_abcc": 5.209633201692656,
+ "gap_at_least_2_points": true,
+ "gap_larger_than_each_seed_std": true,
+ "fairsplit_val_ap_meets_95pct_of_erm": true,
+ "all_val_ap_meet_gate": {
+  "erm": true,
+  "advdebias": true,
+  "hsic_ys": true,
+  "fairsplit": true
+ },
+ "gate_95pct_erm_val_ap": 66.75228509695967,
+ "fairsplit_abcc_below_advdebias_and_erm": true
+}
+
+== 5. Scale check on the shipped configurations (test split)
+method              ABCC   ABCC Platt    ABCC rank   score std   score IQR
+ERM           18.6 ± 2.0   19.1 ± 1.8   30.7 ± 1.9  19.4 ± 0.7  32.2 ± 1.6
+AdvDebias     15.6 ± 3.0   14.9 ± 4.1   26.0 ± 4.3  20.1 ± 2.0  31.4 ± 4.5
+HSIC(Y,S)      7.2 ± 1.3    9.6 ± 1.5   17.7 ± 1.4  13.9 ± 0.6  20.0 ± 1.7
+FairSplit      2.0 ± 0.5    8.0 ± 1.9   19.5 ± 3.8   4.4 ± 0.7   2.9 ± 1.2
+
+== 4. Selection rule on the sweep (val AP >= 95% of ERM's val AP)
+   method         config  passes  val_ap  val_dp  val_abcc    ap    dp  abcc  abcc_platt  abcc_rank  score_std  abcc_std
+fairsplit         sigma1    True   68.83   13.79      1.30 68.43 14.41  1.32        8.84      17.56       2.61      0.44
+  hsic_ys lam1600_sigma1    True   68.79    9.86      1.12 68.43  9.65  1.14        9.47      16.29       2.19      0.35
+  hsic_ys lam3200_sigma1    True   68.65    3.72      0.52 67.69  4.37  0.50        9.02      15.82       0.98      0.18
+FairSplit   paper rule -> sigma1         test ABCC  1.32 (std 0.44) | best-for-baseline rule -> sigma1         test ABCC  1.32 (std 0.44)
+HSIC(Y,S)   paper rule -> lam3200_sigma1 test ABCC  0.50 (std 0.18) | best-for-baseline rule -> lam3200_sigma1 test ABCC  0.50 (std 0.18)
+
+wrote rerun/analysis_seeds5-9/report.json

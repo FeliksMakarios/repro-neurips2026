@@ -43,8 +43,9 @@ EXTRA = {
                   + [dict(sigma=v) for v in (1.0, 5.0)]),
     "hsic_ys": [dict(lam=6400, sigma=1.0)],
 }
-# Seeds 5-9 for the HSIC configurations that the selection rule favours.
-CHECK = {"hsic_ys": [dict(lam=l, sigma=1.0) for l in (1600, 3200)]}
+# Seeds 5-9 for the configurations that the selection rule picks on the wider search
+# (FairSplit sigma=1 was added once the `extra` search had picked it).
+CHECK = {"hsic_ys": [dict(lam=l, sigma=1.0) for l in (1600, 3200)], "fairsplit": [dict(sigma=1.0)]}
 
 
 def tag(over):

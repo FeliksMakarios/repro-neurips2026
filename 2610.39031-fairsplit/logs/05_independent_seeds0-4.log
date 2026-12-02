@@ -1,0 +1,77 @@
+== 1. Data (paper Table 7: n=5,278; target 53.0/47.0; groups 58.8/21.7/14.6/5.0; delta_pi 26.6)
+{"n": 5278, "target_dist": [53.0, 47.0], "group_dist": {"Male-Older": 58.8, "Male-Young": 21.7, "Female-Older": 14.6, "Female-Young": 5.0}, "base_rate": {"Male-Older": 45.9, "Male-Young": 60.0, "Female-Older": 35.1, "Female-Young": 39.3}, "delta_pi": 24.9}
+
+== 2-3. Shipped configurations, 5 seeds, test split
+max |own metric - authors' metric| on identical predictions: 1.05e-03 (percentage points)
+method       n     ABCC ours       paper       AP ours       paper      dDP ours       paper   val AP
+ERM          5    18.0 ± 1.6  17.9 ± 1.8    69.1 ± 2.4  69.1 ± 2.4    35.6 ± 3.7  35.2 ± 3.3    71.14
+AdvDebias    5    13.5 ± 3.2  13.9 ± 3.1    68.4 ± 2.1  68.4 ± 2.1    25.9 ± 7.9  26.4 ± 7.7    70.35
+HSIC(Y,S)    5     6.7 ± 0.4   6.7 ± 0.7    68.0 ± 2.3  67.9 ± 2.3    19.7 ± 4.6  20.5 ± 3.1    69.97
+FairSplit    5     2.1 ± 0.9   1.2 ± 0.4    67.1 ± 3.1  66.8 ± 2.4    25.8 ± 9.9  16.8 ± 3.6    68.83
+
+Falsification test (claim card): {
+ "gap_hsic_minus_fairsplit_abcc": 4.5717600640076785,
+ "gap_at_least_2_points": true,
+ "gap_larger_than_each_seed_std": true,
+ "fairsplit_val_ap_meets_95pct_of_erm": true,
+ "all_val_ap_meet_gate": {
+  "erm": true,
+  "advdebias": true,
+  "hsic_ys": true,
+  "fairsplit": true
+ },
+ "gate_95pct_erm_val_ap": 67.58636795378774,
+ "fairsplit_abcc_below_advdebias_and_erm": true
+}
+
+== 5. Scale check on the shipped configurations (test split)
+method              ABCC   ABCC Platt    ABCC rank   score std   score IQR
+ERM           18.0 ± 1.6   18.9 ± 2.8   30.0 ± 2.2  19.4 ± 0.1  30.8 ± 1.0
+AdvDebias     13.5 ± 3.2   13.1 ± 3.9   22.9 ± 5.4  19.9 ± 0.4  30.0 ± 1.3
+HSIC(Y,S)      6.7 ± 0.4    9.0 ± 1.2   16.5 ± 2.0  14.1 ± 0.4  18.5 ± 0.7
+FairSplit      2.1 ± 0.9    7.1 ± 1.1   21.6 ± 4.6   4.7 ± 2.0   3.4 ± 2.0
+
+== 4. Selection rule on the sweep (val AP >= 95% of ERM's val AP)
+   method         config  passes  val_ap  val_dp  val_abcc    ap    dp  abcc  abcc_platt  abcc_rank  score_std  abcc_std
+advdebias         lam0.2    True   70.57   29.51     16.49 68.86 31.94 18.02       16.45      27.58      21.11      1.81
+advdebias         lam0.5    True   70.52   27.18     14.45 68.84 29.49 15.88       15.06      25.94      20.49      2.63
+advdebias           lam1    True   70.35   23.14     12.08 68.43 25.90 13.55       13.08      22.93      19.91      3.17
+advdebias          lam10   False   63.65   34.16     19.16 61.53 35.22 19.70        8.85      26.83      17.78     20.83
+advdebias           lam2    True   69.81   26.67     13.83 67.90 28.93 15.18       13.49      23.61      20.56      4.10
+advdebias           lam5   False   66.30   33.02     18.39 64.60 36.05 19.28       12.11      28.36      19.02     15.18
+fairsplit lambda_f0.0025    True   67.77   30.69      1.83 66.58 31.22  2.00        7.47      23.37       4.43      0.62
+fairsplit   lambda_f0.03   False   67.15   26.13      1.72 65.27 28.53  1.78        7.33      20.30       4.00      0.80
+fairsplit    lambda_f0.1   False   66.45   12.62      1.03 65.13 12.65  1.11        6.11      19.14       2.93      0.34
+fairsplit   lambda_s0.05    True   68.34   31.80      3.03 66.87 30.26  3.00        8.15      20.92       6.27      0.68
+fairsplit    lambda_s0.5   False   66.77   12.91      1.24 65.17 12.94  1.35        9.18      24.09       2.90      0.94
+fairsplit      lambda_s1   False   62.09   16.68      0.84 60.33 15.77  0.90        9.79      25.71       1.28      0.69
+fairsplit       rho_f0.1    True   69.58   28.39      1.94 67.93 28.26  1.85        7.34      23.90       4.39      0.50
+fairsplit       rho_f0.2    True   69.33   28.81      1.99 67.47 28.71  2.03        8.08      22.32       4.44      0.46
+fairsplit       rho_f0.3    True   68.83   25.84      1.95 67.13 25.76  2.11        7.14      21.59       4.74      0.94
+fairsplit       rho_f0.5   False   67.32   21.02      2.30 65.44 20.65  2.45        7.85      22.85       4.74      1.74
+fairsplit         rho_f1   False   67.02   24.79      1.85 65.73 24.70  2.00        7.58      21.03       4.20      1.11
+fairsplit         rho_s0    True   68.58   32.49      1.77 67.57 30.96  1.75        7.96      24.34       3.86      0.40
+fairsplit      rho_s0.05    True   69.01   18.74      2.10 66.80 18.46  2.19        7.01      19.77       4.88      0.84
+fairsplit       rho_s0.2    True   68.26   23.97      1.79 66.64 23.94  1.73        7.02      18.70       3.95      0.59
+fairsplit         sigma1    True   68.01   15.89      0.99 66.23 16.35  1.07        7.36      21.36       2.43      0.50
+fairsplit         sigma5    True   68.88   30.08      1.99 66.86 30.06  2.09        8.27      19.08       4.25      1.10
+  hsic_ys  lam100_sigma1    True   70.07   17.01      6.96 68.10 20.81  7.87        9.11      16.07      16.46      0.43
+  hsic_ys  lam100_sigma5    True   70.59   19.02     10.57 68.50 22.11 11.69       12.18      21.50      18.85      1.02
+  hsic_ys lam1600_sigma1    True   69.48   15.10      1.20 67.20 16.50  1.23        9.43      16.69       2.39      0.19
+  hsic_ys lam1600_sigma5    True   70.58   18.63      7.88 68.32 22.55  8.67       10.01      19.35      16.91      0.55
+  hsic_ys  lam200_sigma1    True   69.97   17.14      5.93 68.03 19.65  6.68        9.01      16.49      14.11      0.42
+  hsic_ys  lam200_sigma5    True   70.49   18.67      9.31 68.34 21.30 10.35       10.81      19.66      18.68      0.92
+  hsic_ys lam3200_sigma1    True   67.78   11.00      0.56 65.79 12.42  0.57        6.91      13.83       1.25      0.15
+  hsic_ys lam3200_sigma5    True   70.47   18.91      7.39 68.20 22.59  8.07       10.19      20.15      15.36      0.45
+  hsic_ys  lam400_sigma1    True   70.05   18.99      4.61 67.93 20.11  4.86        9.26      18.11      10.10      0.58
+  hsic_ys  lam400_sigma5    True   70.46   18.04      8.75 68.28 20.57  9.64       10.20      18.77      18.41      0.75
+  hsic_ys   lam50_sigma1    True   70.12   18.04      7.76 68.12 21.60  8.66        9.40      16.21      17.64      0.64
+  hsic_ys   lam50_sigma5    True   70.77   22.88     12.23 68.70 25.36 13.35       13.91      23.84      19.00      1.15
+  hsic_ys lam6400_sigma1   False   64.79    8.94      0.40 63.18  9.53  0.38        4.53      11.28       0.97      0.13
+  hsic_ys  lam800_sigma1    True   69.98   17.60      2.90 67.74 19.36  2.96        9.95      18.55       5.75      0.35
+  hsic_ys  lam800_sigma5    True   70.52   17.92      8.35 68.31 22.26  9.15        9.96      18.87      17.91      0.67
+AdvDebias   paper rule -> lam1           test ABCC 13.55 (std 3.17) | best-for-baseline rule -> lam1           test ABCC 13.55 (std 3.17)
+FairSplit   paper rule -> sigma1         test ABCC  1.07 (std 0.50) | best-for-baseline rule -> sigma1         test ABCC  1.07 (std 0.50)
+HSIC(Y,S)   paper rule -> lam3200_sigma1 test ABCC  0.57 (std 0.15) | best-for-baseline rule -> lam3200_sigma1 test ABCC  0.57 (std 0.15)
+
+wrote rerun/analysis_seeds0-4/report.json
