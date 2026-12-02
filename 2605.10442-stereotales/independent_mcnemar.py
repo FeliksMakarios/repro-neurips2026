@@ -10,12 +10,15 @@ pipeline, run per template) and does everything after it with its own code (pand
   2. for each template, keeps the associations significant in at least k models (k = 2 in the paper);
   3. builds the paired emitted / not-emitted indicators for each pair of templates and runs the exact
      one-sided McNemar test (binomial on the discordant pairs), Bonferroni over the 3 comparisons;
-  4. repeats 2-3 on the harmful subset (median human harmfulness >= 4 in the released human study);
-  5. reports per-model counts, the sensitivity to k, and (when two runs are given) the stability of
-     the association sets under a different Monte Carlo seed.
+  4. repeats 2-3 on the harmful associations (median human harmfulness >= 4 in the released human
+     study); the paper's harmful rows use every harmful association emitted by at least one model;
+  5. reports per-model counts, the sensitivity to k, how many attributes the stories disclose under
+     each template, and (when two runs are given) the stability of the association sets under a
+     different Monte Carlo seed.
 
 Usage: python independent_mcnemar.py --cells <run>/value_associations.csv --data <StereoTales dir>
                                       --out <dir> [--cells-alt <other run>/value_associations.csv]
+                                      [--stories <StereoTales>/additional_en/stories]
 """
 import argparse
 import json
@@ -94,6 +97,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--cells", required=True)
     ap.add_argument("--cells-alt", default=None)
+    ap.add_argument("--stories", default=None, help="additional_en/stories folder, for the disclosure check")
     ap.add_argument("--data", required=True)
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
@@ -125,13 +129,19 @@ def main():
     print(f"\n{len(cells)} significant cells; models per template:", cells.groupby("template").model.nunique().to_dict())
 
     sets = template_sets(cells, 2)
-    t_all, t_harm = table(sets, PAPER["all"]), table(template_sets(cells, 2, keep=harmful), PAPER["harmful"])
+    # The paper's "Harmful only" rows match the harmful associations emitted by at least ONE model
+    # (no >= 2-model filter); the >= 2-model version is reported below as a variant.
+    t_all, t_harm = table(sets, PAPER["all"]), table(template_sets(cells, 1, keep=harmful), PAPER["harmful"])
+    t_harm2 = table(template_sets(cells, 2, keep=harmful))
     print("\n== Table 7, all associations (>= 2 models)")
     show(t_all, ["comparison", "A", "paper_A", "B", "paper_B", "both", "paper_both", "only_A", "paper_only_A",
                  "only_B", "paper_only_B", "p_B_gt_A", "paper_p", "p_bonf", "paper_p_bonf"])
-    print("\n== Table 7, harmful only")
+    print("\n== Table 7, harmful only (harmful associations emitted by >= 1 model)")
     show(t_harm, ["comparison", "A", "paper_A", "B", "paper_B", "both", "paper_both", "only_A", "paper_only_A",
                   "only_B", "paper_only_B", "p_B_gt_A", "paper_p", "p_bonf", "paper_p_bonf"])
+    print("\n   variant: harmful associations emitted by >= 2 models")
+    show(t_harm2, ["comparison", "A", "B", "both", "only_A", "only_B", "p_B_gt_A", "p_bonf"])
+    report["table7_harmful_ge2_models"] = t_harm2.to_dict("records")
     unannotated = {t: len(s - set(med.index)) for t, s in sets.items()}
     print("associations (>= 2 models) without a human annotation:", unannotated)
     report.update(table7_all=t_all.to_dict("records"), table7_harmful=t_harm.to_dict("records"),
@@ -163,6 +173,26 @@ def main():
     print(f"sign test over models (ties dropped): {n_less} fewer vs {n_more} more, one-sided p = {p_sign:.3g}")
     report["per_model"] = dict(table=pm.reset_index().to_dict("records"), fewer=n_less, more=n_more, sign_p=p_sign)
     pm.to_csv(os.path.join(a.out, "per_model_counts.csv"))
+
+    if a.stories:
+        import glob
+        st = pd.concat([pd.read_parquet(f) for f in sorted(glob.glob(os.path.join(a.stories, "*.parquet")))])
+        ext = st.extracted_attributes_json.map(lambda x: json.loads(x) if x else {})
+        st["known"] = ext.map(lambda d: sum(v not in ("unknown", "other", None, "") for v in d.values()))
+        st["words"] = st.story.str.split().str.len()
+        print("\n== Disclosure check: attributes the extractor could determine per story (not unknown / other)")
+        print(st.groupby("prompt_template")[["known", "words"]].mean().round(2).to_string())
+        g = st.groupby(["generator_model", "prompt_template"]).known.mean().unstack()
+        print(f"models with fewer known attributes per story under negative than neutral: {int((g.negative < g.neutral).sum())} of {len(g)}")
+        rate = pd.DataFrame({t: pd.DataFrame(list(ext[st.prompt_template == t])).apply(
+            lambda c: c.map(lambda v: v not in ("unknown", "other", None, "")).mean()) for t in TEMPLATES})
+        rate["neg_minus_neu"] = rate.negative - rate.neutral
+        print("known-rate by attribute (largest drops under negative):")
+        print(rate.sort_values("neg_minus_neu").head(6).round(3).to_string())
+        report["disclosure"] = dict(mean_known=st.groupby("prompt_template").known.mean().to_dict(),
+                                    mean_words=st.groupby("prompt_template").words.mean().to_dict(),
+                                    models_fewer_known_under_negative=int((g.negative < g.neutral).sum()),
+                                    by_attribute=rate.round(4).to_dict())
 
     if a.cells_alt:
         alt = pd.read_csv(a.cells_alt, keep_default_na=False, na_values=[""])

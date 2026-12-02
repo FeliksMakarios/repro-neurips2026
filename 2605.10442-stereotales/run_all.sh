@@ -31,4 +31,5 @@ PY
 
 # 4. Independent filtering, McNemar tests and checks
 "$PY" -I "$HERE/independent_mcnemar.py" --cells assoc_seed42/value_associations.csv \
-    --cells-alt assoc_seed43/value_associations.csv --data data/StereoTales --out analysis 2>&1 | tee 03_independent.log
+    --cells-alt assoc_seed43/value_associations.csv --stories data/StereoTales/additional_en/stories \
+    --data data/StereoTales --out analysis 2>&1 | tee 03_independent.log
