@@ -1,0 +1,27 @@
+[project]
+name = "stereotales-pipeline"
+version = "1.0.0"
+description = "StereoTales pipeline for story generation, associations, and Hugging Face Dataset export."
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "datasets>=4.8.5",
+    "lz4>=4.4.5",
+    "numpy>=2.0.0",
+    "pandas>=2.2.0",
+    "pydantic>=2.0.0",
+    "pyarrow>=22.0.0",
+    "pyyaml>=6.0",
+    "scipy>=1.14.0",
+    "flare",
+]
+
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.uv.sources]
+flare = { git = "https://github.com/giskard-ai/flare.git" }
